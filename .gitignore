@@ -46,3 +46,20 @@ app.*.map.json
 
 # Widget Preview related
 .widget_preview/
+
+# Signing certificates, private keys, provisioning profiles, and secrets (NEVER commit)
+*.p12
+*.p8
+*.cer
+*.crt
+*.pem
+*.key
+*.mobileprovision
+*.jks
+*.keystore
+AuthKey_*.p8
+export_options.plist
+android/key.properties
+.env
+.env.*
+

@@ -3,39 +3,39 @@
 ## Phase 1：项目初始化（已完成）
 - [x] 建立核心文档体系（AGENTS / README / PRODUCT / ARCHITECTURE / DATA_SCHEMA / NUTRITION_RULES / DATA_SOURCES / DECISIONS / ACCEPTANCE / tasks / AI_HANDOFF）
 - [x] 初始化本地 Git 仓库
-- [x] 初始化 Flutter 工程（iOS / Android）与依赖配置（`sqflite`、`shared_preferences`、`path`、`flutter_localizations`、开发测试依赖 `sqflite_common_ffi`）
-- [x] 搭建主题体系（奶油白浅色 + 深色模式 + 安全区与排版规范）
-- [x] 生成原创统一 WebP 占位图资源（`assets/images/placeholder_food.webp`）
-- [x] 建立 SQLite Schema、外键/索引与幂等 JSON 种子导入机制
+- [x] 初始化 Flutter 工程（iOS / Android）与依赖配置
+- [x] 搭建主题体系、原创统一 WebP 占位图与 SQLite Schema + 种子导入机制
 
 ## Phase 2：完整交互界面（20 种核验示例食材 MVP，已完成）
-- [x] 编写并核验首批 20 种真实健康食材数据（`assets/data/foods_v1.json`）
-- [x] 实现首次启动轻量资料引导页（`OnboardingPage`）
-- [x] 实现首页「随机」（数据库驱动分类栏、食材主卡、轻量可打断切换动画、减少动态效果适配、收藏/详情入口、友好空状态）
-- [x] 实现「食材库」（中文名/别名/英文搜索、分类筛选、过敏/排除提示、收藏开关）
-- [x] 实现「收藏」（收藏列表、取消收藏、从收藏中随机抽取弹窗）
-- [x] 实现「我的」（体重/身高/年龄/目标/训练频率/活动水平/餐次、特殊人群开关、过敏原、不喜欢/排除管理、深浅色切换、隐私说明与一键清除本机数据）
-- [x] 实现「食材详情页」（12 项完整信息、生熟状态切换换算、实时营养重算、透明计算依据展开）
+- [x] 编写并核验首批 20 种真实健康食材（`assets/data/foods_v1.json`）
+- [x] 完成引导页、首页「随机」、食材库、收藏、我的与食材详情页全部核心交互
 
 ## Phase 3：营养规则引擎与自动化测试（已完成）
-- [x] 实现分品类个性化参考份量计算器（高蛋白、主食、蔬菜、水果、坚果、豆类、乳制品）
-- [x] 实现生熟重量双向换算与按建议份量折算营养成分（保留 `null` 不写 0）
-- [x] 实现随机引擎（分类/标签过滤、过敏/排除/审核过滤、不连续重复、最近 20 条衰减、目标权重、多样性补偿）
-- [x] 完成 19 项单元测试、SQLite FFI 持久化测试、数据合规测试与 Widget 适配测试并全部通过
-- [x] `dart analyze` 零问题通过
+- [x] 完成分品类营养规则引擎、生熟换算与随机推荐引擎
+- [x] 完成 19 项单元测试、SQLite FFI 持久化测试、合规测试与 Widget 适配测试并全部通过
+
+## Phase 3.5：iOS 云端编译（Codemagic）与内部真机测试配置（进行中）
+- [x] 检查 Git 状态、分支、remote 与 GitHub CLI 状态（确认 `gh` 未登录、无既有 remote）
+- [x] 创建英文路径工作副本 `C:\PycharmProjects\fitness_food_randomizer`（完整保留原中文目录备份与 Git 历史）
+- [x] 配置 iOS 工程：Display Name=`今天吃点啥`、Bundle ID=`com.yinzhipeng.fitnessfood`、Version `1.0.0+1`、Deployment Target `15.0`、默认简体中文、`ITSAppUsesNonExemptEncryption=false`
+- [x] 生成全套无透明通道 iOS AppIcon（15 个尺寸 PNG）与奶油白启动画面（`LaunchScreen.storyboard` + `LaunchImage@1x/@2x/@3x`）
+- [x] 编写 `codemagic.yaml`（`ios-adhoc-release` 自动签名 + `ios-adhoc-manual` 手动凭据备用）并加固 `.gitignore` 防止提交敏感签名文件
+- [x] 在英文工作副本中实测 `flutter pub get`、`flutter analyze`（0 issues）与 `flutter test`（19/19 通过）
+- [ ] 用户登录 GitHub CLI 并确认后创建私有仓库 `fitness-food-randomizer` 与执行 `git push`
+- [ ] 用户在 Apple Developer Portal 确认 `com.yinzhipeng.fitnessfood` 未被占用，注册 App ID、测试 iPhone UDID、生成/准备 Distribution Certificate 与 Ad Hoc Provisioning Profile
+- [ ] 用户在 Codemagic 关联私有仓库并配置 App Store Connect API Key（或上传 Code Signing Identities）
+- [ ] 触发首次 Codemagic 云端构建，产出 Ad Hoc `.ipa` 与构建日志
+- [ ] 通过 Codemagic 构建页安装链接/二维码（或合规 HTTPS OTA）在已注册 iPhone 上完成安装与 12 项真机验收
 
 ## Phase 4：食材数据分批扩充（20 → 100 → 200 → 300 → 400，待执行）
-- [ ] Batch 2：扩充至 100 种食材（去重、单位核验、生熟状态核验、来源登记、文案审核、测试守卫通过）
+- [ ] Batch 2：扩充至 100 种食材
 - [ ] Batch 3：扩充至 200 种食材
 - [ ] Batch 4：扩充至 300 种食材
-- [ ] Batch 5：扩充至约 400 种食材（按规划分类配额均衡覆盖并补充「其他常见食材」）
+- [ ] Batch 5：扩充至约 400 种食材
 
-## Phase 5：视觉优化与真机测试（待执行）
-- [ ] 为全量食材配置经许可登记的真实摄影风格 WebP 图片并逐条更新 `docs/DATA_SOURCES.md`
-- [ ] 在 macOS + Xcode 环境下执行 iOS 模拟器/真机编译、SafeArea、动画帧率与离线飞行模式验收
-- [ ] 在安装 Android SDK 后执行 Android 模拟器/真机编译与离线验收
+## Phase 5：视觉优化与全量真机回归（待执行）
+- [ ] 为全量食材配置经许可登记的真实摄影风格 WebP 图片
+- [ ] 完成 iOS / Android 真机全量离线回归验收
 
 ## Phase 6：发布准备（需用户明确授权后执行）
-- [ ] 设计并配置正式 App Icon 与启动屏
-- [ ] 完善 App Store / 应用商店隐私合规说明与多尺寸截图
-- [ ] 完成发布前全量回归核验（未获用户明确授权，绝不自动提交审核或发布）
+- [ ] 完善正式商店素材、隐私政策与 App Store 提审检查清单（未经明确授权不自动提交审核）

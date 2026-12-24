@@ -1,0 +1,143 @@
+# Codemagic CI/CD 配置 — 今天吃点啥 (what_to_eat_today)
+# 目标：内部 iPhone 真机测试（Ad Hoc 分发，不提交 App Store 审核）
+#
+# 使用前提（请在 Codemagic Web 控制台安全配置，严禁将任何证书/私钥/API Key 写入仓库）：
+# 方案 A（推荐，工作流 ios-adhoc-release）：
+#   1. 在 Apple Developer Portal 确认 Bundle ID `com.yinzhipeng.fitnessfood` 未被占用，创建 App ID 并注册测试 iPhone 的 UDID。
+#   2. 在 Codemagic Team Settings -> Integrations -> App Store Connect 添加 API Key，名称设为 `codemagic_asc`
+#      （如已有其他名称的集成，请将下方 integrations.app_store_connect 修改为你的实际集成名）。
+#   3. 在 Apple Developer Portal 或 Codemagic 中准备好 iOS Distribution Certificate 与 Ad Hoc Provisioning Profile。
+#
+# 方案 B（备用，工作流 ios-adhoc-manual）：
+#   无需 App Store Connect API Key：在 Codemagic Team/Application Settings -> Code signing identities 中
+#   手动上传 `.p12` 发布证书（Reference name: `ios_distribution_cert`）与 Ad Hoc `.mobileprovision`
+#   （Reference name: `fitness_food_adhoc_profile`），然后手动触发 `ios-adhoc-manual` 工作流。
+
+workflows:
+  ios-adhoc-release:
+    name: iOS Ad Hoc Internal Test (Automatic Signing)
+    instance_type: mac_mini_m2
+    max_build_duration: 60
+    integrations:
+      app_store_connect: codemagic_asc
+    environment:
+      ios_signing:
+        distribution_type: ad_hoc
+        bundle_identifier: com.yinzhipeng.fitnessfood
+      vars:
+        BUNDLE_ID: "com.yinzhipeng.fitnessfood"
+        APP_BUILD_NAME: "1.0.0"
+      flutter: stable
+      xcode: latest
+      cocoapods: default
+    cache:
+      cache_paths:
+        - ~/.pub-cache
+        - ~/Library/Caches/org.swift.swiftpm
+    scripts:
+      - name: Print toolchain versions
+        script: |
+          flutter --version
+          dart --version
+          xcodebuild -version
+
+      - name: Install Flutter dependencies
+        script: |
+          flutter pub get
+
+      - name: Run Flutter static analysis
+        script: |
+          flutter analyze
+
+      - name: Run Flutter unit and widget tests
+        script: |
+          flutter test --reporter expanded
+
+      - name: Prepare iOS SwiftPM / CocoaPods configuration
+        script: |
+          flutter build ios --config-only --release --no-codesign
+          if [ -f "ios/Podfile" ]; then
+            find . -name "Podfile" -execdir pod install \;
+          else
+            echo "No ios/Podfile detected; Flutter SwiftPM manages iOS plugins directly."
+          fi
+
+      - name: Apply Ad Hoc code signing profiles to Xcode project
+        script: |
+          xcode-project use-profiles --project ios/Runner.xcodeproj
+
+      - name: Build Ad Hoc signed iOS IPA
+        script: |
+          BUILD_NUM="${BUILD_NUMBER:-1}"
+          flutter build ipa --release \
+            --build-name="$APP_BUILD_NAME" \
+            --build-number="$BUILD_NUM" \
+            --export-options-plist=/Users/builder/export_options.plist
+    artifacts:
+      - build/ios/ipa/*.ipa
+      - /tmp/xcodebuild_logs/*.log
+      - flutter_drive.log
+
+  ios-adhoc-manual:
+    name: iOS Ad Hoc Internal Test (Manual Identities)
+    instance_type: mac_mini_m2
+    max_build_duration: 60
+    environment:
+      ios_signing:
+        provisioning_profiles:
+          - fitness_food_adhoc_profile
+        certificates:
+          - ios_distribution_cert
+      vars:
+        BUNDLE_ID: "com.yinzhipeng.fitnessfood"
+        APP_BUILD_NAME: "1.0.0"
+      flutter: stable
+      xcode: latest
+      cocoapods: default
+    cache:
+      cache_paths:
+        - ~/.pub-cache
+        - ~/Library/Caches/org.swift.swiftpm
+    scripts:
+      - name: Print toolchain versions
+        script: |
+          flutter --version
+          dart --version
+          xcodebuild -version
+
+      - name: Install Flutter dependencies
+        script: |
+          flutter pub get
+
+      - name: Run Flutter static analysis
+        script: |
+          flutter analyze
+
+      - name: Run Flutter unit and widget tests
+        script: |
+          flutter test --reporter expanded
+
+      - name: Prepare iOS SwiftPM / CocoaPods configuration
+        script: |
+          flutter build ios --config-only --release --no-codesign
+          if [ -f "ios/Podfile" ]; then
+            find . -name "Podfile" -execdir pod install \;
+          else
+            echo "No ios/Podfile detected; Flutter SwiftPM manages iOS plugins directly."
+          fi
+
+      - name: Apply Ad Hoc code signing profiles to Xcode project
+        script: |
+          xcode-project use-profiles --project ios/Runner.xcodeproj
+
+      - name: Build Ad Hoc signed iOS IPA
+        script: |
+          BUILD_NUM="${BUILD_NUMBER:-1}"
+          flutter build ipa --release \
+            --build-name="$APP_BUILD_NAME" \
+            --build-number="$BUILD_NUM" \
+            --export-options-plist=/Users/builder/export_options.plist
+    artifacts:
+      - build/ios/ipa/*.ipa
+      - /tmp/xcodebuild_logs/*.log
+      - flutter_drive.log

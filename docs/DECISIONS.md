@@ -43,3 +43,16 @@
 - **日期**：2026-12-24
 - **决策**：将 `sqflite_common_ffi` 置于 `dev_dependencies`，并在 `pubspec.yaml` 中通过 `hooks.user_defines.sqlite3` 配置 `source: system`（Windows 使用系统自带 `winsqlite3`，macOS/Linux 使用系统 `sqlite3`）；Widget 测试使用 `databaseFactoryFfiNoIsolate` 以兼容 `FakeAsync`。
 - **原因**：既保证 iOS/Android 生产包仅依赖轻量原生 `sqflite`，又避免 `sqlite3` 3.x 默认构建钩子在执行 `flutter test` 时联网访问 GitHub 下载 DLL，实现 100% 离线、跨平台可复现的真实 SQLite 自动化测试。
+
+## ADR-009：创建英文路径工作副本 `fitness_food_randomizer` 以彻底解决 Flutter CLI 中文路径兼容问题
+- **日期**：2026-12-24
+- **决策**：完整保留原中文目录 `C:\PycharmProjects\食品随机APP` 作为 Phase 1–3 备份，同时在 `C:\PycharmProjects\fitness_food_randomizer` 创建包含完整 Git 历史的英文路径工作副本作为后续开发与云端推送目录。
+- **原因**：Flutter 3.47.9 在含中文工作路径下执行 `flutter analyze` 会触发 LSP `Content-Length` 字节计算异常；迁移至纯英文路径后 `flutter analyze` 与 `flutter test` 均 100% 正常通过。
+
+## ADR-010：采用 Codemagic macOS 云端构建 + iOS Ad Hoc 内部真机分发
+- **日期**：2026-12-24
+- **决策**：
+  - 使用唯一 Bundle Identifier `com.yinzhipeng.fitnessfood`（不复用已有其他项目标识），`IPHONEOS_DEPLOYMENT_TARGET = 15.0`，默认简体中文（`zh_CN` / `zh-Hans`），`ITSAppUsesNonExemptEncryption = false`。
+  - 在仓库根目录维护 `codemagic.yaml`，提供主工作流 `ios-adhoc-release`（App Store Connect API 自动获取 Ad Hoc 签名文件）与备用工作流 `ios-adhoc-manual`（Codemagic Code Signing Identities 手动上传 `.p12` 与 `.mobileprovision`），两种方式均严格执行 `flutter analyze`、`flutter test`、SwiftPM/CocoaPods 条件适配、`xcode-project use-profiles` 与 `flutter build ipa --release`。
+  - 所有签名凭据仅保存在 Codemagic 安全控制台，`.gitignore` 强制屏蔽 `.p12/.p8/.mobileprovision/.cer/.key` 等敏感文件。
+- **原因**：本地为 Windows 环境无法直接运行 Xcode；Ad Hoc 分发面向已注册 UDID 的测试 iPhone，无需提交 App Store 审核即可通过 Codemagic 构建页或合规 HTTPS OTA 方式完成真机功能验收。
