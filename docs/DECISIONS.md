@@ -44,10 +44,10 @@
 - **决策**：将 `sqflite_common_ffi` 置于 `dev_dependencies`，并在 `pubspec.yaml` 中通过 `hooks.user_defines.sqlite3` 配置 `source: system`（Windows 使用系统自带 `winsqlite3`，macOS/Linux 使用系统 `sqlite3`）；Widget 测试使用 `databaseFactoryFfiNoIsolate` 以兼容 `FakeAsync`。
 - **原因**：既保证 iOS/Android 生产包仅依赖轻量原生 `sqflite`，又避免 `sqlite3` 3.x 默认构建钩子在执行 `flutter test` 时联网访问 GitHub 下载 DLL，实现 100% 离线、跨平台可复现的真实 SQLite 自动化测试。
 
-## ADR-009：创建英文路径工作副本 `fitness_food_randomizer` 以彻底解决 Flutter CLI 中文路径兼容问题
+## ADR-009：正式确立英文路径 `C:\PycharmProjects\fitness_food_randomizer` 为唯一有效开发目录
 - **日期**：2026-12-24
-- **决策**：完整保留原中文目录 `C:\PycharmProjects\食品随机APP` 作为 Phase 1–3 备份，同时在 `C:\PycharmProjects\fitness_food_randomizer` 创建包含完整 Git 历史的英文路径工作副本作为后续开发与云端推送目录。
-- **原因**：Flutter 3.47.9 在含中文工作路径下执行 `flutter analyze` 会触发 LSP `Content-Length` 字节计算异常；迁移至纯英文路径后 `flutter analyze` 与 `flutter test` 均 100% 正常通过。
+- **决策**：正式将 `C:\PycharmProjects\fitness_food_randomizer` 确立为「今天吃点啥」项目的唯一有效本地开发目录；今后所有 AI Agent、Git、Flutter 与 Codemagic 操作均以此英文目录为准。早期中文初始化目录不再作为开发目录且不再同步代码，待最新提交确认推送至 GitHub 私有仓库 `yinzhipeng123/fitness-food-randomizer` 后即可安全清理，最终只保留单一活跃目录。
+- **原因**：Flutter 3.47.9 在含中文工作路径下执行 `flutter analyze` 会触发 LSP `Content-Length` 字节计算异常；统一收敛至纯英文路径后 `flutter analyze` 与 `flutter test` 均 100% 正常通过，同时避免多目录并行导致 AI 或开发者操作错误目录。
 
 ## ADR-010：采用 Codemagic macOS 云端构建 + iOS Ad Hoc 内部真机分发
 - **日期**：2026-12-24

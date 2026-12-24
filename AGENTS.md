@@ -2,6 +2,12 @@
 
 > 本文件面向所有参与「今天吃点啥」开发的 AI 工程助手（Codex、Gemini、Claude 等）和人类开发者。开始任何开发任务前，请先阅读本文件与 `docs/AI_HANDOFF.md`。
 
+## 0. 唯一有效开发目录（最高优先约定）
+
+- **唯一有效本地开发目录**：`C:\PycharmProjects\fitness_food_randomizer`
+- **GitHub 私有仓库（`origin`）**：`https://github.com/yinzhipeng123/fitness-food-randomizer.git`
+- **强制约定**：今后所有 AI Agent、Git、Flutter、Codemagic 及脚本操作均**必须**在 `C:\PycharmProjects\fitness_food_randomizer` 目录内执行。任何历史遗留的中文路径目录均已废弃，严禁再作为开发目录或同步代码。
+
 ## 1. 项目定位（不可违背的红线）
 
 - **项目名称**：今天吃点啥（`what_to_eat_today`）
@@ -18,14 +24,15 @@
 
 | 文档 | 用途 |
 |---|---|
-| [README.md](README.md) | 项目概览、运行方式、测试命令与目录说明 |
+| [README.md](README.md) | 项目概览、唯一开发目录、运行方式、测试命令与目录说明 |
+| [codemagic.yaml](codemagic.yaml) | Codemagic macOS 云端 iOS Ad Hoc 构建工作流配置 |
 | [docs/PRODUCT.md](docs/PRODUCT.md) | V1.0 产品需求文档（定位、页面、规则、约束） |
 | [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) | 分层架构、状态管理、离线存储与模块职责 |
 | [docs/DATA_SCHEMA.md](docs/DATA_SCHEMA.md) | SQLite 表结构、JSON 种子结构与生熟状态模型 |
 | [docs/NUTRITION_RULES.md](docs/NUTRITION_RULES.md) | 个性化参考食用量规则引擎、公式、边界与免责声明 |
 | [docs/DATA_SOURCES.md](docs/DATA_SOURCES.md) | 营养数据权威来源、食材匹配记录、图片许可登记表 |
 | [docs/DECISIONS.md](docs/DECISIONS.md) | 重要架构与产品决策记录（ADR） |
-| [docs/ACCEPTANCE.md](docs/ACCEPTANCE.md) | 验收清单、静态分析/测试/真机验证状态 |
+| [docs/ACCEPTANCE.md](docs/ACCEPTANCE.md) | 验收清单、静态分析/测试/云端构建/真机验证状态 |
 | [docs/tasks.md](docs/tasks.md) | 分阶段任务追踪（Phase 1–6） |
 | [docs/AI_HANDOFF.md](docs/AI_HANDOFF.md) | 最新进度、已完成内容、已知问题与下一步工作 |
 
@@ -46,10 +53,11 @@ assets/
 ## 4. 开发与提交规范
 
 1. **禁止重复实现**：动工前先阅读 `docs/AI_HANDOFF.md` 与 `docs/tasks.md`，确认现状。
-2. **数据扩充纪律**（Phase 4）：食材扩充必须按 `20 -> 100 -> 200 -> 300 -> 400` 分批执行，每批均须完成去重、单位核验、生熟状态核验、来源登记、文案合规审核与图片许可检查。生重和熟重属于同一食材的不同营养状态，不得拆分占用食材计数。
-3. **每次阶段结束必须执行**：
-   - 运行 `flutter analyze` 与 `flutter test` 并记录真实结果。
+2. **目录与敏感文件红线**：仅在 `C:\PycharmProjects\fitness_food_randomizer` 内开发；严禁向 Git 提交 `.p12`、`.p8`、`.mobileprovision`、`.cer`、`.key`、API Key 或其他敏感凭据。
+3. **数据扩充纪律**（Phase 4）：食材扩充必须按 `20 -> 100 -> 200 -> 300 -> 400` 分批执行，每批均须完成去重、单位核验、生熟状态核验、来源登记、文案合规审核与图片许可检查。生重和熟重属于同一食材的不同营养状态，不得拆分占用食材计数。
+4. **每次阶段结束必须执行**：
+   - 在 `C:\PycharmProjects\fitness_food_randomizer` 运行 `flutter analyze` 与 `flutter test` 并记录真实结果。
    - 如当前环境无法编译 iOS/真机，必须如实记录为「未执行」，**禁止声称真机验收通过**。
    - 更新 `docs/AI_HANDOFF.md`、`docs/tasks.md`、`docs/ACCEPTANCE.md` 及其他受影响的文档。
    - 创建清晰的本地 Git commit；**未经用户明确许可，禁止 `git push` 或提交应用商店审核**。
-4. **Windows 开发环境提示**：本机 Flutter SDK 位于 `D:\tools\flutter\bin`（若未加入全局 `PATH`，在 PowerShell 中先设置 `$env:PATH = "D:\tools\flutter\bin;$env:PATH"`）。
+5. **Windows 开发环境提示**：本机 Flutter SDK 位于 `D:\tools\flutter\bin`（若未加入全局 `PATH`，在 PowerShell 中先设置 `$env:PATH = "D:\tools\flutter\bin;$env:PATH"`）。

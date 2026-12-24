@@ -2,6 +2,12 @@
 
 面向健身人群的**纯离线健康单食材随机推荐 APP**（Flutter + Dart，iOS 优先，兼容 Android）。
 
+## 唯一开发目录与远程仓库
+
+- **唯一有效本地开发目录**：`C:\PycharmProjects\fitness_food_randomizer`（所有 AI Agent、Git、Flutter 与 Codemagic 操作均以此英文路径为准）
+- **GitHub 私有仓库**：`https://github.com/yinzhipeng123/fitness-food-randomizer.git`
+- **iOS 云端构建**：根目录 [codemagic.yaml](codemagic.yaml)（Ad Hoc 内部真机测试分发）
+
 ## 核心特性
 
 - **只推荐单一健康食材**：不生成菜谱、不做热量打卡器、不推完整餐食，解决日常买菜与备餐选择困难。
@@ -12,7 +18,8 @@
 
 ## 当前进度
 
-- **Phase 1（工程初始化）与 Phase 2（20 种已核验示例食材 + 完整 4 Tab 交互界面）+ Phase 3（规则引擎与测试）**：已实现并通过静态分析与自动化测试。
+- **Phase 1–3**：工程初始化、20 种已核验示例食材、完整 4 Tab + 详情页 + 引导页、营养规则与随机引擎、19 项自动化测试全部通过。
+- **Phase 3.5（iOS 云端构建配置）**：唯一英文开发路径、iOS Bundle ID（`com.yinzhipeng.fitnessfood`）、全套图标与启动屏、`codemagic.yaml` 及 `origin` 绑定均已就绪，待确认推送后触发首次 Codemagic 云端 IPA 构建。
 - 详细进度、未完成任务与下一阶段计划请查看 [docs/AI_HANDOFF.md](docs/AI_HANDOFF.md) 与 [docs/tasks.md](docs/tasks.md)。
 
 ## 目录概览
@@ -21,6 +28,7 @@
 assets/
   data/foods_v1.json    # 经核验的本地健康食材数据集（首批 20 种）
   images/               # 统一 WebP 占位图与后续合规真实食材照片
+codemagic.yaml          # Codemagic macOS 云端 iOS Ad Hoc 构建工作流
 docs/                   # 完整产品、架构、Schema、营养规则、来源与交接文档
 lib/
   app/                  # 应用配置与依赖装配
@@ -33,7 +41,7 @@ test/                   # 营养规则、随机算法、数据合规、SQLite �
 
 ## 开发与测试命令
 
-> 如使用 Windows 且 Flutter 未加入系统 `PATH`，可先执行：`$env:PATH = "D:\tools\flutter\bin;$env:PATH"`
+> 请务必在唯一开发目录 `C:\PycharmProjects\fitness_food_randomizer` 下执行。如 Windows 未将 Flutter 加入全局 `PATH`，先执行：`$env:PATH = "D:\tools\flutter\bin;$env:PATH"`
 
 ```bash
 # 获取依赖

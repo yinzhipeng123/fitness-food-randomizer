@@ -4,7 +4,7 @@
 
 ## 1. 环境说明（核验日期：2026-12-24）
 
-- **当前活跃英文工作副本**：`C:\PycharmProjects\fitness_food_randomizer`（完整保留原中文目录 `C:\PycharmProjects\食品随机APP` 作为 Phase 1–3 原始备份）
+- **唯一有效本地开发目录**：`C:\PycharmProjects\fitness_food_randomizer`（所有 AI Agent、Git、Flutter 与 Codemagic 操作均以此目录为准）
 - **开发机 OS**：Windows 11（无 macOS / Xcode，无 Android SDK）
 - **Flutter / Dart SDK**：Flutter `3.47.9` (stable) / Dart `3.13.7`（位于 `D:\tools\flutter\bin`）
 - **本地自动化验证真实结果（英文工作副本）**：
@@ -18,8 +18,8 @@
 
 | 项目 | 配置内容 | 当前状态 |
 |---|---|---|
-| Git 英文路径工作副本 | `C:\PycharmProjects\fitness_food_randomizer`（保留完整提交历史） | **已完成并验证** |
-| GitHub 私有仓库 | 目标名 `fitness-food-randomizer`（`gh` CLI 已安装但尚未登录，未配置 remote、未执行 `git push`） | **需用户登录并确认后操作** |
+| 唯一英文开发目录 | `C:\PycharmProjects\fitness_food_randomizer`（完整工程、Git 历史与文档） | **已完成并验证** |
+| GitHub 私有仓库 | `https://github.com/yinzhipeng123/fitness-food-randomizer.git`（已创建并绑定为 `origin`、`git ls-remote` 连通且为空仓库，等待用户确认 `git push`） | **已绑定，待用户确认推送** |
 | iOS 应用配置 | Display Name=`今天吃点啥`，Bundle ID=`com.yinzhipeng.fitnessfood`，Version=`1.0.0` Build=`1`，Deployment Target=`15.0`，默认简体中文，全套无透明通道 AppIcon 与奶油白启动屏 | **本地已配置，待 Apple Portal 查重与云端编译验证** |
 | Codemagic 工作流 | `codemagic.yaml`（`ios-adhoc-release` + `ios-adhoc-manual`，macOS M2、`flutter: stable`、`xcode: latest`） | **已配置但未云端执行验证** |
 | iOS Ad Hoc 代码签名 | Apple Developer Team / iOS Distribution Certificate / Ad Hoc Profile / 测试 iPhone UDID | **需用户在 Apple Developer Portal 与 Codemagic 控制台手动授权配置** |

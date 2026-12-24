@@ -16,12 +16,13 @@
 
 ## Phase 3.5：iOS 云端编译（Codemagic）与内部真机测试配置（进行中）
 - [x] 检查 Git 状态、分支、remote 与 GitHub CLI 状态（确认 `gh` 未登录、无既有 remote）
-- [x] 创建英文路径工作副本 `C:\PycharmProjects\fitness_food_randomizer`（完整保留原中文目录备份与 Git 历史）
+- [x] 正式确立唯一英文开发目录 `C:\PycharmProjects\fitness_food_randomizer`（包含完整工程、Git 历史、Codemagic 配置与文档，并清理全部旧中文路径引用）
 - [x] 配置 iOS 工程：Display Name=`今天吃点啥`、Bundle ID=`com.yinzhipeng.fitnessfood`、Version `1.0.0+1`、Deployment Target `15.0`、默认简体中文、`ITSAppUsesNonExemptEncryption=false`
 - [x] 生成全套无透明通道 iOS AppIcon（15 个尺寸 PNG）与奶油白启动画面（`LaunchScreen.storyboard` + `LaunchImage@1x/@2x/@3x`）
 - [x] 编写 `codemagic.yaml`（`ios-adhoc-release` 自动签名 + `ios-adhoc-manual` 手动凭据备用）并加固 `.gitignore` 防止提交敏感签名文件
 - [x] 在英文工作副本中实测 `flutter pub get`、`flutter analyze`（0 issues）与 `flutter test`（19/19 通过）
-- [ ] 用户登录 GitHub CLI 并确认后创建私有仓库 `fitness-food-randomizer` 与执行 `git push`
+- [x] 绑定 GitHub 私有仓库 `origin` → `https://github.com/yinzhipeng123/fitness-food-randomizer.git` 并完成连通性与零敏感文件核验
+- [ ] 待用户确认后执行首次 `git push`，确认远端保存最新代码后安全清理已废弃旧目录
 - [ ] 用户在 Apple Developer Portal 确认 `com.yinzhipeng.fitnessfood` 未被占用，注册 App ID、测试 iPhone UDID、生成/准备 Distribution Certificate 与 Ad Hoc Provisioning Profile
 - [ ] 用户在 Codemagic 关联私有仓库并配置 App Store Connect API Key（或上传 Code Signing Identities）
 - [ ] 触发首次 Codemagic 云端构建，产出 Ad Hoc `.ipa` 与构建日志
