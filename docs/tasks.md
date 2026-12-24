@@ -22,7 +22,7 @@
 - [x] 编写 `codemagic.yaml`（`ios-adhoc-release` 自动签名 + `ios-adhoc-manual` 手动凭据备用）并加固 `.gitignore` 防止提交敏感签名文件
 - [x] 在英文工作副本中实测 `flutter pub get`、`flutter analyze`（0 issues）与 `flutter test`（19/19 通过）
 - [x] 绑定 GitHub 私有仓库 `origin` → `https://github.com/yinzhipeng123/fitness-food-randomizer.git` 并完成连通性与零敏感文件核验
-- [ ] 待用户确认后执行首次 `git push`，确认远端保存最新代码后安全清理已废弃旧目录
+- [x] `[T3.5-PUSH-01]` 统一本地分支为 `main` 并推送至 `origin/main`（经 `git ls-remote` 核实远端 `refs/heads/main` 指向 `8b470051c4348a55134c2072249a38551f8e106d`）；已核实旧中文目录无独有未备份文件并清空其全部内容（剩余空外壳目录因当前 IDE 工作区进程占用，待切换工作区至 `C:\PycharmProjects\fitness_food_randomizer` 后删除空目录）
 - [ ] 用户在 Apple Developer Portal 确认 `com.yinzhipeng.fitnessfood` 未被占用，注册 App ID、测试 iPhone UDID、生成/准备 Distribution Certificate 与 Ad Hoc Provisioning Profile
 - [ ] 用户在 Codemagic 关联私有仓库并配置 App Store Connect API Key（或上传 Code Signing Identities）
 - [ ] 触发首次 Codemagic 云端构建，产出 Ad Hoc `.ipa` 与构建日志
