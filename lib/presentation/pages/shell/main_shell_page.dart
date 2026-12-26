@@ -1,15 +1,21 @@
 import 'package:flutter/material.dart';
 
 import '../../controllers/app_controller.dart';
+import '../../controllers/entitlement_controller.dart';
 import '../favorites/favorites_page.dart';
 import '../library/food_library_page.dart';
 import '../profile/profile_page.dart';
 import '../random/random_home_page.dart';
 
 class MainShellPage extends StatelessWidget {
-  const MainShellPage({super.key, required this.controller});
+  const MainShellPage({
+    super.key,
+    required this.controller,
+    required this.entitlementController,
+  });
 
   final AppController controller;
+  final EntitlementController entitlementController;
 
   @override
   Widget build(BuildContext context) {
@@ -21,10 +27,16 @@ class MainShellPage extends StatelessWidget {
           body: IndexedStack(
             index: controller.currentTabIndex,
             children: <Widget>[
-              RandomHomePage(controller: controller),
+              RandomHomePage(
+                controller: controller,
+                entitlementController: entitlementController,
+              ),
               FoodLibraryPage(controller: controller),
               FavoritesPage(controller: controller),
-              ProfilePage(controller: controller),
+              ProfilePage(
+                controller: controller,
+                entitlementController: entitlementController,
+              ),
             ],
           ),
           bottomNavigationBar: DecoratedBox(

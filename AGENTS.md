@@ -32,6 +32,7 @@
 | [docs/NUTRITION_RULES.md](docs/NUTRITION_RULES.md) | 个性化参考食用量规则引擎、公式、边界与免责声明 |
 | [docs/DATA_SOURCES.md](docs/DATA_SOURCES.md) | 营养数据权威来源、食材匹配记录、图片许可登记表 |
 | [docs/DECISIONS.md](docs/DECISIONS.md) | 重要架构与产品决策记录（ADR） |
+| [docs/IAP_GUIDE.md](docs/IAP_GUIDE.md) | 7 天试用与 Apple StoreKit 永久买断接入方案、Guideline 3.1.1 合规分析与 App Store Connect 清单（`T3.6-IAP-01`） |
 | [docs/ACCEPTANCE.md](docs/ACCEPTANCE.md) | 验收清单、静态分析/测试/云端构建/真机验证状态 |
 | [docs/tasks.md](docs/tasks.md) | 分阶段任务追踪（Phase 1–6） |
 | [docs/AI_HANDOFF.md](docs/AI_HANDOFF.md) | 最新进度、已完成内容、已知问题与下一步工作 |

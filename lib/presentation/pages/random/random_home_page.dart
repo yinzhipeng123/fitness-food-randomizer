@@ -2,29 +2,42 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
 import '../../../core/constants/app_constants.dart';
+import '../../../domain/entities/entitlement.dart';
 import '../../../domain/entities/food.dart';
 import '../../../domain/entities/nutrition_portion_result.dart';
 import '../../../domain/services/food_randomizer.dart';
 import '../../controllers/app_controller.dart';
+import '../../controllers/entitlement_controller.dart';
 import '../../widgets/category_filter_bar.dart';
 import '../../widgets/empty_state_view.dart';
 import '../../widgets/food_image.dart';
 import '../detail/food_detail_page.dart';
+import '../entitlement/privacy_policy_page.dart';
 
 class RandomHomePage extends StatelessWidget {
-  const RandomHomePage({super.key, required this.controller});
+  const RandomHomePage({
+    super.key,
+    required this.controller,
+    required this.entitlementController,
+  });
 
   final AppController controller;
+  final EntitlementController entitlementController;
 
   @override
   Widget build(BuildContext context) {
     return ListenableBuilder(
-      listenable: controller,
+      listenable: Listenable.merge(<Listenable>[
+        controller,
+        entitlementController,
+      ]),
       builder: (BuildContext context, _) {
         final ThemeData theme = Theme.of(context);
         final ColorScheme scheme = theme.colorScheme;
         final RandomDrawResult? drawResult = controller.currentDrawResult;
         final Food? currentFood = drawResult?.food;
+        final EntitlementSnapshot entitlementSnap =
+            entitlementController.snapshot;
         final bool reduceMotion = MediaQuery.disableAnimationsOf(context);
 
         return SafeArea(
@@ -78,7 +91,75 @@ class RandomHomePage extends StatelessWidget {
                   ],
                 ),
               ),
-              const SizedBox(height: 10),
+              const SizedBox(height: 8),
+
+              // Non-obstructive remaining trial indicator during active 7-day trial
+              if (entitlementSnap.accessState == AccessState.trialActive) ...<Widget>[
+                Padding(
+                  padding: const EdgeInsets.fromLTRB(20, 0, 20, 8),
+                  child: InkWell(
+                    key: const Key('home_trial_status_bar'),
+                    onTap: () => _openTrialUpgradeSheet(context),
+                    borderRadius: BorderRadius.circular(12),
+                    child: Container(
+                      padding: const EdgeInsets.symmetric(
+                        horizontal: 12,
+                        vertical: 7,
+                      ),
+                      decoration: BoxDecoration(
+                        color: entitlementSnap.remainingTrialDaysCeil <= 2
+                            ? scheme.tertiaryContainer
+                            : scheme.surfaceContainer,
+                        borderRadius: BorderRadius.circular(12),
+                        border: Border.all(
+                          color: entitlementSnap.remainingTrialDaysCeil <= 2
+                              ? scheme.tertiary.withValues(alpha: 0.35)
+                              : scheme.outline,
+                        ),
+                      ),
+                      child: Row(
+                        children: <Widget>[
+                          Icon(
+                            Icons.schedule_rounded,
+                            size: 15,
+                            color: entitlementSnap.remainingTrialDaysCeil <= 2
+                                ? scheme.onTertiaryContainer
+                                : scheme.primary,
+                          ),
+                          const SizedBox(width: 6),
+                          Expanded(
+                            child: Text(
+                              entitlementSnap.remainingTrialBadgeText,
+                              style: theme.textTheme.bodySmall?.copyWith(
+                                color: entitlementSnap.remainingTrialDaysCeil <= 2
+                                    ? scheme.onTertiaryContainer
+                                    : scheme.onSurface,
+                                fontWeight: FontWeight.w600,
+                              ),
+                              maxLines: 1,
+                              overflow: TextOverflow.ellipsis,
+                            ),
+                          ),
+                          const SizedBox(width: 6),
+                          Text(
+                            '永久解锁',
+                            style: TextStyle(
+                              fontSize: 12,
+                              fontWeight: FontWeight.w700,
+                              color: scheme.primary,
+                            ),
+                          ),
+                          Icon(
+                            Icons.chevron_right_rounded,
+                            size: 16,
+                            color: scheme.primary,
+                          ),
+                        ],
+                      ),
+                    ),
+                  ),
+                ),
+              ],
 
               // Database-driven category filter pills
               CategoryFilterBar(
@@ -247,6 +328,123 @@ class RandomHomePage extends StatelessWidget {
       MaterialPageRoute<void>(
         builder: (_) => FoodDetailPage(controller: controller, food: food),
       ),
+    );
+  }
+
+  Future<void> _openTrialUpgradeSheet(BuildContext context) async {
+    await showModalBottomSheet<void>(
+      context: context,
+      showDragHandle: true,
+      isScrollControlled: true,
+      builder: (BuildContext sheetContext) {
+        return ListenableBuilder(
+          listenable: entitlementController,
+          builder: (BuildContext ctx, _) {
+            final ThemeData theme = Theme.of(ctx);
+            final ColorScheme scheme = theme.colorScheme;
+            final EntitlementSnapshot snap = entitlementController.snapshot;
+            final StoreProductInfo? product = snap.proProduct;
+            final bool isBusy = snap.isPurchaseInProgress || snap.isRestoring;
+
+            return SafeArea(
+              child: SingleChildScrollView(
+                padding: const EdgeInsets.fromLTRB(20, 4, 20, 24),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  mainAxisSize: MainAxisSize.min,
+                  children: <Widget>[
+                    Text('7 天免费体验状态', style: theme.textTheme.titleLarge),
+                    const SizedBox(height: 6),
+                    Text(
+                      snap.accessState == AccessState.proUnlocked
+                          ? '已永久解锁 Pro，无需再购买。'
+                          : '${snap.remainingTrialBadgeText} · 试用期间所有功能完整开放，不会自动扣费。到期后可一次性购买永久解锁。',
+                      style: theme.textTheme.bodyMedium,
+                    ),
+                    const SizedBox(height: 14),
+                    Container(
+                      width: double.infinity,
+                      padding: const EdgeInsets.all(14),
+                      decoration: BoxDecoration(
+                        color: scheme.secondaryContainer,
+                        borderRadius: BorderRadius.circular(14),
+                      ),
+                      child: Text(
+                        product != null
+                            ? '一次性购买永久解锁：${product.formattedPrice}（非自动续费订阅）'
+                            : '一次性购买永久解锁：以 App Store 实时显示价格为准（非自动续费订阅）',
+                        style: theme.textTheme.bodyMedium?.copyWith(
+                          fontWeight: FontWeight.w600,
+                        ),
+                      ),
+                    ),
+                    if (snap.lastErrorMessage != null) ...<Widget>[
+                      const SizedBox(height: 10),
+                      Text(
+                        snap.lastErrorMessage!,
+                        style: theme.textTheme.bodySmall?.copyWith(
+                          color: scheme.error,
+                        ),
+                      ),
+                    ] else if (snap.lastStatusMessage != null) ...<Widget>[
+                      const SizedBox(height: 10),
+                      Text(
+                        snap.lastStatusMessage!,
+                        style: theme.textTheme.bodySmall?.copyWith(
+                          color: scheme.primary,
+                        ),
+                      ),
+                    ],
+                    const SizedBox(height: 16),
+                    if (snap.accessState != AccessState.proUnlocked) ...<Widget>[
+                      SizedBox(
+                        width: double.infinity,
+                        child: FilledButton(
+                          onPressed: isBusy
+                              ? null
+                              : () => entitlementController.purchasePro(),
+                          child: Text(
+                            snap.isPurchaseInProgress
+                                ? '正在连接 App Store…'
+                                : product != null
+                                ? '永久解锁（${product.formattedPrice}）'
+                                : '永久解锁',
+                          ),
+                        ),
+                      ),
+                      const SizedBox(height: 10),
+                      SizedBox(
+                        width: double.infinity,
+                        child: OutlinedButton(
+                          onPressed: isBusy
+                              ? null
+                              : () => entitlementController.restorePurchases(),
+                          child: Text(snap.isRestoring ? '正在恢复购买…' : '恢复购买'),
+                        ),
+                      ),
+                    ],
+                    const SizedBox(height: 6),
+                    Center(
+                      child: TextButton(
+                        onPressed: () {
+                          Navigator.of(ctx).pop();
+                          Navigator.of(context).push(
+                            MaterialPageRoute<void>(
+                              builder: (_) =>
+                                  const PrivacyAndPurchasePolicyPage(),
+                            ),
+                          );
+                        },
+                        child: const Text('隐私政策与购买说明'),
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+            );
+          },
+        );
+      },
     );
   }
 }

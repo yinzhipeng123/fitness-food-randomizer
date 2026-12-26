@@ -9,6 +9,8 @@ import 'package:what_to_eat_today/app/app.dart';
 import 'package:what_to_eat_today/app/app_dependencies.dart';
 import 'package:what_to_eat_today/core/constants/app_constants.dart';
 import 'package:what_to_eat_today/data/database/app_database.dart';
+import 'package:what_to_eat_today/data/services/mock_purchase_service.dart';
+import 'package:what_to_eat_today/domain/entities/entitlement.dart';
 import 'package:what_to_eat_today/domain/entities/user_profile.dart';
 import 'package:what_to_eat_today/domain/services/food_randomizer.dart';
 
@@ -18,6 +20,7 @@ void main() {
   });
 
   Future<AppDependencies> createTestDependencies({
+    bool startTrial = true,
     bool onboardingCompleted = true,
     UserProfile? initialProfile,
   }) async {
@@ -31,7 +34,13 @@ void main() {
       databaseOverride: db,
       seedJsonOverride: seedJson,
       randomizerOverride: FoodRandomizer(random: Random(42)),
+      purchaseServiceOverride: MockPurchaseService(
+        entitlementSource: EntitlementSource.storeKitVerified,
+      ),
     );
+    if (startTrial) {
+      await deps.entitlementController.startSevenDayTrial();
+    }
     if (initialProfile != null) {
       await deps.controller.updateProfile(
         initialProfile.copyWith(hasCompletedOnboarding: onboardingCompleted),
@@ -43,18 +52,29 @@ void main() {
   }
 
   group('End-to-end UI, offline startup, theme, small screen & text scale', () {
-    testWidgets('offline onboarding completes into home and supports random, favorite, library alias search, and detail state switch', (
+    testWidgets('offline trial start + onboarding completes into home and supports random, favorite, library alias search, and detail state switch', (
       WidgetTester tester,
     ) async {
       final AppDependencies deps = await createTestDependencies(
+        startTrial: false,
         onboardingCompleted: false,
       );
-      addTearDown(deps.appDatabase.close);
+      addTearDown(deps.dispose);
 
-      await tester.pumpWidget(WhatToEatApp(controller: deps.controller));
+      await tester.pumpWidget(
+        WhatToEatApp(
+          controller: deps.controller,
+          entitlementController: deps.entitlementController,
+        ),
+      );
       await tester.pumpAndSettle();
 
-      // Onboarding shown on first launch
+      // First-launch 7-day trial welcome page shown before onboarding
+      expect(find.text('欢迎使用「今天吃点啥」'), findsOneWidget);
+      await tester.tap(find.byKey(const Key('start_trial_button')));
+      await tester.pumpAndSettle();
+
+      // Onboarding shown after starting 7-day trial
       expect(find.text('定制你的参考食用量'), findsOneWidget);
       await tester.tap(find.byKey(const Key('onboarding_submit_button')));
       await tester.pumpAndSettle();
@@ -145,9 +165,14 @@ void main() {
       final AppDependencies deps = await createTestDependencies(
         initialProfile: const UserProfile(allergens: <String>['tree_nut']),
       );
-      addTearDown(deps.appDatabase.close);
+      addTearDown(deps.dispose);
 
-      await tester.pumpWidget(WhatToEatApp(controller: deps.controller));
+      await tester.pumpWidget(
+        WhatToEatApp(
+          controller: deps.controller,
+          entitlementController: deps.entitlementController,
+        ),
+      );
       await tester.pumpAndSettle();
 
       // Scroll category bar if needed and tap "坚果" (all nuts are tree_nut allergen -> friendly empty state)
@@ -175,7 +200,7 @@ void main() {
           themePreference: AppThemePreference.dark,
         ),
       );
-      addTearDown(deps.appDatabase.close);
+      addTearDown(deps.dispose);
 
       await tester.pumpWidget(
         MediaQuery(
@@ -184,7 +209,10 @@ void main() {
             textScaler: TextScaler.linear(1.5),
             disableAnimations: true,
           ),
-          child: WhatToEatApp(controller: deps.controller),
+          child: WhatToEatApp(
+            controller: deps.controller,
+            entitlementController: deps.entitlementController,
+          ),
         ),
       );
       await tester.pumpAndSettle();

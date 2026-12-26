@@ -1,23 +1,38 @@
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 
 import '../../../core/constants/app_constants.dart';
+import '../../../domain/entities/entitlement.dart';
 import '../../../domain/entities/food.dart';
 import '../../../domain/entities/user_profile.dart';
 import '../../controllers/app_controller.dart';
+import '../../controllers/entitlement_controller.dart';
+import '../../widgets/debug_entitlement_sheet.dart';
+import '../entitlement/privacy_policy_page.dart';
 
 class ProfilePage extends StatelessWidget {
-  const ProfilePage({super.key, required this.controller});
+  const ProfilePage({
+    super.key,
+    required this.controller,
+    required this.entitlementController,
+  });
 
   final AppController controller;
+  final EntitlementController entitlementController;
 
   @override
   Widget build(BuildContext context) {
     return ListenableBuilder(
-      listenable: controller,
+      listenable: Listenable.merge(<Listenable>[
+        controller,
+        entitlementController,
+      ]),
       builder: (BuildContext context, _) {
         final ThemeData theme = Theme.of(context);
         final ColorScheme scheme = theme.colorScheme;
         final UserProfile profile = controller.profile;
+        final EntitlementSnapshot entitlementSnap =
+            entitlementController.snapshot;
 
         final Map<String, Food> foodById = <String, Food>{
           for (final Food f in controller.approvedFoods) f.id: f,
@@ -371,7 +386,131 @@ class ProfilePage extends StatelessWidget {
               ),
               const SizedBox(height: 18),
 
-              // 5. Privacy & Local Data Management
+              // 5. Trial & Lifetime Pro Entitlement
+              _SectionTitle(title: '试用与永久解锁'),
+              const SizedBox(height: 8),
+              Card(
+                child: Padding(
+                  padding: const EdgeInsets.all(16),
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: <Widget>[
+                      Row(
+                        children: <Widget>[
+                          Icon(
+                            entitlementSnap.accessState ==
+                                    AccessState.proUnlocked
+                                ? Icons.verified_rounded
+                                : Icons.schedule_rounded,
+                            size: 20,
+                            color: scheme.primary,
+                          ),
+                          const SizedBox(width: 8),
+                          Expanded(
+                            child: Text(
+                              entitlementSnap.accessState ==
+                                      AccessState.proUnlocked
+                                  ? (entitlementSnap.isDebugSimulationActive
+                                        ? '永久 Pro 已解锁（Debug 模拟）'
+                                        : '永久 Pro 已解锁')
+                                  : entitlementSnap.remainingTrialBadgeText,
+                              key: const Key('profile_entitlement_status'),
+                              style: theme.textTheme.titleMedium,
+                            ),
+                          ),
+                        ],
+                      ),
+                      const SizedBox(height: 6),
+                      Text(
+                        entitlementSnap.accessState == AccessState.proUnlocked
+                            ? '你已拥有一次性买断的永久使用权限，无任何后续订阅扣费。'
+                            : (entitlementSnap.proProduct != null
+                                  ? '试用期间开放全部功能，不会自动扣费。一次性永久解锁价格：${entitlementSnap.proProduct!.formattedPrice}。'
+                                  : '试用期间开放全部功能，不会自动扣费。到期后可通过 App Store 一次性购买永久解锁。'),
+                        style: theme.textTheme.bodyMedium,
+                      ),
+                      if (entitlementSnap.lastErrorMessage != null) ...<Widget>[
+                        const SizedBox(height: 8),
+                        Text(
+                          entitlementSnap.lastErrorMessage!,
+                          style: theme.textTheme.bodySmall?.copyWith(
+                            color: scheme.error,
+                          ),
+                        ),
+                      ] else if (entitlementSnap.lastStatusMessage !=
+                          null) ...<Widget>[
+                        const SizedBox(height: 8),
+                        Text(
+                          entitlementSnap.lastStatusMessage!,
+                          style: theme.textTheme.bodySmall?.copyWith(
+                            color: scheme.primary,
+                          ),
+                        ),
+                      ],
+                      const SizedBox(height: 12),
+                      if (entitlementSnap.accessState !=
+                          AccessState.proUnlocked) ...<Widget>[
+                        Row(
+                          children: <Widget>[
+                            Expanded(
+                              child: FilledButton(
+                                key: const Key('profile_unlock_pro_button'),
+                                onPressed:
+                                    entitlementSnap.isPurchaseInProgress ||
+                                        entitlementSnap.isRestoring
+                                    ? null
+                                    : () => entitlementController.purchasePro(),
+                                child: Text(
+                                  entitlementSnap.isPurchaseInProgress
+                                      ? '处理中…'
+                                      : '永久解锁',
+                                ),
+                              ),
+                            ),
+                            const SizedBox(width: 10),
+                            Expanded(
+                              child: OutlinedButton(
+                                key: const Key('profile_restore_button'),
+                                onPressed:
+                                    entitlementSnap.isPurchaseInProgress ||
+                                        entitlementSnap.isRestoring
+                                    ? null
+                                    : () => entitlementController
+                                          .restorePurchases(),
+                                child: Text(
+                                  entitlementSnap.isRestoring
+                                      ? '恢复中…'
+                                      : '恢复购买',
+                                ),
+                              ),
+                            ),
+                          ],
+                        ),
+                        const SizedBox(height: 8),
+                      ],
+                      Align(
+                        alignment: Alignment.centerLeft,
+                        child: TextButton.icon(
+                          key: const Key('profile_privacy_policy_button'),
+                          onPressed: () {
+                            Navigator.of(context).push(
+                              MaterialPageRoute<void>(
+                                builder: (_) =>
+                                    const PrivacyAndPurchasePolicyPage(),
+                              ),
+                            );
+                          },
+                          icon: const Icon(Icons.description_outlined, size: 18),
+                          label: const Text('查看隐私政策与购买说明'),
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+              ),
+              const SizedBox(height: 18),
+
+              // 6. Privacy & Local Data Management
               _SectionTitle(title: '数据与隐私说明'),
               const SizedBox(height: 8),
               Card(
@@ -398,9 +537,9 @@ class ProfilePage extends StatelessWidget {
                       ),
                       const SizedBox(height: 8),
                       Text(
-                        '本应用无需注册登录，不连接任何远程服务器，不接入广告 SDK 或第三方行为追踪 SDK。'
+                        '本应用无需注册登录，不连接任何自建服务器，不接入广告 SDK 或第三方行为追踪 SDK。'
                         '你的身体资料、过敏设置、收藏列表（${controller.favoriteIds.length} 项）和最近随机历史'
-                        '（${controller.recentHistory.length} 条）均只保存在当前设备本地。',
+                        '（${controller.recentHistory.length} 条）均只保存在当前设备本地；仅购买或恢复永久 Pro 时与 Apple App Store 通信。',
                         style: theme.textTheme.bodyMedium,
                       ),
                       const SizedBox(height: 10),
@@ -428,6 +567,31 @@ class ProfilePage extends StatelessWidget {
                   ),
                 ),
               ),
+              if (kDebugMode &&
+                  entitlementController.isDebugToolsAllowed) ...<Widget>[
+                const SizedBox(height: 18),
+                _SectionTitle(title: '开发测试（仅 Debug 构建可见）'),
+                const SizedBox(height: 8),
+                Card(
+                  child: ListTile(
+                    key: const Key('profile_debug_panel_button'),
+                    leading: Icon(
+                      Icons.bug_report_outlined,
+                      color: scheme.tertiary,
+                    ),
+                    title: const Text('试用与内购模拟面板'),
+                    subtitle: Text(
+                      '当前状态：${entitlementSnap.accessState.code}'
+                      '${entitlementSnap.isDebugSimulationActive ? '（隔离模拟中）' : '（真实状态）'}',
+                    ),
+                    trailing: const Icon(Icons.chevron_right_rounded),
+                    onTap: () => showDebugEntitlementSheet(
+                      context,
+                      entitlementController,
+                    ),
+                  ),
+                ),
+              ],
             ],
           ),
         );

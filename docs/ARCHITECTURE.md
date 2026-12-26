@@ -17,9 +17,10 @@
 | `sqflite` | iOS / Android 本地 SQLite 数据库 | Flutter 生态最成熟的 SQLite 插件，离线查询与事务可靠 |
 | `sqflite_common_ffi` | 桌面调试及单元测试环境下的 SQLite 实现 | 使数据库仓储测试可在 Windows/Linux/macOS CI 中直接运行真实 SQLite |
 | `path` | 跨平台拼接数据库文件路径 | Dart 官方维护基础库 |
-| `shared_preferences` | 轻量本地用户偏好与个人资料存储 | 官方维护，支持测试环境 `setMockInitialValues` |
+| `shared_preferences` | 轻量本地用户偏好、个人资料与隔离的试用/权益元数据存储 | 官方维护，支持测试环境 `setMockInitialValues` |
+| `in_app_purchase` / `in_app_purchase_storekit` | Apple StoreKit 2 一次性非消耗型内购、价格查询、恢复购买与退款撤销核验（`T3.6-IAP-01`） | Flutter 官方生态维护，原生支持 iOS SwiftPM 与 StoreKit 2 `currentEntitlements` |
 
-不接入任何网络库（`http`/`dio`）、广告 SDK、分析/埋点 SDK 或账号认证 SDK。
+不接入任何自建后端网络库（`http`/`dio`）、广告 SDK、分析/埋点 SDK 或账号认证 SDK。
 
 ---
 
@@ -33,43 +34,55 @@ lib/
 │   └── app_dependencies.dart                # 轻量依赖注入容器（DB、Repos、Services、Controllers）
 ├── core/
 │   ├── constants/
-│   │   └── app_constants.dart               # 全局常量、默认配置、过敏原字典
+│   │   ├── app_constants.dart               # 全局常量、默认配置、过敏原字典
+│   │   └── entitlement_constants.dart       # 试用 168h 与内购商品标识常量（T3.6-IAP-01）
 │   └── utils/
 │       └── number_formatters.dart           # 数值、克数与未知值安全格式化
-├── domain/                                  # 【纯 Dart 层：零 Flutter / SQLite 依赖】
+├── domain/                                  # 【纯 Dart 层：零 Flutter / SQLite / StoreKit 依赖】
 │   ├── entities/
 │   │   ├── category.dart                    # 数据库驱动的分类与标签筛选项
+│   │   ├── entitlement.dart                 # 试用状态机枚举、商品信息、验证权益与快照模型
 │   │   ├── food.dart                        # 食材主实体（含审核状态、来源、文案、过敏原）
 │   │   ├── food_nutrition_state.dart        # 生/熟/干/可食部状态与每 100g 营养成分（可空）
 │   │   ├── nutrition_portion_result.dart    # 个性化参考食用量及透明计算解释
 │   │   ├── random_history_entry.dart        # 随机历史记录实体
 │   │   └── user_profile.dart                # 用户资料、健身目标、过敏原、不喜欢/排除项
 │   ├── repositories/
+│   │   ├── entitlement_storage_repository.dart # 独立试用/已验证权益持久化接口
 │   │   ├── food_repository.dart             # 分类与食材查询接口
+│   │   ├── purchase_service.dart            # 平台内购与权益核验服务接口
 │   │   ├── user_data_repository.dart        # 收藏、随机历史接口
 │   │   └── user_preferences_repository.dart # 个人资料、主题、引导状态接口
 │   └── services/
 │       ├── nutrition_calculator.dart        # 营养规则引擎（分品类单次参考份量 + 生熟换算 + 折算）
-│       └── food_randomizer.dart             # 随机推荐引擎（过滤、防连重、目标加权、多样性平衡）
-├── data/                                    # 【数据访问层】
+│       ├── food_randomizer.dart             # 随机推荐引擎（过滤、防连重、目标加权、多样性平衡）
+│       └── trial_entitlement_engine.dart    # 纯 Dart 168h 试用与防时钟回调状态机
+├── data/                                    # 【数据访问与平台服务层】
 │   ├── database/
 │   │   ├── app_database.dart                # SQLite 打开、建表、版本迁移与事务管理
 │   │   └── database_seeder.dart             # 从本地 JSON 资源增量/幂等初始化核验食材库
-│   └── repositories/
-│       ├── sqlite_food_repository.dart      # 分类、搜索、详情、筛选查询
-│       ├── sqlite_user_data_repository.dart # 收藏与最近 20 条随机历史持久化
-│       └── shared_prefs_user_preferences_repository.dart
+│   ├── repositories/
+│   │   ├── shared_prefs_entitlement_storage_repository.dart # 独立键名 + 校验和权益存储
+│   │   ├── sqlite_food_repository.dart      # 分类、搜索、详情、筛选查询
+│   │   ├── sqlite_user_data_repository.dart # 收藏与最近 20 条随机历史持久化
+│   │   └── shared_prefs_user_preferences_repository.dart
+│   └── services/
+│       ├── storekit_purchase_service.dart   # 官方 in_app_purchase / StoreKit 2 生产实现
+│       └── mock_purchase_service.dart       # 仅测试与 Debug 隔离使用的模拟实现
 └── presentation/                            # 【表现层】
     ├── controllers/
-    │   └── app_controller.dart              # 全局状态协调（ChangeNotifier），供页面订阅
+    │   ├── app_controller.dart              # 食材与个人资料全局状态协调（ChangeNotifier）
+    │   └── entitlement_controller.dart      # 试用生命周期、购买/恢复与 Debug 隔离控制器
     ├── theme/
     │   └── app_theme.dart                   # 奶油白浅色主题 + 深色模式 + 字体排版规范
     ├── widgets/
     │   ├── category_filter_bar.dart         # 数据库驱动的分类胶囊栏
+    │   ├── debug_entitlement_sheet.dart     # 仅 Debug 可见的 7 项试用/购买模拟面板
     │   ├── food_image.dart                  # 食材图片展示（支持真实 WebP 与优雅统一占位）
     │   ├── nutrition_table_card.dart        # 清晰营养数据表格（自动区分未知值与 0）
     │   └── empty_state_view.dart            # 统一友好空状态组件
     └── pages/
+        ├── entitlement/                     # 权益校验页、首次试用介绍页、到期锁定页、隐私与购买说明页
         ├── shell/main_shell_page.dart       # 底部 4 Tab 导航与安全区适配
         ├── onboarding/onboarding_page.dart  # 首次启动轻量资料引导
         ├── random/random_home_page.dart     # 首页：随机推荐与轻量可打断动画

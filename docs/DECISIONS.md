@@ -56,3 +56,12 @@
   - 在仓库根目录维护 `codemagic.yaml`，提供主工作流 `ios-adhoc-release`（App Store Connect API 自动获取 Ad Hoc 签名文件）与备用工作流 `ios-adhoc-manual`（Codemagic Code Signing Identities 手动上传 `.p12` 与 `.mobileprovision`），两种方式均严格执行 `flutter analyze`、`flutter test`、SwiftPM/CocoaPods 条件适配、`xcode-project use-profiles` 与 `flutter build ipa --release`。
   - 所有签名凭据仅保存在 Codemagic 安全控制台，`.gitignore` 强制屏蔽 `.p12/.p8/.mobileprovision/.cer/.key` 等敏感文件。
 - **原因**：本地为 Windows 环境无法直接运行 Xcode；Ad Hoc 分发面向已注册 UDID 的测试 iPhone，无需提交 App Store 审核即可通过 Codemagic 构建页或合规 HTTPS OTA 方式完成真机功能验收。
+
+## ADR-011：7 天免费试用 + 一次性买断永久 Pro 架构与 Guideline 3.1.1 合规策略（`T3.6-IAP-01`）
+- **日期**：2026-12-27
+- **决策**：
+  - 接入 Flutter 官方 `in_app_purchase` 与 `in_app_purchase_storekit`（默认 StoreKit 2，支持 iOS SwiftPM），设计纯 Dart 试用与权益状态机（`NOT_STARTED` / `TRIAL_ACTIVE` / `TRIAL_EXPIRED` / `PRO_UNLOCKED` / `ENTITLEMENT_CHECKING`，优先级 `已验证永久 Pro > 有效试用 > 试用到期`）。
+  - 永久解锁使用唯一必选的非消耗型 IAP：`com.yinzhipeng.fitnessfood.pro`，价格完全由 App Store 实时返回，严禁硬编码；`com.yinzhipeng.fitnessfood.trial7d` 仅作为可选常量预留，不假设 App Store Connect 必然开放 ¥0 非消耗型档位，且不擅自切换为自动续费订阅。
+  - 在 `WhatToEatApp` 根部通过 `MaterialApp.builder` 替换主 Navigator 实施不可绕过门禁（防返回键、手势、深层链接、前后台切换与重启绕过）；试用到期绝不删除 SQLite 收藏/历史或个人设置，清除个人资料亦绝不重置试用或 Pro 权益。
+  - 所有 Debug 测试模拟入口严格以编译期 `kDebugMode` 与独立内存状态隔离，Release 构建完全禁用模拟购买与试用绕过，且生产本地存储拒绝写入或读取 `debugSimulated` 来源。
+- **原因**：满足已确定的非订阅一次性买断商业模式、Apple App Review Guideline 3.1.1 透明披露要求与低维护无自建服务器原则，同时诚实保留纯本地离线试用防卸载重装的客观边界并在 `docs/IAP_GUIDE.md` 规划二期 Keychain / StoreKit 2 `AppTransaction` 增强路径。

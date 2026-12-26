@@ -25,8 +25,19 @@
 - [x] `[T3.5-PUSH-01]` 统一本地分支为 `main` 并推送至 `origin/main`（首次推送 `8b47005`，收尾同步 `3e34552`）；已核实旧中文目录无独有未备份文件并已彻底删除
 - [x] `[T3.5-SIGN-01]` 修复 Codemagic `ios-adhoc-manual` 手动签名证书引用错误（已将 `codemagic.yaml` 中 `ios_distribution_cert` 改为 `"测试证书"` 并保留 `fitness_food_adhoc_profile`；已在 `C:\PycharmProjects\fitness_food_randomizer` 完成 YAML 语法/签名校验、`flutter analyze`（0 issues）、`flutter test`（19/19 通过），并提交推送至 `origin/main`）
 - [x] 用户在 Apple Developer Portal 与 Codemagic 完成 Bundle ID `com.yinzhipeng.fitnessfood`、Ad Hoc 描述文件（`fitness_food_adhoc_profile`）及 Apple Distribution 证书（`测试证书`）配置
-- [ ] 触发 Codemagic `ios-adhoc-manual` 云端构建，产出 Ad Hoc `.ipa` 与构建日志（签名凭据已匹配通过；因原 `flutter: stable` 触发 18 条 `deprecated_member_use` info 中断于 `flutter analyze`，已在本地将 `codemagic.yaml` 锁定为 `flutter: 3.47.9` 并通过校验，待确认推送后重跑）
+- [x] 将 `codemagic.yaml` Flutter 版本从浮动 `stable` 锁定为 `3.47.9` 并推送至 `origin/main`（`527c915`），解决云端新版 `stable` 的 `deprecated_member_use` 静态分析拦截
+- [ ] 触发 Codemagic `ios-adhoc-manual` 云端构建，产出 Ad Hoc `.ipa` 与构建日志
 - [ ] 通过 Codemagic 构建页安装链接/二维码（或合规 HTTPS OTA）在已注册 iPhone 上完成安装与 12 项真机验收
+
+## Phase 3.6：7 天免费试用与一次性永久买断内购系统（`T3.6-IAP-01`，客户端实现已完成，待 App Store Connect 配置与真机联调）
+- [x] `[T3.6-IAP-01]` 核查 Apple App Review Guideline 3.1.1 及 App Store Connect 非消耗型 IAP 定价限制，输出合规方案与接入指南（`docs/IAP_GUIDE.md`、`ADR-011`）
+- [x] `[T3.6-IAP-01]` 接入官方 `in_app_purchase` (`3.3.2`) + `in_app_purchase_storekit` (`0.4.17+1`) 并保持 `codemagic.yaml` 与现有签名引用完全不变
+- [x] `[T3.6-IAP-01]` 实现纯 Dart 168 小时试用与权益状态机（`NOT_STARTED`/`TRIAL_ACTIVE`/`TRIAL_EXPIRED`/`PRO_UNLOCKED`/`ENTITLEMENT_CHECKING`）、防系统时间回调与优先级仲裁
+- [x] `[T3.6-IAP-01]` 实现 `StoreKitPurchaseService`（实时拉取价格、购买/取消/失败/恢复/退款撤销核验）与隔离的 `MockPurchaseService`
+- [x] `[T3.6-IAP-01]` 实现根级不可绕过门禁、首次启动试用页、首页非遮挡剩余天数条、试用到期全屏锁定页、隐私政策与购买说明页及仅 Debug 构建可见的 7 项测试模拟面板
+- [x] `[T3.6-IAP-01]` 新增 13 项状态机/控制器/防绕过/Debug 隔离自动化测试，`flutter analyze`（0 issues）与 `flutter test`（32/32 全部通过）
+- [ ] `[T3.6-IAP-01]` 用户在 App Store Connect 确认《付费 App 协议》并创建非消耗型商品 `com.yinzhipeng.fitnessfood.pro`（按需核实 `trial7d` 是否存在 ¥0 档位）
+- [ ] `[T3.6-IAP-01]` 在 iPhone 真机 + Apple Sandbox 账户完成真实 StoreKit 价格拉取、购买、取消、恢复购买与退款撤销验收
 
 ## Phase 4：食材数据分批扩充（20 → 100 → 200 → 300 → 400，待执行）
 - [ ] Batch 2：扩充至 100 种食材
