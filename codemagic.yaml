@@ -10,7 +10,7 @@
 #
 # 方案 B（备用，工作流 ios-adhoc-manual）：
 #   无需 App Store Connect API Key：在 Codemagic Team/Application Settings -> Code signing identities 中
-#   手动上传 `.p12` 发布证书（Reference name: `ios_distribution_cert`）与 Ad Hoc `.mobileprovision`
+#   手动上传 `.p12` 发布证书（Reference name: `测试证书`）与 Ad Hoc `.mobileprovision`
 #   （Reference name: `fitness_food_adhoc_profile`），然后手动触发 `ios-adhoc-manual` 工作流。
 
 workflows:
@@ -87,7 +87,7 @@ workflows:
         provisioning_profiles:
           - fitness_food_adhoc_profile
         certificates:
-          - ios_distribution_cert
+          - "测试证书"
       vars:
         BUNDLE_ID: "com.yinzhipeng.fitnessfood"
         APP_BUILD_NAME: "1.0.0"

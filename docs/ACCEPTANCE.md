@@ -2,7 +2,7 @@
 
 > 本文件严格区分「已完成并验证」「已配置但未验证」「尚未执行」的条目。禁止将「YAML 已创建」等同于「Codemagic 构建成功」，禁止在未实测的情况下勾选真机项。
 
-## 1. 环境说明（核验日期：2026-12-24）
+## 1. 环境说明（核验日期：2026-12-26）
 
 - **唯一有效本地开发目录**：`C:\PycharmProjects\fitness_food_randomizer`（所有 AI Agent、Git、Flutter 与 Codemagic 操作均以此目录为准）
 - **开发机 OS**：Windows 11（无 macOS / Xcode，无 Android SDK）
@@ -12,17 +12,17 @@
   - `flutter analyze`：**已通过**（`No issues found!`，退出码 0，彻底解决原中文路径 LSP 异常）
   - `flutter test --reporter expanded`：**已通过**（**19 / 19 全部通过**，退出码 0，纯离线运行）
   - `ios/Runner/Info.plist` XML 校验：**已通过**（`CFBundleDisplayName=今天吃点啥`、`CFBundleDevelopmentRegion=zh_CN`、`CFBundleLocalizations=[zh_CN, en]`、`ITSAppUsesNonExemptEncryption=False`）
-  - `codemagic.yaml` 语法校验：**已通过**
+  - `codemagic.yaml` 语法与签名配置校验：**已通过**（UTF-8 无 BOM，Dart `package:yaml` 解析通过；`ios-adhoc-manual` 证书为 `"测试证书"`、描述文件为 `fitness_food_adhoc_profile`，`BUNDLE_ID` 与 Xcode 工程一致）
 
 ## 2. iOS 云端构建与真机安装状态
 
 | 项目 | 配置内容 | 当前状态 |
 |---|---|---|
 | 唯一英文开发目录 | `C:\PycharmProjects\fitness_food_randomizer`（完整工程、Git 历史与文档） | **已完成并验证** |
-| GitHub 私有仓库 | `https://github.com/yinzhipeng123/fitness-food-randomizer.git`（已创建并绑定为 `origin`、`git ls-remote` 连通且为空仓库，等待用户确认 `git push`） | **已绑定，待用户确认推送** |
-| iOS 应用配置 | Display Name=`今天吃点啥`，Bundle ID=`com.yinzhipeng.fitnessfood`，Version=`1.0.0` Build=`1`，Deployment Target=`15.0`，默认简体中文，全套无透明通道 AppIcon 与奶油白启动屏 | **本地已配置，待 Apple Portal 查重与云端编译验证** |
-| Codemagic 工作流 | `codemagic.yaml`（`ios-adhoc-release` + `ios-adhoc-manual`，macOS M2、`flutter: stable`、`xcode: latest`） | **已配置但未云端执行验证** |
-| iOS Ad Hoc 代码签名 | Apple Developer Team / iOS Distribution Certificate / Ad Hoc Profile / 测试 iPhone UDID | **需用户在 Apple Developer Portal 与 Codemagic 控制台手动授权配置** |
+| GitHub 私有仓库 | `https://github.com/yinzhipeng123/fitness-food-randomizer.git`（分支 `main` 已追踪并同步至 `origin/main`） | **已完成并验证** |
+| iOS 应用配置 | Display Name=`今天吃点啥`，Bundle ID=`com.yinzhipeng.fitnessfood`，Version=`1.0.0` Build=`1`，Deployment Target=`15.0`，默认简体中文，全套无透明通道 AppIcon 与奶油白启动屏 | **本地已配置，待云端编译验证** |
+| Codemagic 工作流 | `codemagic.yaml`（`ios-adhoc-release` + `ios-adhoc-manual`，macOS M2、`flutter: stable`、`xcode: latest`） | **已修复 `ios-adhoc-manual` 手动签名证书引用为 `"测试证书"`（`T3.5-SIGN-01`），已完成本地 YAML 校验、`flutter analyze`、`flutter test` 与推送；尚未重新执行云端构建验证** |
+| iOS Ad Hoc 代码签名 | 手动签名已确认存在：证书 `测试证书`（Apple Distribution）、描述文件 `fitness_food_adhoc_profile`（Ad Hoc，Bundle ID=`com.yinzhipeng.fitnessfood`） | **首次试跑因证书引用名不匹配（`ios_distribution_cert`）失败；已修正为 `"测试证书"` 并完成本地验证与推送，可重新触发 `ios-adhoc-manual` 复测** |
 | iOS IPA 产物与 OTA 安装 | Codemagic 构建页下载 / 内置二维码安装或 HTTPS `manifest.plist` OTA | **尚未完成（依赖云端首次成功构建）** |
 
 ## 3. 自动化功能与质量验收矩阵
