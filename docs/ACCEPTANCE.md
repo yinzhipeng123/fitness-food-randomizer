@@ -12,7 +12,7 @@
   - `flutter analyze`：**已通过**（`No issues found!`，退出码 0，彻底解决原中文路径 LSP 异常）
   - `flutter test --reporter expanded`：**已通过**（**19 / 19 全部通过**，退出码 0，纯离线运行）
   - `ios/Runner/Info.plist` XML 校验：**已通过**（`CFBundleDisplayName=今天吃点啥`、`CFBundleDevelopmentRegion=zh_CN`、`CFBundleLocalizations=[zh_CN, en]`、`ITSAppUsesNonExemptEncryption=False`）
-  - `codemagic.yaml` 语法与签名配置校验：**已通过**（UTF-8 无 BOM，Dart `package:yaml` 解析通过；`ios-adhoc-manual` 证书为 `"测试证书"`、描述文件为 `fitness_food_adhoc_profile`，`BUNDLE_ID` 与 Xcode 工程一致）
+  - `codemagic.yaml` 语法与签名配置校验：**已通过**（UTF-8 无 BOM，Dart `package:yaml` 解析通过；已锁定 `flutter: 3.47.9`，`ios-adhoc-manual` 证书为 `"测试证书"`、描述文件为 `fitness_food_adhoc_profile`，`BUNDLE_ID` 与 Xcode 工程一致）
 
 ## 2. iOS 云端构建与真机安装状态
 
@@ -21,8 +21,8 @@
 | 唯一英文开发目录 | `C:\PycharmProjects\fitness_food_randomizer`（完整工程、Git 历史与文档） | **已完成并验证** |
 | GitHub 私有仓库 | `https://github.com/yinzhipeng123/fitness-food-randomizer.git`（分支 `main` 已追踪并同步至 `origin/main`） | **已完成并验证** |
 | iOS 应用配置 | Display Name=`今天吃点啥`，Bundle ID=`com.yinzhipeng.fitnessfood`，Version=`1.0.0` Build=`1`，Deployment Target=`15.0`，默认简体中文，全套无透明通道 AppIcon 与奶油白启动屏 | **本地已配置，待云端编译验证** |
-| Codemagic 工作流 | `codemagic.yaml`（`ios-adhoc-release` + `ios-adhoc-manual`，macOS M2、`flutter: stable`、`xcode: latest`） | **已修复 `ios-adhoc-manual` 手动签名证书引用为 `"测试证书"`（`T3.5-SIGN-01`），已完成本地 YAML 校验、`flutter analyze`、`flutter test` 与推送；尚未重新执行云端构建验证** |
-| iOS Ad Hoc 代码签名 | 手动签名已确认存在：证书 `测试证书`（Apple Distribution）、描述文件 `fitness_food_adhoc_profile`（Ad Hoc，Bundle ID=`com.yinzhipeng.fitnessfood`） | **首次试跑因证书引用名不匹配（`ios_distribution_cert`）失败；已修正为 `"测试证书"` 并完成本地验证与推送，可重新触发 `ios-adhoc-manual` 复测** |
+| Codemagic 工作流 | `codemagic.yaml`（`ios-adhoc-release` + `ios-adhoc-manual`，macOS M2、`flutter: 3.47.9`、`xcode: latest`） | **`T3.5-SIGN-01` 推送后已通过云端签名检查；因旧配置 `flutter: stable` 产生 18 条 `deprecated_member_use` info 导致 `flutter analyze` 失败；本地已锁定 `flutter: 3.47.9` 并通过校验，待确认推送后复测** |
+| iOS Ad Hoc 代码签名 | 手动签名已确认存在：证书 `测试证书`（Apple Distribution）、描述文件 `fitness_food_adhoc_profile`（Ad Hoc，Bundle ID=`com.yinzhipeng.fitnessfood`） | **Codemagic 凭据拉取阶段已通过匹配校验；Xcode 归档与 `.ipa` 导出签名待下次云端完整构建验证** |
 | iOS IPA 产物与 OTA 安装 | Codemagic 构建页下载 / 内置二维码安装或 HTTPS `manifest.plist` OTA | **尚未完成（依赖云端首次成功构建）** |
 
 ## 3. 自动化功能与质量验收矩阵

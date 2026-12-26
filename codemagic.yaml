@@ -27,7 +27,7 @@ workflows:
       vars:
         BUNDLE_ID: "com.yinzhipeng.fitnessfood"
         APP_BUILD_NAME: "1.0.0"
-      flutter: stable
+      flutter: 3.47.9
       xcode: latest
       cocoapods: default
     cache:
@@ -91,7 +91,7 @@ workflows:
       vars:
         BUNDLE_ID: "com.yinzhipeng.fitnessfood"
         APP_BUILD_NAME: "1.0.0"
-      flutter: stable
+      flutter: 3.47.9
       xcode: latest
       cocoapods: default
     cache:

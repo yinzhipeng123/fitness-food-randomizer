@@ -25,7 +25,7 @@
 - [x] `[T3.5-PUSH-01]` 统一本地分支为 `main` 并推送至 `origin/main`（首次推送 `8b47005`，收尾同步 `3e34552`）；已核实旧中文目录无独有未备份文件并已彻底删除
 - [x] `[T3.5-SIGN-01]` 修复 Codemagic `ios-adhoc-manual` 手动签名证书引用错误（已将 `codemagic.yaml` 中 `ios_distribution_cert` 改为 `"测试证书"` 并保留 `fitness_food_adhoc_profile`；已在 `C:\PycharmProjects\fitness_food_randomizer` 完成 YAML 语法/签名校验、`flutter analyze`（0 issues）、`flutter test`（19/19 通过），并提交推送至 `origin/main`）
 - [x] 用户在 Apple Developer Portal 与 Codemagic 完成 Bundle ID `com.yinzhipeng.fitnessfood`、Ad Hoc 描述文件（`fitness_food_adhoc_profile`）及 Apple Distribution 证书（`测试证书`）配置
-- [ ] 触发 Codemagic `ios-adhoc-manual` 云端构建，产出 Ad Hoc `.ipa` 与构建日志
+- [ ] 触发 Codemagic `ios-adhoc-manual` 云端构建，产出 Ad Hoc `.ipa` 与构建日志（签名凭据已匹配通过；因原 `flutter: stable` 触发 18 条 `deprecated_member_use` info 中断于 `flutter analyze`，已在本地将 `codemagic.yaml` 锁定为 `flutter: 3.47.9` 并通过校验，待确认推送后重跑）
 - [ ] 通过 Codemagic 构建页安装链接/二维码（或合规 HTTPS OTA）在已注册 iPhone 上完成安装与 12 项真机验收
 
 ## Phase 4：食材数据分批扩充（20 → 100 → 200 → 300 → 400，待执行）
