@@ -65,3 +65,11 @@
   - 在 `WhatToEatApp` 根部通过 `MaterialApp.builder` 替换主 Navigator 实施不可绕过门禁（防返回键、手势、深层链接、前后台切换与重启绕过）；试用到期绝不删除 SQLite 收藏/历史或个人设置，清除个人资料亦绝不重置试用或 Pro 权益。
   - 所有 Debug 测试模拟入口严格以编译期 `kDebugMode` 与独立内存状态隔离，Release 构建完全禁用模拟购买与试用绕过，且生产本地存储拒绝写入或读取 `debugSimulated` 来源。
 - **原因**：满足已确定的非订阅一次性买断商业模式、Apple App Review Guideline 3.1.1 透明披露要求与低维护无自建服务器原则，同时诚实保留纯本地离线试用防卸载重装的客观边界并在 `docs/IAP_GUIDE.md` 规划二期 Keychain / StoreKit 2 `AppTransaction` 增强路径。
+
+## ADR-012：500 种健康单食材主清单、阶段 B 50 种 USDA 核验与高合规离线 WebP 图片体系（`T4.1-FOOD-01`）
+- **日期**：2026-12-27
+- **决策**：
+  - 建立结构化 500 种健康单食材总清单（`docs/catalog/food_catalog_500.json` + `docs/FOOD_CATALOG_500.md`），严格匹配 8 大目标分类配额（肉禽与蛋类 65、鱼虾海鲜 60、蔬菜菌菇 110、水果莓类 85、全谷物与薯类 55、豆类及豆制品 45、坚果与种子 35、乳制品及其他 45），清晰区分 `single_whole_ingredient` 与 `minimally_processed_single_food`，零复合菜谱、零重复凑数；未核验条目统一标记 `pending_verification`，严禁提前写入虚构营养数值。
+  - 保持现有 10 个 SQLite 分类 ID（含 `high_protein` 标签组）与原 20 种食材稳定 ID 不变，将应用活跃种子库由 `1.0.0-starter20`（20 种）升级至 `2.0.0-batch50`（50 种 USDA FDC SR Legacy/Foundation 核验单食材），并同步改造 `DatabaseSeeder` 为事务内原位 `UPDATE` + `INSERT`，彻底消除 `PRAGMA foreign_keys = ON` 下 `INSERT OR REPLACE` 可能触发 `ON DELETE CASCADE` 误删老用户收藏与随机历史的隐患。
+  - 在 `Food` 实体增加 `imageAsset` 规范字段并在 `FoodImage` 引入按场景限宽解码（`cacheWidth: 256 / 960`）、`gaplessPlayback` 与无崩溃 `errorBuilder` 占位回退；仅采纳经人工视觉逐图复核且具备明确商业许可（`CC0` / `Public domain` / `CC BY`，零 `NC`/`ND`/`SA`/`GFDL`）的 `560×420` WebP 真实食材摄影，首批如实覆盖 **30 / 50（60.0%）**，其余 20 种保持优雅占位图等待阶段 C 补齐，绝不凑数。
+- **原因**：在保证科学严谨性、商业版权零风险、安装包体积可控（当前 50 食材 + 30 WebP 约 `1.04 MiB`，推算 500 食材全图约 `15–17 MB`）及老用户升级数据零丢失的前提下，以可自动化验证的节奏推进 `20 → 50 → 300–500` 扩库。

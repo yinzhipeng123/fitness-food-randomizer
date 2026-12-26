@@ -1,5 +1,6 @@
 {
-  "seedVersion": "1.0.0-starter20",
+  "seedVersion": "2.0.0-batch50",
+  "taskId": "T4.1-FOOD-01",
   "categories": [
     {
       "id": "high_protein",
@@ -13,8 +14,8 @@
     },
     {
       "id": "meat_poultry",
-      "name": "肉类与禽类",
-      "shortName": "肉禽",
+      "name": "肉禽与蛋类",
+      "shortName": "肉禽蛋",
       "kind": "primary",
       "tagKey": null,
       "sortOrder": 20,
@@ -43,7 +44,7 @@
     },
     {
       "id": "grain_tuber",
-      "name": "谷物与薯类",
+      "name": "全谷物与薯类",
       "shortName": "主食",
       "kind": "primary",
       "tagKey": null,
@@ -63,7 +64,7 @@
     },
     {
       "id": "legume",
-      "name": "豆类与豆制品",
+      "name": "豆类及豆制品",
       "shortName": "豆类",
       "kind": "primary",
       "tagKey": null,
@@ -83,7 +84,7 @@
     },
     {
       "id": "dairy_egg",
-      "name": "乳制品与蛋类",
+      "name": "乳制品及其他",
       "shortName": "乳制品",
       "kind": "primary",
       "tagKey": null,
@@ -107,18 +108,37 @@
       "id": "food_chicken_breast",
       "nameZh": "鸡胸肉",
       "nameEn": "Chicken Breast",
-      "aliases": ["鸡脯肉", "去皮鸡胸", "鸡大胸"],
+      "aliases": [
+        "鸡脯肉",
+        "去皮鸡胸",
+        "鸡大胸"
+      ],
       "primaryCategoryId": "meat_poultry",
       "portionGroup": "high_protein",
-      "nutritionTags": ["high_protein", "low_fat", "high_satiety", "muscle_friendly"],
-      "imagePath": "assets/images/placeholder_food.webp",
-      "imageLicense": "项目原创统一占位图（Phase 5 将替换为合规授权实拍 WebP）",
+      "nutritionTags": [
+        "high_protein",
+        "low_fat",
+        "high_satiety",
+        "muscle_friendly"
+      ],
+      "imagePath": "assets/images/foods/food_chicken_breast.webp",
+      "imageLicense": "CC0 | 作者：kakyusei | 来源：Wikimedia Commons (File:Raw chicken slices.jpg) https://commons.wikimedia.org/wiki/File:Raw_chicken_slices.jpg",
       "ediblePart": "去皮去骨纯瘦鸡胸肉",
       "defaultStateCode": "raw",
       "oneLineBenefit": "优质高蛋白且脂肪含量低，易获取也便于控制每日蛋白摄入。",
-      "keyVitamins": ["烟酸（维生素B3）", "维生素B6"],
-      "keyMinerals": ["磷", "硒", "钾"],
-      "featuredNutrients": ["完全蛋白质", "肌肽"],
+      "keyVitamins": [
+        "烟酸（维生素B3）",
+        "维生素B6"
+      ],
+      "keyMinerals": [
+        "磷",
+        "硒",
+        "钾"
+      ],
+      "featuredNutrients": [
+        "完全蛋白质",
+        "肌肽"
+      ],
       "whyRecommended": "鸡胸肉富含人体必需氨基酸比例均衡的优质蛋白质，同时脂肪含量相对较低，是日常健身饮食中性价比很高且容易精准控量的蛋白质来源。",
       "bodyBenefits": "充足的优质蛋白质为身体提供必需氨基酸，支持日常组织修复、免疫蛋白合成及基础代谢所需的正常生理功能；B族维生素参与能量代谢。",
       "fitnessValue": "在规律力量训练与全天蛋白质摄入充足的前提下，有助于支持肌肉蛋白合成与训练后恢复；在控制总能量的减脂期，也有助于维持饱腹感与瘦体重。",
@@ -126,8 +146,8 @@
       "precautions": "禽肉必须彻底烹熟（中心温度达 74°C 以上）再食用；市售即食鸡胸肉常含较高钠，选购时建议查看配料表与营养成分表。",
       "allergens": [],
       "dataSource": "USDA FoodData Central SR Legacy (#171077 生 / #171477 熟) 并核对《中国食物成分表》常见去皮口径",
-      "dataVersion": "v1.0.0",
-      "lastVerifiedDate": "2026-12-24",
+      "dataVersion": "v2.0.0",
+      "lastVerifiedDate": "2026-12-27",
       "reviewStatus": "approved",
       "states": [
         {
@@ -158,24 +178,46 @@
           "typicalServingMaxG": 155.0,
           "referenceNote": "USDA FDC #171477，烹熟收率约 75%"
         }
-      ]
+      ],
+      "imageAsset": "assets/images/foods/food_chicken_breast.webp"
     },
     {
       "id": "food_beef_tenderloin",
       "nameZh": "牛里脊",
       "nameEn": "Beef Tenderloin (Lean)",
-      "aliases": ["牛柳", "菲力", "瘦牛肉"],
+      "aliases": [
+        "牛柳",
+        "菲力",
+        "瘦牛肉"
+      ],
       "primaryCategoryId": "meat_poultry",
       "portionGroup": "high_protein",
-      "nutritionTags": ["high_protein", "iron_rich", "mineral_rich", "muscle_friendly"],
-      "imagePath": "assets/images/placeholder_food.webp",
-      "imageLicense": "项目原创统一占位图（Phase 5 将替换为合规授权实拍 WebP）",
+      "nutritionTags": [
+        "high_protein",
+        "iron_rich",
+        "mineral_rich",
+        "muscle_friendly"
+      ],
+      "imagePath": "assets/images/foods/food_beef_tenderloin.webp",
+      "imageLicense": "CC0 1.0 | 作者：Openverse Contributor | 来源：Openverse (rawpixel) (Beef steaks. Free food) https://www.rawpixel.com/image/5901728/beef-steaks-free-food-public-domain-cc0-photo",
       "ediblePart": "剔除可见脂肪的纯瘦牛里脊肉",
       "defaultStateCode": "raw",
       "oneLineBenefit": "肉质细嫩的瘦红肉，富含优质蛋白、血红素铁、锌与维生素B12。",
-      "keyVitamins": ["维生素B12", "烟酸（维生素B3）", "维生素B6"],
-      "keyMinerals": ["血红素铁", "锌", "硒", "磷"],
-      "featuredNutrients": ["天然肌酸", "血红素铁"],
+      "keyVitamins": [
+        "维生素B12",
+        "烟酸（维生素B3）",
+        "维生素B6"
+      ],
+      "keyMinerals": [
+        "血红素铁",
+        "锌",
+        "硒",
+        "磷"
+      ],
+      "featuredNutrients": [
+        "天然肌酸",
+        "血红素铁"
+      ],
       "whyRecommended": "牛里脊是牛肉中脂肪比例相对偏低的瘦肉部位，既能高效提供优质蛋白，又富含较易被人体吸收利用的血红素铁、锌和维生素B12。",
       "bodyBenefits": "血红素铁有助于维持正常血红蛋白水平和氧气运输，锌和维生素B12支持正常免疫、神经功能及红细胞生成。",
       "fitnessValue": "配合抗阻训练与整体均衡饮食时，优质蛋白与天然存在的肌酸有助于支持力量训练恢复与肌肉维护；适度轮换瘦红肉可丰富日常蛋白来源。",
@@ -183,8 +225,8 @@
       "precautions": "红肉建议适量多样化摄入，并与白肉、鱼虾、豆制品轮换；尽量剔除可见肥油并注意加热熟透。",
       "allergens": [],
       "dataSource": "USDA FoodData Central SR Legacy (#170208 生 / #170209 熟)",
-      "dataVersion": "v1.0.0",
-      "lastVerifiedDate": "2026-12-24",
+      "dataVersion": "v2.0.0",
+      "lastVerifiedDate": "2026-12-27",
       "reviewStatus": "approved",
       "states": [
         {
@@ -215,33 +257,57 @@
           "typicalServingMaxG": 140.0,
           "referenceNote": "USDA FDC #170209，烹熟收率约 74%"
         }
-      ]
+      ],
+      "imageAsset": "assets/images/foods/food_beef_tenderloin.webp"
     },
     {
       "id": "food_egg",
       "nameZh": "鸡蛋",
       "nameEn": "Whole Chicken Egg",
-      "aliases": ["全蛋", "水煮蛋", "鸡子"],
-      "primaryCategoryId": "dairy_egg",
+      "aliases": [
+        "全蛋",
+        "水煮蛋",
+        "鸡子"
+      ],
+      "primaryCategoryId": "meat_poultry",
       "portionGroup": "high_protein",
-      "nutritionTags": ["high_protein", "high_satiety", "muscle_friendly", "mineral_rich"],
-      "imagePath": "assets/images/placeholder_food.webp",
-      "imageLicense": "项目原创统一占位图（Phase 5 将替换为合规授权实拍 WebP）",
+      "nutritionTags": [
+        "high_protein",
+        "high_satiety",
+        "muscle_friendly",
+        "mineral_rich"
+      ],
+      "imagePath": "assets/images/foods/food_egg.webp",
+      "imageLicense": "CC0 | 作者：safaritravelplus | 来源：Wikimedia Commons (File:A Tray Of Eggs.jpg) https://commons.wikimedia.org/wiki/File:A_Tray_Of_Eggs.jpg",
       "ediblePart": "去壳全蛋（蛋白与蛋黄）",
       "defaultStateCode": "cooked",
       "oneLineBenefit": "氨基酸模式接近人体需求的优质全蛋白，蛋黄富含胆碱与脂溶性营养。",
-      "keyVitamins": ["维生素D", "维生素B12", "维生素B2（核黄素）", "维生素A"],
-      "keyMinerals": ["硒", "磷"],
-      "featuredNutrients": ["胆碱", "叶黄素与玉米黄质", "卵磷脂"],
+      "keyVitamins": [
+        "维生素D",
+        "维生素B12",
+        "维生素B2（核黄素）",
+        "维生素A"
+      ],
+      "keyMinerals": [
+        "硒",
+        "磷"
+      ],
+      "featuredNutrients": [
+        "胆碱",
+        "叶黄素与玉米黄质",
+        "卵磷脂"
+      ],
       "whyRecommended": "鸡蛋被称为营养密度均衡的日常基础食材，蛋白提供高利用率蛋白质，蛋黄提供胆碱、维生素D、叶黄素和多种微量营养素。",
       "bodyBenefits": "胆碱支持正常神经传导和细胞膜结构，叶黄素和玉米黄质有益于日常眼部视觉保护，全蛋蛋白质支持组织更新与日常免疫功能。",
       "fitnessValue": "烹饪便捷、饱腹感较好，无论是早餐还是训练后加餐都易于安排；保留适量蛋黄有助于获取单吃蛋清所缺乏的微量营养素。",
       "eatingSuggestions": "优先水煮、蒸蛋羹或少油嫩炒，尽量避免反复高温油炸；一枚中等去壳鸡蛋约重 50 g。",
       "precautions": "鸡蛋属于常见过敏原；建议充分煮熟以降低沙门氏菌风险；合并高胆固醇血症或需控制膳食胆固醇的人群，请遵医嘱安排蛋黄摄入量。",
-      "allergens": ["egg"],
+      "allergens": [
+        "egg"
+      ],
       "dataSource": "USDA FoodData Central SR Legacy (#173424 水煮全蛋 / #171287 生全蛋)",
-      "dataVersion": "v1.0.0",
-      "lastVerifiedDate": "2026-12-24",
+      "dataVersion": "v2.0.0",
+      "lastVerifiedDate": "2026-12-27",
       "reviewStatus": "approved",
       "states": [
         {
@@ -272,33 +338,56 @@
           "typicalServingMaxG": 150.0,
           "referenceNote": "USDA FDC #171287"
         }
-      ]
+      ],
+      "imageAsset": "assets/images/foods/food_egg.webp"
     },
     {
       "id": "food_salmon",
       "nameZh": "三文鱼",
       "nameEn": "Atlantic Salmon",
-      "aliases": ["大西洋鲑", "鲑鱼"],
+      "aliases": [
+        "大西洋鲑",
+        "鲑鱼"
+      ],
       "primaryCategoryId": "seafood",
       "portionGroup": "high_protein",
-      "nutritionTags": ["high_protein", "omega_3", "healthy_fat", "muscle_friendly"],
-      "imagePath": "assets/images/placeholder_food.webp",
-      "imageLicense": "项目原创统一占位图（Phase 5 将替换为合规授权实拍 WebP）",
+      "nutritionTags": [
+        "high_protein",
+        "omega_3",
+        "healthy_fat",
+        "muscle_friendly"
+      ],
+      "imagePath": "assets/images/foods/food_salmon.webp",
+      "imageLicense": "CC0 | 作者：FULVIO_TOGNON | 来源：Wikimedia Commons (File:Raw salmon fillets.jpg) https://commons.wikimedia.org/wiki/File:Raw_salmon_fillets.jpg",
       "ediblePart": "去骨鱼肉",
       "defaultStateCode": "raw",
       "oneLineBenefit": "兼顾优质蛋白与长链 Omega-3 脂肪酸（EPA/DHA）的代表性深海鱼。",
-      "keyVitamins": ["维生素D", "维生素B12", "维生素B6", "烟酸"],
-      "keyMinerals": ["硒", "钾", "磷"],
-      "featuredNutrients": ["Omega-3（EPA/DHA）", "虾青素"],
+      "keyVitamins": [
+        "维生素D",
+        "维生素B12",
+        "维生素B6",
+        "烟酸"
+      ],
+      "keyMinerals": [
+        "硒",
+        "钾",
+        "磷"
+      ],
+      "featuredNutrients": [
+        "Omega-3（EPA/DHA）",
+        "虾青素"
+      ],
       "whyRecommended": "三文鱼在提供优质动物蛋白的同时，富含 EPA 与 DHA 等长链 Omega-3 多不饱和脂肪酸及维生素D，有助于丰富日常脂肪酸结构。",
       "bodyBenefits": "Omega-3 脂肪酸支持心血管与神经系统正常健康，维生素D有助于钙吸收与骨骼健康，优质蛋白支持日常组织修复。",
       "fitnessValue": "在高频训练阶段，兼顾蛋白质与健康脂肪来源有助于支持能量供给与运动后恢复；减脂期注意其脂肪密度高于纯瘦肉，控制适宜份量即可。",
       "eatingSuggestions": "建议空气炸锅烘烤、清蒸或少油煎至鱼肉易用筷子拨开，出锅前滴少量柠檬汁即可，无需额外厚重沙拉酱。",
       "precautions": "鱼类属于常见过敏原；如需生食必须确认符合可生食冷链检疫标准，孕期及免疫力较低人群建议彻底加热烹熟后食用。",
-      "allergens": ["fish"],
+      "allergens": [
+        "fish"
+      ],
       "dataSource": "USDA FoodData Central SR Legacy (#175167 生 / #175168 熟)",
-      "dataVersion": "v1.0.0",
-      "lastVerifiedDate": "2026-12-24",
+      "dataVersion": "v2.0.0",
+      "lastVerifiedDate": "2026-12-27",
       "reviewStatus": "approved",
       "states": [
         {
@@ -319,7 +408,7 @@
           "stateCode": "cooked",
           "stateLabel": "煎烤/清蒸熟重",
           "weightBasisLabel": "熟重",
-          "yieldFromBase": 0.80,
+          "yieldFromBase": 0.8,
           "energyKcal": 206.0,
           "proteinG": 22.1,
           "fatG": 12.4,
@@ -329,33 +418,56 @@
           "typicalServingMaxG": 135.0,
           "referenceNote": "USDA FDC #175168，烹熟收率约 80%"
         }
-      ]
+      ],
+      "imageAsset": "assets/images/foods/food_salmon.webp"
     },
     {
       "id": "food_shrimp",
       "nameZh": "鲜虾仁",
       "nameEn": "Shrimp",
-      "aliases": ["虾仁", "基围虾仁", "白对虾仁"],
+      "aliases": [
+        "虾仁",
+        "基围虾仁",
+        "白对虾仁"
+      ],
       "primaryCategoryId": "seafood",
       "portionGroup": "high_protein",
-      "nutritionTags": ["high_protein", "low_fat", "low_energy_density", "muscle_friendly"],
-      "imagePath": "assets/images/placeholder_food.webp",
-      "imageLicense": "项目原创统一占位图（Phase 5 将替换为合规授权实拍 WebP）",
+      "nutritionTags": [
+        "high_protein",
+        "low_fat",
+        "low_energy_density",
+        "muscle_friendly"
+      ],
+      "imagePath": "assets/images/foods/food_shrimp.webp",
+      "imageLicense": "CC0 1.0 | 作者：Openverse Contributor | 来源：Openverse (rawpixel) (Free delicious prawns image) https://www.rawpixel.com/image/5901218/photo-image-public-domain-nature-food",
       "ediblePart": "去壳去虾线纯虾肉",
       "defaultStateCode": "raw",
       "oneLineBenefit": "脂肪极低、蛋白质占比突出的清爽海鲜蛋白来源。",
-      "keyVitamins": ["维生素B12", "烟酸"],
-      "keyMinerals": ["硒", "磷", "碘", "铜"],
-      "featuredNutrients": ["优质海鲜蛋白", "天然虾青素"],
+      "keyVitamins": [
+        "维生素B12",
+        "烟酸"
+      ],
+      "keyMinerals": [
+        "硒",
+        "磷",
+        "碘",
+        "铜"
+      ],
+      "featuredNutrients": [
+        "优质海鲜蛋白",
+        "天然虾青素"
+      ],
       "whyRecommended": "鲜虾仁几乎不含碳水且脂肪极低，蛋白质占比高，口感清爽易熟，是日常轮换鸡胸肉时的理想低脂蛋白选择。",
       "bodyBenefits": "提供必需氨基酸与硒、碘等微量矿物质，支持正常甲状腺功能、抗氧化防线与日常组织修复。",
       "fitnessValue": "在减脂期能够在较低热量下提供较高蛋白质；在增肌期也易于消化吸收，适合穿插在多样化蛋白安排中。",
       "eatingSuggestions": "建议白灼、清蒸或少油快炒，可加姜片去腥并配少量清淡蘸汁；避免高油干煸或裹粉油炸。",
       "precautions": "甲壳类海鲜属于常见过敏原；海鲜嘌呤含量相对中等偏高，痛风发作期或高尿酸人群需注意控制份量并遵医嘱；选购冷冻虾仁时留意配料表中是否添加保水磷酸盐及高钠。",
-      "allergens": ["shellfish"],
+      "allergens": [
+        "shellfish"
+      ],
       "dataSource": "USDA FoodData Central SR Legacy (#175180 生 / #175181 熟)",
-      "dataVersion": "v1.0.0",
-      "lastVerifiedDate": "2026-12-24",
+      "dataVersion": "v2.0.0",
+      "lastVerifiedDate": "2026-12-27",
       "reviewStatus": "approved",
       "states": [
         {
@@ -386,33 +498,57 @@
           "typicalServingMaxG": 160.0,
           "referenceNote": "USDA FDC #175181，烹熟收率约 78%"
         }
-      ]
+      ],
+      "imageAsset": "assets/images/foods/food_shrimp.webp"
     },
     {
       "id": "food_cod",
       "nameZh": "真鳕鱼",
       "nameEn": "Atlantic Cod",
-      "aliases": ["鳕鱼", "大西洋真鳕", "太平洋真鳕"],
+      "aliases": [
+        "鳕鱼",
+        "大西洋真鳕",
+        "太平洋真鳕"
+      ],
       "primaryCategoryId": "seafood",
       "portionGroup": "high_protein",
-      "nutritionTags": ["high_protein", "low_fat", "low_energy_density", "muscle_friendly"],
+      "nutritionTags": [
+        "high_protein",
+        "low_fat",
+        "low_energy_density",
+        "muscle_friendly"
+      ],
       "imagePath": "assets/images/placeholder_food.webp",
-      "imageLicense": "项目原创统一占位图（Phase 5 将替换为合规授权实拍 WebP）",
+      "imageLicense": "项目原创统一占位图（该食材暂缺经核验的无版权风险实拍图，后续阶段 C 补齐）",
       "ediblePart": "去骨纯鱼肉",
       "defaultStateCode": "raw",
       "oneLineBenefit": "肉质细腻、刺少低脂的白肉海鱼，优质蛋白密度高。",
-      "keyVitamins": ["维生素B12", "烟酸", "维生素B6"],
-      "keyMinerals": ["硒", "碘", "磷", "钾"],
-      "featuredNutrients": ["易消化白肉蛋白", "少量 Omega-3"],
+      "keyVitamins": [
+        "维生素B12",
+        "烟酸",
+        "维生素B6"
+      ],
+      "keyMinerals": [
+        "硒",
+        "碘",
+        "磷",
+        "钾"
+      ],
+      "featuredNutrients": [
+        "易消化白肉蛋白",
+        "少量 Omega-3"
+      ],
       "whyRecommended": "真鳕鱼脂肪含量低于 1%，能量密度低而蛋白含量可观，肌纤维细腻易于咀嚼消化，是清爽不油腻的日常海鱼选择。",
       "bodyBenefits": "富含维生素B12、硒与碘，支持能量代谢、红细胞生成与正常甲状腺功能，同时减轻过多饱和脂肪负担。",
       "fitnessValue": "适合在控制脂肪与总能量的阶段补充蛋白质，也非常适合晚间训练后作为负担较轻的蛋白质来源。",
       "eatingSuggestions": "推荐清蒸、烤纸包烤或少油平底锅香煎，淋少量蒸鱼豉油或黑胡椒柠檬汁即可。",
       "precautions": "鱼类属于常见过敏原；购买时请注意区分真鳕鱼（如大西洋/太平洋真鳕）与易引起肠胃不适的油鱼（异鳞蛇鲭），查看拉丁学名或配料说明。",
-      "allergens": ["fish"],
+      "allergens": [
+        "fish"
+      ],
       "dataSource": "USDA FoodData Central SR Legacy (#171955 生 / #171956 熟)",
-      "dataVersion": "v1.0.0",
-      "lastVerifiedDate": "2026-12-24",
+      "dataVersion": "v2.0.0",
+      "lastVerifiedDate": "2026-12-27",
       "reviewStatus": "approved",
       "states": [
         {
@@ -443,24 +579,46 @@
           "typicalServingMaxG": 180.0,
           "referenceNote": "USDA FDC #171956，烹熟收率约 78%"
         }
-      ]
+      ],
+      "imageAsset": "assets/images/placeholder_food.webp"
     },
     {
       "id": "food_broccoli",
       "nameZh": "西兰花",
       "nameEn": "Broccoli",
-      "aliases": ["绿花菜", "青花菜", "绿菜花"],
+      "aliases": [
+        "绿花菜",
+        "青花菜",
+        "绿菜花"
+      ],
       "primaryCategoryId": "vegetable",
       "portionGroup": "vegetable",
-      "nutritionTags": ["high_fiber", "low_energy_density", "vitamin_c_rich", "antioxidant", "high_satiety"],
-      "imagePath": "assets/images/placeholder_food.webp",
-      "imageLicense": "项目原创统一占位图（Phase 5 将替换为合规授权实拍 WebP）",
+      "nutritionTags": [
+        "high_fiber",
+        "low_energy_density",
+        "vitamin_c_rich",
+        "antioxidant",
+        "high_satiety"
+      ],
+      "imagePath": "assets/images/foods/food_broccoli.webp",
+      "imageLicense": "CC0 | 作者：Jeffery Martin | 来源：Wikimedia Commons (File:Broccoli florets on ice.jpg) https://commons.wikimedia.org/wiki/File:Broccoli_florets_on_ice.jpg",
       "ediblePart": "洗净可食花球及嫩茎",
       "defaultStateCode": "raw",
       "oneLineBenefit": "深绿色十字花科蔬菜代表，富含维生素C、维生素K与膳食纤维。",
-      "keyVitamins": ["维生素C", "维生素K", "叶酸（维生素B9）", "维生素A前体"],
-      "keyMinerals": ["钾", "钙"],
-      "featuredNutrients": ["硫代葡萄糖苷", "叶黄素"],
+      "keyVitamins": [
+        "维生素C",
+        "维生素K",
+        "叶酸（维生素B9）",
+        "维生素A前体"
+      ],
+      "keyMinerals": [
+        "钾",
+        "钙"
+      ],
+      "featuredNutrients": [
+        "硫代葡萄糖苷",
+        "叶黄素"
+      ],
       "whyRecommended": "西兰花热量低、体积大且微量营养素密度突出，每 100 g 生重维生素C 含量可观，并提供丰富的膳食纤维与十字花科植物化学物。",
       "bodyBenefits": "维生素C支持胶原蛋白合成与抗氧化，维生素K参与骨骼与正常凝血功能，膳食纤维有助于维持肠道蠕动与菌群平衡。",
       "fitnessValue": "在减脂期可有效增加餐盘体积与饱腹感；在增肌期有助于弥补高蛋白饮食中微量营养素与膳食纤维的不足。",
@@ -468,8 +626,8 @@
       "precautions": "部分肠胃较敏感人群大量食用十字花科蔬菜可能产气腹胀，可循序渐进并充分咀嚼；正在服用华法林等抗凝药物的人群需保持维生素K摄入相对稳定并遵医嘱。",
       "allergens": [],
       "dataSource": "USDA FoodData Central SR Legacy (#170379 生 / #170380 熟)",
-      "dataVersion": "v1.0.0",
-      "lastVerifiedDate": "2026-12-24",
+      "dataVersion": "v2.0.0",
+      "lastVerifiedDate": "2026-12-27",
       "reviewStatus": "approved",
       "states": [
         {
@@ -500,24 +658,48 @@
           "typicalServingMaxG": 260.0,
           "referenceNote": "USDA FDC #170380"
         }
-      ]
+      ],
+      "imageAsset": "assets/images/foods/food_broccoli.webp"
     },
     {
       "id": "food_spinach",
       "nameZh": "菠菜",
       "nameEn": "Spinach",
-      "aliases": ["赤根菜", "波斯菜", "嫩菠菜"],
+      "aliases": [
+        "赤根菜",
+        "波斯菜",
+        "嫩菠菜"
+      ],
       "primaryCategoryId": "vegetable",
       "portionGroup": "vegetable",
-      "nutritionTags": ["high_fiber", "low_energy_density", "iron_rich", "mineral_rich", "antioxidant"],
+      "nutritionTags": [
+        "high_fiber",
+        "low_energy_density",
+        "iron_rich",
+        "mineral_rich",
+        "antioxidant"
+      ],
       "imagePath": "assets/images/placeholder_food.webp",
-      "imageLicense": "项目原创统一占位图（Phase 5 将替换为合规授权实拍 WebP）",
+      "imageLicense": "项目原创统一占位图（该食材暂缺经核验的无版权风险实拍图，后续阶段 C 补齐）",
       "ediblePart": "去根洗净可食叶片与嫩茎",
       "defaultStateCode": "raw",
       "oneLineBenefit": "深绿叶菜代表，富含叶酸、钾、镁、维生素K与胡萝卜素。",
-      "keyVitamins": ["维生素K", "叶酸", "维生素A前体（β-胡萝卜素）", "维生素C"],
-      "keyMinerals": ["钾", "镁", "非血红素铁", "钙"],
-      "featuredNutrients": ["叶黄素", "天然膳食硝酸盐"],
+      "keyVitamins": [
+        "维生素K",
+        "叶酸",
+        "维生素A前体（β-胡萝卜素）",
+        "维生素C"
+      ],
+      "keyMinerals": [
+        "钾",
+        "镁",
+        "非血红素铁",
+        "钙"
+      ],
+      "featuredNutrients": [
+        "叶黄素",
+        "天然膳食硝酸盐"
+      ],
       "whyRecommended": "菠菜能量密度极低，却密集提供叶酸、钾、镁、维生素K和多种类胡萝卜素，是落实每日深色蔬菜摄入的便捷食材。",
       "bodyBenefits": "钾与镁有助于维持正常神经肌肉兴奋性与电解质平衡，叶黄素有益于眼部健康，叶酸支持正常细胞更新。",
       "fitnessValue": "帮助训练人群补充出汗易流失的钾、镁等矿物质与膳食纤维，同时几乎不增加额外热量负担。",
@@ -525,8 +707,8 @@
       "precautions": "菠菜草酸含量相对较高，建议焯水后再烹饪；有草酸钙肾结石病史者应注意适量并避免生吃大量菠菜汁；服用抗凝药人群需遵医嘱保持维生素K摄入稳定。",
       "allergens": [],
       "dataSource": "USDA FoodData Central SR Legacy (#168462 生 / #168463 熟)",
-      "dataVersion": "v1.0.0",
-      "lastVerifiedDate": "2026-12-24",
+      "dataVersion": "v2.0.0",
+      "lastVerifiedDate": "2026-12-27",
       "reviewStatus": "approved",
       "states": [
         {
@@ -547,7 +729,7 @@
           "stateCode": "cooked",
           "stateLabel": "焯水沥干熟重",
           "weightBasisLabel": "熟重",
-          "yieldFromBase": 0.80,
+          "yieldFromBase": 0.8,
           "energyKcal": 23.0,
           "proteinG": 3.0,
           "fatG": 0.3,
@@ -557,24 +739,45 @@
           "typicalServingMaxG": 180.0,
           "referenceNote": "USDA FDC #168463"
         }
-      ]
+      ],
+      "imageAsset": "assets/images/placeholder_food.webp"
     },
     {
       "id": "food_shiitake",
       "nameZh": "鲜香菇",
       "nameEn": "Fresh Shiitake Mushroom",
-      "aliases": ["香菇", "冬菇", "花菇"],
+      "aliases": [
+        "香菇",
+        "冬菇",
+        "花菇"
+      ],
       "primaryCategoryId": "vegetable",
       "portionGroup": "vegetable",
-      "nutritionTags": ["high_fiber", "low_energy_density", "mineral_rich", "high_satiety"],
-      "imagePath": "assets/images/placeholder_food.webp",
-      "imageLicense": "项目原创统一占位图（Phase 5 将替换为合规授权实拍 WebP）",
+      "nutritionTags": [
+        "high_fiber",
+        "low_energy_density",
+        "mineral_rich",
+        "high_satiety"
+      ],
+      "imagePath": "assets/images/foods/food_shiitake.webp",
+      "imageLicense": "Public domain | 作者：Wikimedia Commons Contributor | 来源：Wikimedia Commons (File:Lentinula edodes USDA.jpg) https://commons.wikimedia.org/wiki/File:Lentinula_edodes_USDA.jpg",
       "ediblePart": "去硬蒂可食菌盖与嫩柄",
       "defaultStateCode": "raw",
       "oneLineBenefit": "低热量鲜美菌菇，提供膳食纤维、B族维生素与钾、铜等矿物质。",
-      "keyVitamins": ["泛酸（维生素B5）", "烟酸", "维生素B2"],
-      "keyMinerals": ["铜", "硒", "钾"],
-      "featuredNutrients": ["菌菇多糖", "天然鲜味谷氨酸"],
+      "keyVitamins": [
+        "泛酸（维生素B5）",
+        "烟酸",
+        "维生素B2"
+      ],
+      "keyMinerals": [
+        "铜",
+        "硒",
+        "钾"
+      ],
+      "featuredNutrients": [
+        "菌菇多糖",
+        "天然鲜味谷氨酸"
+      ],
       "whyRecommended": "鲜香菇自带天然鲜味，能减少日常烹调中的盐油依赖，同时热量低、含有可溶性与不可溶性膳食纤维及多种B族维生素。",
       "bodyBenefits": "膳食纤维有益于肠道菌群与饱腹感，铜和硒支持正常代谢与抗氧化酶活性，B族维生素参与三大营养素能量转换。",
       "fitnessValue": "在清淡饮食中大幅提升风味满足感，有助于减脂期长期坚持健康饮食，同时也为每日蔬菜与菌菇多样性贡献重要一环。",
@@ -582,8 +785,8 @@
       "precautions": "香菇必须彻底煮熟后食用（生食或未熟透极少数人可能出现鞭打样皮炎）；干香菇嘌呤浓缩度高于鲜香菇，高尿酸人群建议优先适量食用鲜香菇。",
       "allergens": [],
       "dataSource": "USDA FoodData Central SR Legacy (#169242 鲜香菇)",
-      "dataVersion": "v1.0.0",
-      "lastVerifiedDate": "2026-12-24",
+      "dataVersion": "v2.0.0",
+      "lastVerifiedDate": "2026-12-27",
       "reviewStatus": "approved",
       "states": [
         {
@@ -600,24 +803,43 @@
           "typicalServingMaxG": 180.0,
           "referenceNote": "USDA FDC #169242"
         }
-      ]
+      ],
+      "imageAsset": "assets/images/foods/food_shiitake.webp"
     },
     {
       "id": "food_strawberry",
       "nameZh": "草莓",
       "nameEn": "Strawberries",
-      "aliases": ["洋莓", "红莓", "士多啤梨"],
+      "aliases": [
+        "洋莓",
+        "红莓",
+        "士多啤梨"
+      ],
       "primaryCategoryId": "fruit",
       "portionGroup": "fruit",
-      "nutritionTags": ["vitamin_c_rich", "antioxidant", "low_energy_density", "high_fiber"],
-      "imagePath": "assets/images/placeholder_food.webp",
-      "imageLicense": "项目原创统一占位图（Phase 5 将替换为合规授权实拍 WebP）",
+      "nutritionTags": [
+        "vitamin_c_rich",
+        "antioxidant",
+        "low_energy_density",
+        "high_fiber"
+      ],
+      "imagePath": "assets/images/foods/food_strawberry.webp",
+      "imageLicense": "CC BY 2.0 | 作者：rumpleteaser from Nagoya, Japan | 来源：Wikimedia Commons (File:Berries (6088088987).jpg) https://commons.wikimedia.org/wiki/File:Berries_(6088088987).jpg",
       "ediblePart": "去蒂洗净可食鲜果",
       "defaultStateCode": "edible_raw",
       "oneLineBenefit": "含水量高、热量较低的莓果，维生素C 含量十分突出。",
-      "keyVitamins": ["维生素C", "叶酸"],
-      "keyMinerals": ["锰", "钾"],
-      "featuredNutrients": ["花青素", "鞣花酸"],
+      "keyVitamins": [
+        "维生素C",
+        "叶酸"
+      ],
+      "keyMinerals": [
+        "锰",
+        "钾"
+      ],
+      "featuredNutrients": [
+        "花青素",
+        "鞣花酸"
+      ],
       "whyRecommended": "草莓在常见水果中热量偏低、酸甜多汁，每 100 g 即可提供可观的维生素C 与膳食纤维，适合作为清爽的日常水果选择。",
       "bodyBenefits": "维生素C有助于支持正常免疫防线和铁的吸收利用，花青素等植物多酚具有抗氧化活性，膳食纤维助力肠道健康。",
       "fitnessValue": "在减脂或控糖意识较强的阶段，草莓作为整果加餐满足甜味需求的同时能量负担较小；在日常饮食中也能很好地补充维生素C。",
@@ -625,8 +847,8 @@
       "precautions": "清洗前不要提前摘去果蒂，以免脏水渗入果肉；草莓不耐储存，建议现洗现吃；少数对蔷薇科水果敏感人群需留意口腔发痒等不适反应。",
       "allergens": [],
       "dataSource": "USDA FoodData Central Foundation / SR Legacy (#167762)",
-      "dataVersion": "v1.0.0",
-      "lastVerifiedDate": "2026-12-24",
+      "dataVersion": "v2.0.0",
+      "lastVerifiedDate": "2026-12-27",
       "reviewStatus": "approved",
       "states": [
         {
@@ -643,24 +865,40 @@
           "typicalServingMaxG": 220.0,
           "referenceNote": "USDA FDC #167762"
         }
-      ]
+      ],
+      "imageAsset": "assets/images/foods/food_strawberry.webp"
     },
     {
       "id": "food_blueberry",
       "nameZh": "蓝莓",
       "nameEn": "Blueberries",
-      "aliases": ["笃斯越橘", "蓝浆果"],
+      "aliases": [
+        "笃斯越橘",
+        "蓝浆果"
+      ],
       "primaryCategoryId": "fruit",
       "portionGroup": "fruit",
-      "nutritionTags": ["antioxidant", "high_fiber", "vitamin_c_rich"],
-      "imagePath": "assets/images/placeholder_food.webp",
-      "imageLicense": "项目原创统一占位图（Phase 5 将替换为合规授权实拍 WebP）",
+      "nutritionTags": [
+        "antioxidant",
+        "high_fiber",
+        "vitamin_c_rich"
+      ],
+      "imagePath": "assets/images/foods/food_blueberry.webp",
+      "imageLicense": "Public domain | 作者：Ryan Hagerty | 来源：Wikimedia Commons (File:Close up of cluster of ripened wild blueberries fruit.jpg) https://commons.wikimedia.org/wiki/File:Close_up_of_cluster_of_ripened_wild_blueberries_fruit.jpg",
       "ediblePart": "洗净整颗可食鲜果",
       "defaultStateCode": "edible_raw",
       "oneLineBenefit": "富含花青素与膳食纤维的便捷小浆果，洗净即食。",
-      "keyVitamins": ["维生素K", "维生素C"],
-      "keyMinerals": ["锰"],
-      "featuredNutrients": ["花青素", "原花青素"],
+      "keyVitamins": [
+        "维生素K",
+        "维生素C"
+      ],
+      "keyMinerals": [
+        "锰"
+      ],
+      "featuredNutrients": [
+        "花青素",
+        "原花青素"
+      ],
       "whyRecommended": "蓝莓免削皮、免吐籽、便于携带，富含花青素等多酚类植物活性物质，同时提供适量的膳食纤维和维生素C、维生素K。",
       "bodyBenefits": "花青素等抗氧化物有助于减少日常氧化应激压力，支持血管与认知健康；膳食纤维有助于平稳餐后血糖波动。",
       "fitnessValue": "适合作为日常水果加餐或训练前后的清爽碳水点缀，易于控制份量，不会造成胃部沉重感。",
@@ -668,8 +906,8 @@
       "precautions": "市售蓝莓果干常额外添加糖分且能量浓缩，尽量选择新鲜蓝莓或无糖原果；注意控制单次总水果量，避免一次过量。",
       "allergens": [],
       "dataSource": "USDA FoodData Central SR Legacy (#171711)",
-      "dataVersion": "v1.0.0",
-      "lastVerifiedDate": "2026-12-24",
+      "dataVersion": "v2.0.0",
+      "lastVerifiedDate": "2026-12-27",
       "reviewStatus": "approved",
       "states": [
         {
@@ -686,24 +924,46 @@
           "typicalServingMaxG": 160.0,
           "referenceNote": "USDA FDC #171711"
         }
-      ]
+      ],
+      "imageAsset": "assets/images/foods/food_blueberry.webp"
     },
     {
       "id": "food_raspberry",
       "nameZh": "树莓",
       "nameEn": "Raspberries",
-      "aliases": ["覆盆子", "红树莓", "木莓"],
+      "aliases": [
+        "覆盆子",
+        "红树莓",
+        "木莓"
+      ],
       "primaryCategoryId": "fruit",
       "portionGroup": "fruit",
-      "nutritionTags": ["high_fiber", "antioxidant", "vitamin_c_rich", "high_satiety"],
-      "imagePath": "assets/images/placeholder_food.webp",
-      "imageLicense": "项目原创统一占位图（Phase 5 将替换为合规授权实拍 WebP）",
+      "nutritionTags": [
+        "high_fiber",
+        "antioxidant",
+        "vitamin_c_rich",
+        "high_satiety"
+      ],
+      "imagePath": "assets/images/foods/food_raspberry.webp",
+      "imageLicense": "CC0 | 作者：MartinThoma | 来源：Wikimedia Commons (File:3-himbeeren-2.jpg) https://commons.wikimedia.org/wiki/File:3-himbeeren-2.jpg",
       "ediblePart": "洗净可食鲜果",
       "defaultStateCode": "edible_raw",
       "oneLineBenefit": "常见水果中膳食纤维含量极高的莓类，酸甜清爽且富含维生素C。",
-      "keyVitamins": ["维生素C", "维生素K", "叶酸"],
-      "keyMinerals": ["锰", "钾", "镁"],
-      "featuredNutrients": ["高密度膳食纤维（约 6.5 g/100g）", "花青素", "鞣花丹宁"],
+      "keyVitamins": [
+        "维生素C",
+        "维生素K",
+        "叶酸"
+      ],
+      "keyMinerals": [
+        "锰",
+        "钾",
+        "镁"
+      ],
+      "featuredNutrients": [
+        "高密度膳食纤维（约 6.5 g/100g）",
+        "花青素",
+        "鞣花丹宁"
+      ],
       "whyRecommended": "树莓每 100 g 含约 6.5 g 膳食纤维，在常见鲜果中表现非常亮眼，同时热量适中、游离糖较低，酸甜风味清新。",
       "bodyBenefits": "丰富的膳食纤维有助于促进肠道健康与延长饱腹时间，维生素C 与植物多酚共同提供日常抗氧化支持。",
       "fitnessValue": "非常契合注重高纤维与平稳血糖的减脂或健康维持饮食，能够丰富日常水果种类，而非长期局限于单一水果。",
@@ -711,8 +971,8 @@
       "precautions": "果体易碎且易霉变，清洗后应尽快吃完，避免浸泡过久导致风味与水溶性维生素流失；肠胃极度敏感者初次可从少量开始适应其高纤维。",
       "allergens": [],
       "dataSource": "USDA FoodData Central SR Legacy (#167755)",
-      "dataVersion": "v1.0.0",
-      "lastVerifiedDate": "2026-12-24",
+      "dataVersion": "v2.0.0",
+      "lastVerifiedDate": "2026-12-27",
       "reviewStatus": "approved",
       "states": [
         {
@@ -729,33 +989,59 @@
           "typicalServingMaxG": 160.0,
           "referenceNote": "USDA FDC #167755"
         }
-      ]
+      ],
+      "imageAsset": "assets/images/foods/food_raspberry.webp"
     },
     {
       "id": "food_oats",
       "nameZh": "燕麦片",
       "nameEn": "Rolled Oats",
-      "aliases": ["纯燕麦", "原味燕麦", "钢切燕麦"],
+      "aliases": [
+        "纯燕麦",
+        "原味燕麦",
+        "钢切燕麦"
+      ],
       "primaryCategoryId": "grain_tuber",
       "portionGroup": "staple",
-      "nutritionTags": ["complex_carb", "high_fiber", "high_satiety", "mineral_rich", "muscle_friendly"],
-      "imagePath": "assets/images/placeholder_food.webp",
-      "imageLicense": "项目原创统一占位图（Phase 5 将替换为合规授权实拍 WebP）",
+      "nutritionTags": [
+        "complex_carb",
+        "high_fiber",
+        "high_satiety",
+        "mineral_rich",
+        "muscle_friendly"
+      ],
+      "imagePath": "assets/images/foods/food_oats.webp",
+      "imageLicense": "CC0 | 作者：Lemon tart | 来源：Wikimedia Commons (File:Yulaf ezmesi.jpg) https://commons.wikimedia.org/wiki/File:Yulaf_ezmesi.jpg",
       "ediblePart": "无添加原味纯燕麦片",
       "defaultStateCode": "dry",
       "oneLineBenefit": "富含 β-葡聚糖的全谷物主食，饱腹持久、释放能量平稳。",
-      "keyVitamins": ["维生素B1（硫胺素）", "叶酸", "泛酸"],
-      "keyMinerals": ["锰", "磷", "镁", "铁", "锌"],
-      "featuredNutrients": ["β-葡聚糖（可溶性膳食纤维）", "燕麦生物碱"],
+      "keyVitamins": [
+        "维生素B1（硫胺素）",
+        "叶酸",
+        "泛酸"
+      ],
+      "keyMinerals": [
+        "锰",
+        "磷",
+        "镁",
+        "铁",
+        "锌"
+      ],
+      "featuredNutrients": [
+        "β-葡聚糖（可溶性膳食纤维）",
+        "燕麦生物碱"
+      ],
       "whyRecommended": "纯燕麦属于典型全谷物，富含可溶性膳食纤维 β-葡聚糖，同时在谷物中蛋白质和矿物质含量相对较高。",
       "bodyBenefits": "β-葡聚糖有助于延缓胃排空、平稳餐后血糖反应，并在整体健康饮食下支持正常血脂代谢与肠道健康。",
       "fitnessValue": "能为力量与耐力训练提供较为平稳的碳水化合物能量支持，也是减脂期替代部分精制白米白面的经典主食选择。",
       "eatingSuggestions": "优先选购配料表仅有「燕麦」的原味传统压片或钢切燕麦，加水或无糖饮品煮制或冲泡后食用；避开含大量精制糖与植脂末的调味麦片。",
       "precautions": "纯燕麦天然不含小麦麸质，但市售常规燕麦常与小麦共用加工线，存在麸质交叉接触风险；乳糜泻或明确麸质过敏人群请务必选择有「无麸质认证」的产品。",
-      "allergens": ["gluten"],
+      "allergens": [
+        "gluten"
+      ],
       "dataSource": "USDA FoodData Central SR Legacy (#173904 干重 / #173905 煮熟)",
-      "dataVersion": "v1.0.0",
-      "lastVerifiedDate": "2026-12-24",
+      "dataVersion": "v2.0.0",
+      "lastVerifiedDate": "2026-12-27",
       "reviewStatus": "approved",
       "states": [
         {
@@ -786,24 +1072,44 @@
           "typicalServingMaxG": 340.0,
           "referenceNote": "USDA FDC #173905，约 1:3 加水煮熟"
         }
-      ]
+      ],
+      "imageAsset": "assets/images/foods/food_oats.webp"
     },
     {
       "id": "food_sweet_potato",
       "nameZh": "红薯",
       "nameEn": "Sweet Potato",
-      "aliases": ["番薯", "地瓜", "山芋"],
+      "aliases": [
+        "番薯",
+        "地瓜",
+        "山芋"
+      ],
       "primaryCategoryId": "grain_tuber",
       "portionGroup": "staple",
-      "nutritionTags": ["complex_carb", "high_fiber", "high_satiety", "potassium_rich"],
-      "imagePath": "assets/images/placeholder_food.webp",
-      "imageLicense": "项目原创统一占位图（Phase 5 将替换为合规授权实拍 WebP）",
+      "nutritionTags": [
+        "complex_carb",
+        "high_fiber",
+        "high_satiety",
+        "potassium_rich"
+      ],
+      "imagePath": "assets/images/foods/food_sweet_potato.webp",
+      "imageLicense": "CC0 | 作者：Fructibus | 来源：Wikimedia Commons (File:Curved sweet potato 2017 A1.jpg) https://commons.wikimedia.org/wiki/File:Curved_sweet_potato_2017_A1.jpg",
       "ediblePart": "去皮可食薯肉",
       "defaultStateCode": "raw",
       "oneLineBenefit": "富含膳食纤维、钾与 β-胡萝卜素的温和薯类主食。",
-      "keyVitamins": ["维生素A前体（β-胡萝卜素）", "维生素C", "维生素B6"],
-      "keyMinerals": ["钾", "锰"],
-      "featuredNutrients": ["β-胡萝卜素", "薯类膳食纤维"],
+      "keyVitamins": [
+        "维生素A前体（β-胡萝卜素）",
+        "维生素C",
+        "维生素B6"
+      ],
+      "keyMinerals": [
+        "钾",
+        "锰"
+      ],
+      "featuredNutrients": [
+        "β-胡萝卜素",
+        "薯类膳食纤维"
+      ],
       "whyRecommended": "红薯水分较足、单位重量热量低于干谷物，且富含膳食纤维、钾和 β-胡萝卜素，能提供扎实饱腹感与自然清甜风味。",
       "bodyBenefits": "β-胡萝卜素可在体内转化为维生素A支持视力与黏膜健康，钾有助于维持电解质平衡，膳食纤维促进肠道规律蠕动。",
       "fitnessValue": "适合作为训练前后的天然碳水化合物来源；在减脂期替代部分精制主食时，同等热量下体积更大，有助于提升餐后满足感。",
@@ -811,8 +1117,8 @@
       "precautions": "红薯含有较多膳食纤维与可发酵碳水，胃酸过多、易反酸或肠易激人群不宜空腹一次吃太多；应将其计入主食碳水额度而非无节制当零食吃。",
       "allergens": [],
       "dataSource": "USDA FoodData Central SR Legacy (#168482 生 / #168483 熟)",
-      "dataVersion": "v1.0.0",
-      "lastVerifiedDate": "2026-12-24",
+      "dataVersion": "v2.0.0",
+      "lastVerifiedDate": "2026-12-27",
       "reviewStatus": "approved",
       "states": [
         {
@@ -843,24 +1149,45 @@
           "typicalServingMaxG": 250.0,
           "referenceNote": "USDA FDC #168483"
         }
-      ]
+      ],
+      "imageAsset": "assets/images/foods/food_sweet_potato.webp"
     },
     {
       "id": "food_brown_rice",
       "nameZh": "糙米",
       "nameEn": "Brown Rice",
-      "aliases": ["玄米", "全谷糙米"],
+      "aliases": [
+        "玄米",
+        "全谷糙米"
+      ],
       "primaryCategoryId": "grain_tuber",
       "portionGroup": "staple",
-      "nutritionTags": ["complex_carb", "high_fiber", "mineral_rich", "muscle_friendly"],
-      "imagePath": "assets/images/placeholder_food.webp",
-      "imageLicense": "项目原创统一占位图（Phase 5 将替换为合规授权实拍 WebP）",
+      "nutritionTags": [
+        "complex_carb",
+        "high_fiber",
+        "mineral_rich",
+        "muscle_friendly"
+      ],
+      "imagePath": "assets/images/foods/food_brown_rice.webp",
+      "imageLicense": "CC0 | 作者：Fumikas Sagisavas | 来源：Wikimedia Commons (File:Tricolor brown rice.jpg) https://commons.wikimedia.org/wiki/File:Tricolor_brown_rice.jpg",
       "ediblePart": "保留麸皮与胚芽的完整糙米",
       "defaultStateCode": "cooked",
       "oneLineBenefit": "保留麸皮与胚芽的全谷物米饭，富含 B 族维生素与镁、锰。",
-      "keyVitamins": ["烟酸", "维生素B6", "维生素B1"],
-      "keyMinerals": ["锰", "镁", "磷", "硒"],
-      "featuredNutrients": ["谷皮膳食纤维", "γ-谷维素"],
+      "keyVitamins": [
+        "烟酸",
+        "维生素B6",
+        "维生素B1"
+      ],
+      "keyMinerals": [
+        "锰",
+        "镁",
+        "磷",
+        "硒"
+      ],
+      "featuredNutrients": [
+        "谷皮膳食纤维",
+        "γ-谷维素"
+      ],
       "whyRecommended": "与精白米相比，糙米保留了富含矿物质、B族维生素和膳食纤维的米糠层与胚芽，是更贴近《中国居民膳食指南》全谷物建议的日常主食。",
       "bodyBenefits": "镁和 B 族维生素参与细胞能量代谢与神经肌肉功能，完整谷物纤维有助于延缓消化速度并增加饱腹感。",
       "fitnessValue": "为大肌群力量训练和日常活动提供稳定的糖原补给，适合在增肌或减脂阶段替代部分精制白米饭，实现粗细搭配。",
@@ -868,8 +1195,8 @@
       "precautions": "消化功能较弱或剧烈运动前短时间内需要快速排空时，不必强求全糙米，可按胃肠耐受度调整粗细比例；干重与熟饭重量差异显著，称量时请留意口径。",
       "allergens": [],
       "dataSource": "USDA FoodData Central SR Legacy (#169703 干米 / #169704 熟饭)",
-      "dataVersion": "v1.0.0",
-      "lastVerifiedDate": "2026-12-24",
+      "dataVersion": "v2.0.0",
+      "lastVerifiedDate": "2026-12-27",
       "reviewStatus": "approved",
       "states": [
         {
@@ -900,33 +1227,55 @@
           "typicalServingMaxG": 95.0,
           "referenceNote": "USDA FDC #169703"
         }
-      ]
+      ],
+      "imageAsset": "assets/images/foods/food_brown_rice.webp"
     },
     {
       "id": "food_firm_tofu",
       "nameZh": "北豆腐",
       "nameEn": "Firm Tofu",
-      "aliases": ["老豆腐", "卤水豆腐", "硬豆腐"],
+      "aliases": [
+        "老豆腐",
+        "卤水豆腐",
+        "硬豆腐"
+      ],
       "primaryCategoryId": "legume",
       "portionGroup": "legume",
-      "nutritionTags": ["high_protein", "plant_protein", "calcium_rich", "high_satiety"],
+      "nutritionTags": [
+        "high_protein",
+        "plant_protein",
+        "calcium_rich",
+        "high_satiety"
+      ],
       "imagePath": "assets/images/placeholder_food.webp",
-      "imageLicense": "项目原创统一占位图（Phase 5 将替换为合规授权实拍 WebP）",
+      "imageLicense": "项目原创统一占位图（该食材暂缺经核验的无版权风险实拍图，后续阶段 C 补齐）",
       "ediblePart": "沥水鲜豆腐块",
       "defaultStateCode": "ready_to_eat",
       "oneLineBenefit": "含水量较低的优质植物蛋白，同时富含钙、铁与大豆异黄酮。",
-      "keyVitamins": ["叶酸"],
-      "keyMinerals": ["钙", "铁", "镁", "锰"],
-      "featuredNutrients": ["优质大豆完全蛋白", "大豆异黄酮"],
+      "keyVitamins": [
+        "叶酸"
+      ],
+      "keyMinerals": [
+        "钙",
+        "铁",
+        "镁",
+        "锰"
+      ],
+      "featuredNutrients": [
+        "优质大豆完全蛋白",
+        "大豆异黄酮"
+      ],
       "whyRecommended": "北豆腐质地紧实、蛋白质密度明显高于嫩豆腐，且属于植物来源中的优质完全蛋白，在凝固工艺中还天然富集了可观的钙和镁。",
       "bodyBenefits": "支持骨骼钙质补充与日常蛋白质需求，饱和脂肪低、不含胆固醇，有助于平衡膳食中动物性与植物性蛋白比例。",
       "fitnessValue": "适合日常轮换肉类蛋白，提升饮食多样性与饱腹感；也是素食或乳糖不耐受健身人群的重要蛋白与钙来源。",
       "eatingSuggestions": "切厚片少油香煎、清炖、空气炸锅烤或蒸制，避免油炸豆泡或重油红烧。",
       "precautions": "大豆及豆制品属于常见过敏原；豆腐虽经过磨浆过滤去除了部分嘌呤，痛风急性发作期仍建议控制总量并遵医嘱；开封后需冷藏并尽快食用。",
-      "allergens": ["soy"],
+      "allergens": [
+        "soy"
+      ],
       "dataSource": "USDA FoodData Central SR Legacy (#172475 Firm Tofu)",
-      "dataVersion": "v1.0.0",
-      "lastVerifiedDate": "2026-12-24",
+      "dataVersion": "v2.0.0",
+      "lastVerifiedDate": "2026-12-27",
       "reviewStatus": "approved",
       "states": [
         {
@@ -943,33 +1292,58 @@
           "typicalServingMaxG": 180.0,
           "referenceNote": "USDA FDC #172475"
         }
-      ]
+      ],
+      "imageAsset": "assets/images/placeholder_food.webp"
     },
     {
       "id": "food_edamame",
       "nameZh": "毛豆仁",
       "nameEn": "Edamame (Shelled)",
-      "aliases": ["青毛豆", "鲜黄豆", "枝豆仁"],
+      "aliases": [
+        "青毛豆",
+        "鲜黄豆",
+        "枝豆仁"
+      ],
       "primaryCategoryId": "legume",
       "portionGroup": "legume",
-      "nutritionTags": ["high_protein", "plant_protein", "high_fiber", "high_satiety", "mineral_rich"],
+      "nutritionTags": [
+        "high_protein",
+        "plant_protein",
+        "high_fiber",
+        "high_satiety",
+        "mineral_rich"
+      ],
       "imagePath": "assets/images/placeholder_food.webp",
-      "imageLicense": "项目原创统一占位图（Phase 5 将替换为合规授权实拍 WebP）",
+      "imageLicense": "项目原创统一占位图（该食材暂缺经核验的无版权风险实拍图，后续阶段 C 补齐）",
       "ediblePart": "水煮去豆荚后的可食豆仁",
       "defaultStateCode": "cooked",
       "oneLineBenefit": "兼顾植物完全蛋白与高膳食纤维的新鲜大豆，口感清爽耐嚼。",
-      "keyVitamins": ["叶酸", "维生素K", "维生素C"],
-      "keyMinerals": ["钾", "铁", "镁", "锰"],
-      "featuredNutrients": ["植物完全蛋白", "大豆低聚糖与膳食纤维"],
+      "keyVitamins": [
+        "叶酸",
+        "维生素K",
+        "维生素C"
+      ],
+      "keyMinerals": [
+        "钾",
+        "铁",
+        "镁",
+        "锰"
+      ],
+      "featuredNutrients": [
+        "植物完全蛋白",
+        "大豆低聚糖与膳食纤维"
+      ],
       "whyRecommended": "毛豆是尚未完全干熟的新鲜大豆，既有接近每 100 g 约 12 g 的优质植物蛋白，又保留了超过 5 g 的膳食纤维与丰富叶酸。",
       "bodyBenefits": "叶酸与铁支持正常造血功能，钾与镁帮助维持电解质平衡，丰富的膳食纤维有助于平稳血糖和促进肠道健康。",
       "fitnessValue": "非常适合作加餐或正餐配菜，同时补充植物蛋白与膳食纤维，在减脂期饱腹表现良好。",
       "eatingSuggestions": "带荚或去荚清煮至完全熟透（约 6–10 分钟），仅放少量盐或原味食用，尽量少吃重油重盐卤味毛豆。",
       "precautions": "大豆属于常见过敏原；毛豆必须彻底煮熟以破坏生豆中的抗营养因子；一次吃太多可能引起轻微腹胀，建议适量并细嚼慢咽。",
-      "allergens": ["soy"],
+      "allergens": [
+        "soy"
+      ],
       "dataSource": "USDA FoodData Central SR Legacy (#168411 Edamame, prepared)",
-      "dataVersion": "v1.0.0",
-      "lastVerifiedDate": "2026-12-24",
+      "dataVersion": "v2.0.0",
+      "lastVerifiedDate": "2026-12-27",
       "reviewStatus": "approved",
       "states": [
         {
@@ -986,33 +1360,57 @@
           "typicalServingMaxG": 140.0,
           "referenceNote": "USDA FDC #168411"
         }
-      ]
+      ],
+      "imageAsset": "assets/images/placeholder_food.webp"
     },
     {
       "id": "food_walnut",
       "nameZh": "核桃仁",
       "nameEn": "Walnuts",
-      "aliases": ["核桃", "胡桃仁", "原味核桃"],
+      "aliases": [
+        "核桃",
+        "胡桃仁",
+        "原味核桃"
+      ],
       "primaryCategoryId": "nut_seed",
       "portionGroup": "nut_seed",
-      "nutritionTags": ["omega_3", "healthy_fat", "antioxidant", "mineral_rich"],
-      "imagePath": "assets/images/placeholder_food.webp",
-      "imageLicense": "项目原创统一占位图（Phase 5 将替换为合规授权实拍 WebP）",
+      "nutritionTags": [
+        "omega_3",
+        "healthy_fat",
+        "antioxidant",
+        "mineral_rich"
+      ],
+      "imagePath": "assets/images/foods/food_walnut.webp",
+      "imageLicense": "CC BY 3.0 | 作者：Potkettle | 来源：Wikimedia Commons (File:Whole walnut kernel and shell.jpg) https://commons.wikimedia.org/wiki/File:Whole_walnut_kernel_and_shell.jpg",
       "ediblePart": "去壳原味核桃仁",
       "defaultStateCode": "dry",
       "oneLineBenefit": "富含植物性 Omega-3（ALA）与多酚的优质坚果，宜小份适量。",
-      "keyVitamins": ["维生素B6", "叶酸", "维生素E"],
-      "keyMinerals": ["锰", "铜", "镁", "磷"],
-      "featuredNutrients": ["α-亚麻酸（植物 Omega-3）", "多酚抗氧化物"],
+      "keyVitamins": [
+        "维生素B6",
+        "叶酸",
+        "维生素E"
+      ],
+      "keyMinerals": [
+        "锰",
+        "铜",
+        "镁",
+        "磷"
+      ],
+      "featuredNutrients": [
+        "α-亚麻酸（植物 Omega-3）",
+        "多酚抗氧化物"
+      ],
       "whyRecommended": "在常见坚果中，核桃仁的植物性 Omega-3 脂肪酸（α-亚麻酸）含量尤为突出，同时提供镁、铜等矿物质与植物多酚。",
       "bodyBenefits": "适量以不饱和脂肪酸替代部分饱和脂肪，有助于维护正常血脂与心血管健康，同时支持脂溶性维生素吸收。",
       "fitnessValue": "能补充日常必需脂肪酸与微量元素；增肌期可方便提升健康脂肪与能量摄入，减脂期则需严格称量或按颗数控制小份量。",
       "eatingSuggestions": "优先选择原味低温烘焙或生核桃仁直接咀嚼食用，避免琥珀糖衣、椒盐油炸等重加工口味；2–3 颗完整核桃仁约重 15 g。",
       "precautions": "树坚果属于常见过敏原；核桃能量密度很高（约 654 kcal/100g），切忌边追剧边抓吃过量；发苦、哈喇味或受潮霉变的核桃严禁食用。",
-      "allergens": ["tree_nut"],
+      "allergens": [
+        "tree_nut"
+      ],
       "dataSource": "USDA FoodData Central SR Legacy (#170187 English Walnuts)",
-      "dataVersion": "v1.0.0",
-      "lastVerifiedDate": "2026-12-24",
+      "dataVersion": "v2.0.0",
+      "lastVerifiedDate": "2026-12-27",
       "reviewStatus": "approved",
       "states": [
         {
@@ -1029,33 +1427,56 @@
           "typicalServingMaxG": 30.0,
           "referenceNote": "USDA FDC #170187"
         }
-      ]
+      ],
+      "imageAsset": "assets/images/foods/food_walnut.webp"
     },
     {
       "id": "food_almond",
       "nameZh": "原味巴旦木",
       "nameEn": "Almonds",
-      "aliases": ["扁桃仁", "美国大杏仁", "原味杏仁"],
+      "aliases": [
+        "扁桃仁",
+        "美国大杏仁",
+        "原味杏仁"
+      ],
       "primaryCategoryId": "nut_seed",
       "portionGroup": "nut_seed",
-      "nutritionTags": ["healthy_fat", "high_fiber", "high_satiety", "mineral_rich"],
-      "imagePath": "assets/images/placeholder_food.webp",
-      "imageLicense": "项目原创统一占位图（Phase 5 将替换为合规授权实拍 WebP）",
+      "nutritionTags": [
+        "healthy_fat",
+        "high_fiber",
+        "high_satiety",
+        "mineral_rich"
+      ],
+      "imagePath": "assets/images/foods/food_almond.webp",
+      "imageLicense": "Public domain | 作者：Rafael Ortega Díaz | 来源：Wikimedia Commons (File:Almendras-rafax.JPG) https://commons.wikimedia.org/wiki/File:Almendras-rafax.JPG",
       "ediblePart": "去壳原味巴旦木仁",
       "defaultStateCode": "dry",
       "oneLineBenefit": "富含单不饱和脂肪、维生素E、镁与膳食纤维的耐嚼坚果。",
-      "keyVitamins": ["维生素E", "维生素B2（核黄素）"],
-      "keyMinerals": ["镁", "锰", "钙", "磷"],
-      "featuredNutrients": ["单不饱和脂肪酸", "高密度维生素E（约 25 mg/100g）"],
+      "keyVitamins": [
+        "维生素E",
+        "维生素B2（核黄素）"
+      ],
+      "keyMinerals": [
+        "镁",
+        "锰",
+        "钙",
+        "磷"
+      ],
+      "featuredNutrients": [
+        "单不饱和脂肪酸",
+        "高密度维生素E（约 25 mg/100g）"
+      ],
       "whyRecommended": "原味巴旦木在坚果中同时具备较高的膳食纤维、植物蛋白、维生素E 和镁含量，单次一小把即可带来扎实的咀嚼感与饱腹体验。",
       "bodyBenefits": "维生素E 是重要的脂溶性抗氧化营养素，镁参与能量代谢与神经肌肉舒张，单不饱和脂肪有利于日常健康脂质结构。",
       "fitnessValue": "适合作为两餐之间的便携加餐，帮助缓解下午饥饿感并补充日常容易摄取不足的镁与维生素E。",
       "eatingSuggestions": "优选无盐无糖的原味巴旦木仁直接食用，约 12–15 颗约为 15 g，避免奶油味、蜂蜜味或盐焗味。",
       "precautions": "树坚果属于常见过敏原；能量密度较高，建议提前分装单次份量避免无意多吃；密封避光防潮保存，出现油脂哈败味请勿食用。",
-      "allergens": ["tree_nut"],
+      "allergens": [
+        "tree_nut"
+      ],
       "dataSource": "USDA FoodData Central SR Legacy (#170567 Almonds)",
-      "dataVersion": "v1.0.0",
-      "lastVerifiedDate": "2026-12-24",
+      "dataVersion": "v2.0.0",
+      "lastVerifiedDate": "2026-12-27",
       "reviewStatus": "approved",
       "states": [
         {
@@ -1072,33 +1493,57 @@
           "typicalServingMaxG": 30.0,
           "referenceNote": "USDA FDC #170567"
         }
-      ]
+      ],
+      "imageAsset": "assets/images/foods/food_almond.webp"
     },
     {
       "id": "food_greek_yogurt",
       "nameZh": "无糖希腊酸奶",
       "nameEn": "Plain Low-Fat Greek Yogurt",
-      "aliases": ["脱乳清酸奶", "希腊酸奶", "无糖酸奶"],
+      "aliases": [
+        "脱乳清酸奶",
+        "希腊酸奶",
+        "无糖酸奶"
+      ],
       "primaryCategoryId": "dairy_egg",
       "portionGroup": "dairy",
-      "nutritionTags": ["high_protein", "calcium_rich", "high_satiety", "fermented", "muscle_friendly"],
+      "nutritionTags": [
+        "high_protein",
+        "calcium_rich",
+        "high_satiety",
+        "fermented",
+        "muscle_friendly"
+      ],
       "imagePath": "assets/images/placeholder_food.webp",
-      "imageLicense": "项目原创统一占位图（Phase 5 将替换为合规授权实拍 WebP）",
+      "imageLicense": "项目原创统一占位图（该食材暂缺经核验的无版权风险实拍图，后续阶段 C 补齐）",
       "ediblePart": "无添加糖原味滤乳清酸奶",
       "defaultStateCode": "ready_to_eat",
       "oneLineBenefit": "经滤去部分乳清浓缩而成，蛋白密度高于普通酸奶且质地浓稠。",
-      "keyVitamins": ["维生素B12", "维生素B2（核黄素）"],
-      "keyMinerals": ["钙", "磷", "钾", "碘"],
-      "featuredNutrients": ["酪蛋白与乳清蛋白组合", "活性乳酸菌"],
+      "keyVitamins": [
+        "维生素B12",
+        "维生素B2（核黄素）"
+      ],
+      "keyMinerals": [
+        "钙",
+        "磷",
+        "钾",
+        "碘"
+      ],
+      "featuredNutrients": [
+        "酪蛋白与乳清蛋白组合",
+        "活性乳酸菌"
+      ],
       "whyRecommended": "无糖希腊酸奶在发酵后过滤掉部分水分与乳清，蛋白质含量通常可达普通酸奶的 2–3 倍，同时乳糖含量也相对更低。",
       "bodyBenefits": "提供易吸收的乳钙与维生素B12，支持骨骼健康与日常蛋白需求；含活性菌种的低温酸奶有助于丰富肠道微生态。",
       "fitnessValue": "兼具消化速度不同的酪蛋白与乳清蛋白，饱腹感强，非常适合早餐、训练后或夜间作为清爽、可控量的蛋白与奶制品补充。",
       "eatingSuggestions": "开盖直接冷藏食用即可；购买时重点核对配料表（仅生牛乳与发酵菌种）和碳水/添加糖项，避开高糖风味款。",
       "precautions": "乳制品属于常见过敏原；牛奶蛋白过敏者禁止食用；轻度乳糖不耐受者通常对希腊酸奶耐受较好，但严重不耐受者仍需根据自身反应谨慎尝试。",
-      "allergens": ["dairy"],
+      "allergens": [
+        "dairy"
+      ],
       "dataSource": "USDA FoodData Central SR Legacy (#170903 Plain Lowfat Greek Yogurt)",
-      "dataVersion": "v1.0.0",
-      "lastVerifiedDate": "2026-12-24",
+      "dataVersion": "v2.0.0",
+      "lastVerifiedDate": "2026-12-27",
       "reviewStatus": "approved",
       "states": [
         {
@@ -1115,7 +1560,2103 @@
           "typicalServingMaxG": 240.0,
           "referenceNote": "USDA FDC #170903"
         }
-      ]
+      ],
+      "imageAsset": "assets/images/placeholder_food.webp"
+    },
+    {
+      "id": "food_chicken_thigh",
+      "nameZh": "去皮鸡腿肉",
+      "nameEn": "Skinless Chicken Thigh",
+      "aliases": [
+        "鸡腿肉",
+        "琵琶腿肉",
+        "去骨鸡腿"
+      ],
+      "primaryCategoryId": "meat_poultry",
+      "portionGroup": "high_protein",
+      "nutritionTags": [
+        "high_protein",
+        "muscle_friendly",
+        "iron_rich",
+        "high_satiety"
+      ],
+      "ediblePart": "去皮去骨纯鸡腿肉",
+      "defaultStateCode": "raw",
+      "oneLineBenefit": "口感较鸡胸更嫩滑多汁，兼顾优质蛋白、铁与锌。",
+      "keyVitamins": [
+        "烟酸（维生素B3）",
+        "维生素B6",
+        "核黄素（维生素B2）"
+      ],
+      "keyMinerals": [
+        "硒",
+        "锌",
+        "磷",
+        "铁"
+      ],
+      "featuredNutrients": [
+        "完全动物蛋白",
+        "肌红蛋白铁"
+      ],
+      "whyRecommended": "去皮鸡腿肉去除了皮下高脂肪层后，脂肪含量保持在适中水平，口感比鸡胸肉更加嫩滑耐吃，适合日常轮换提高饮食可持续性。",
+      "bodyBenefits": "提供比例均衡的必需氨基酸，同时含有较鸡胸更丰富的锌与铁，支持日常免疫、造血与能量代谢。",
+      "fitnessValue": "在规律力量训练和全天热量控制下，作为鸡胸肉的理想替代蛋白源，有助于缓解单调饮食疲劳并支持肌肉恢复。",
+      "eatingSuggestions": "去皮切块后空气炸锅烤、清蒸、少油煎或清炖，可用黑胡椒、迷迭香或蒜末调味，避免带皮油炸。",
+      "precautions": "禽肉须彻底加热熟透（中心温度达到 74°C 以上）；保留鸡皮会明显增加饱和脂肪与热量，控脂期建议去皮。",
+      "allergens": [],
+      "dataSource": "USDA FoodData Central SR Legacy (#173627 生 / #172388 烤熟)",
+      "states": [
+        {
+          "stateCode": "raw",
+          "stateLabel": "去皮去骨生重",
+          "weightBasisLabel": "生重",
+          "yieldFromBase": 1.0,
+          "energyKcal": 121.0,
+          "proteinG": 19.7,
+          "fatG": 4.1,
+          "carbsG": 0.0,
+          "fiberG": 0.0,
+          "typicalServingMinG": 100.0,
+          "typicalServingMaxG": 200.0,
+          "referenceNote": "USDA FDC #173627"
+        },
+        {
+          "stateCode": "cooked",
+          "stateLabel": "烤熟去皮去骨熟重",
+          "weightBasisLabel": "熟重",
+          "yieldFromBase": 0.74,
+          "energyKcal": 179.0,
+          "proteinG": 24.8,
+          "fatG": 8.2,
+          "carbsG": 0.0,
+          "fiberG": 0.0,
+          "typicalServingMinG": 75.0,
+          "typicalServingMaxG": 150.0,
+          "referenceNote": "USDA FDC #172388，收率约 74%"
+        }
+      ],
+      "imagePath": "assets/images/placeholder_food.webp",
+      "imageAsset": "assets/images/placeholder_food.webp",
+      "imageLicense": "项目原创统一占位图（该食材暂缺经核验的无版权风险实拍图，后续阶段 C 补齐）",
+      "dataVersion": "v2.0.0",
+      "lastVerifiedDate": "2026-12-27",
+      "reviewStatus": "approved"
+    },
+    {
+      "id": "food_pork_tenderloin",
+      "nameZh": "猪里脊",
+      "nameEn": "Pork Tenderloin",
+      "aliases": [
+        "猪柳",
+        "小里脊",
+        "纯瘦猪肉"
+      ],
+      "primaryCategoryId": "meat_poultry",
+      "portionGroup": "high_protein",
+      "nutritionTags": [
+        "high_protein",
+        "low_fat",
+        "muscle_friendly",
+        "mineral_rich"
+      ],
+      "ediblePart": "剔除可见筋膜与肥油的纯瘦猪里脊",
+      "defaultStateCode": "raw",
+      "oneLineBenefit": "猪肉中最瘦嫩的部位，蛋白高、脂肪低且富含维生素B1。",
+      "keyVitamins": [
+        "维生素B1（硫胺素）",
+        "烟酸",
+        "维生素B6",
+        "维生素B12"
+      ],
+      "keyMinerals": [
+        "硒",
+        "磷",
+        "钾",
+        "锌"
+      ],
+      "featuredNutrients": [
+        "高密度维生素B1",
+        "完全蛋白质"
+      ],
+      "whyRecommended": "猪里脊剔除可见脂肪后，脂肪含量接近鸡胸肉，蛋白质超过 20 g/100g，并且是常见肉类中维生素B1 非常突出的来源。",
+      "bodyBenefits": "维生素B1 在碳水化合物转化为细胞能量的代谢途径中发挥关键作用，优质蛋白与硒、锌共同支持日常组织修复。",
+      "fitnessValue": "适合在增肌或减脂饮食中与禽肉、鱼虾轮换，既能轻松控制脂肪比例，又有助于补充碳水代谢所需的维生素B1。",
+      "eatingSuggestions": "逆纹切薄片或小条后少油快炒、清蒸或低温慢煎，无需勾厚芡或裹粉油炸。",
+      "precautions": "猪肉务必完全熟透再食用；注意区分纯瘦猪里脊与五花肉、肥梅花肉的热量与脂肪差异；红肉宜与白肉、鱼虾及豆制品均衡轮换。",
+      "allergens": [],
+      "dataSource": "USDA FoodData Central SR Legacy (#168249 生 / NDB 10061 烤熟)",
+      "states": [
+        {
+          "stateCode": "raw",
+          "stateLabel": "剔除肥油生重",
+          "weightBasisLabel": "生重",
+          "yieldFromBase": 1.0,
+          "energyKcal": 109.0,
+          "proteinG": 21.0,
+          "fatG": 2.2,
+          "carbsG": 0.0,
+          "fiberG": 0.0,
+          "typicalServingMinG": 100.0,
+          "typicalServingMaxG": 190.0,
+          "referenceNote": "USDA FDC #168249"
+        },
+        {
+          "stateCode": "cooked",
+          "stateLabel": "烤熟纯瘦熟重",
+          "weightBasisLabel": "熟重",
+          "yieldFromBase": 0.76,
+          "energyKcal": 143.0,
+          "proteinG": 26.2,
+          "fatG": 3.5,
+          "carbsG": 0.0,
+          "fiberG": 0.0,
+          "typicalServingMinG": 75.0,
+          "typicalServingMaxG": 145.0,
+          "referenceNote": "USDA SR Legacy NDB 10061"
+        }
+      ],
+      "imagePath": "assets/images/placeholder_food.webp",
+      "imageAsset": "assets/images/placeholder_food.webp",
+      "imageLicense": "项目原创统一占位图（该食材暂缺经核验的无版权风险实拍图，后续阶段 C 补齐）",
+      "dataVersion": "v2.0.0",
+      "lastVerifiedDate": "2026-12-27",
+      "reviewStatus": "approved"
+    },
+    {
+      "id": "food_turkey_breast",
+      "nameZh": "火鸡胸肉",
+      "nameEn": "Turkey Breast",
+      "aliases": [
+        "火鸡脯",
+        "去皮火鸡胸"
+      ],
+      "primaryCategoryId": "meat_poultry",
+      "portionGroup": "high_protein",
+      "nutritionTags": [
+        "high_protein",
+        "low_fat",
+        "high_satiety",
+        "muscle_friendly"
+      ],
+      "ediblePart": "去皮去骨纯瘦火鸡胸肉",
+      "defaultStateCode": "raw",
+      "oneLineBenefit": "极低脂高蛋白禽肉代表，富含烟酸、维生素B6 与硒。",
+      "keyVitamins": [
+        "烟酸（维生素B3）",
+        "维生素B6",
+        "维生素B12"
+      ],
+      "keyMinerals": [
+        "硒",
+        "磷",
+        "钾"
+      ],
+      "featuredNutrients": [
+        "高纯度精瘦蛋白",
+        "色氨酸"
+      ],
+      "whyRecommended": "去皮火鸡胸肉的脂肪含量仅约 1.5 g/100g（生重），而蛋白质含量高达约 23.7 g/100g，能量密度低、饱腹感扎实。",
+      "bodyBenefits": "提供高利用率完全蛋白质和硒、B族维生素，支持日常蛋白质周转、免疫维护和能量代谢。",
+      "fitnessValue": "在需要严格控制脂肪和总能量的阶段，能以较低热量贡献高比例蛋白质，与鸡胸肉风味略有差异，便于丰富食谱。",
+      "eatingSuggestions": "切片后清蒸、低温烘烤或平底锅少油嫩煎，可搭配黑胡椒和香草；避免选择高钠熏制或重腌渍熟食火鸡片。",
+      "precautions": "火鸡肉必须彻底加热至中心温度 74°C 以上；选购包装即食火鸡胸肉时建议查看营养表中的钠含量。",
+      "allergens": [],
+      "dataSource": "USDA FoodData Central SR Legacy (#171098 生 / #171496 烤熟)",
+      "states": [
+        {
+          "stateCode": "raw",
+          "stateLabel": "去皮去骨生重",
+          "weightBasisLabel": "生重",
+          "yieldFromBase": 1.0,
+          "energyKcal": 114.0,
+          "proteinG": 23.7,
+          "fatG": 1.5,
+          "carbsG": 0.1,
+          "fiberG": 0.0,
+          "typicalServingMinG": 100.0,
+          "typicalServingMaxG": 200.0,
+          "referenceNote": "USDA FDC #171098"
+        },
+        {
+          "stateCode": "cooked",
+          "stateLabel": "烤熟去皮熟重",
+          "weightBasisLabel": "熟重",
+          "yieldFromBase": 0.76,
+          "energyKcal": 147.0,
+          "proteinG": 30.1,
+          "fatG": 2.1,
+          "carbsG": 0.0,
+          "fiberG": 0.0,
+          "typicalServingMinG": 75.0,
+          "typicalServingMaxG": 150.0,
+          "referenceNote": "USDA FDC #171496"
+        }
+      ],
+      "imagePath": "assets/images/placeholder_food.webp",
+      "imageAsset": "assets/images/placeholder_food.webp",
+      "imageLicense": "项目原创统一占位图（该食材暂缺经核验的无版权风险实拍图，后续阶段 C 补齐）",
+      "dataVersion": "v2.0.0",
+      "lastVerifiedDate": "2026-12-27",
+      "reviewStatus": "approved"
+    },
+    {
+      "id": "food_quail_egg",
+      "nameZh": "鹌鹑蛋",
+      "nameEn": "Quail Egg",
+      "aliases": [
+        "鹑蛋",
+        "小鸟蛋"
+      ],
+      "primaryCategoryId": "meat_poultry",
+      "portionGroup": "high_protein",
+      "nutritionTags": [
+        "high_protein",
+        "mineral_rich",
+        "high_satiety"
+      ],
+      "ediblePart": "去壳完整鹌鹑蛋（约 9–10 g/枚）",
+      "defaultStateCode": "raw",
+      "oneLineBenefit": "小巧便携的优质全蛋蛋白，富含维生素B12、铁与胆碱。",
+      "keyVitamins": [
+        "维生素B12",
+        "维生素B2（核黄素）",
+        "维生素A",
+        "叶酸"
+      ],
+      "keyMinerals": [
+        "铁",
+        "硒",
+        "磷"
+      ],
+      "featuredNutrients": [
+        "胆碱",
+        "完全蛋类蛋白"
+      ],
+      "whyRecommended": "鹌鹑蛋营养结构与鸡蛋相近，每 100 g 含约 13 g 优质蛋白及丰富维生素B12、铁和核黄素，单颗体积小，方便按颗灵活配量。",
+      "bodyBenefits": "提供完全氨基酸、胆碱与铁元素，支持神经细胞膜功能、日常造血与微量营养素补充。",
+      "fitnessValue": "水煮后方便随身携带作为加餐或正餐蛋白补充，适合需要精细控制蛋类摄入份量的人群。",
+      "eatingSuggestions": "优先清水煮熟去壳直接食用，约 5 枚去壳鹌鹑蛋大致相当于 1 枚普通鸡蛋（约 50 g），尽量少吃重糖重盐卤蛋。",
+      "precautions": "蛋类属于常见过敏原；由于个头小易不知不觉吃多，需按颗控制总量并留意膳食胆固醇；务必充分煮熟。",
+      "allergens": [
+        "egg"
+      ],
+      "dataSource": "USDA FoodData Central SR Legacy (#172191 Quail Egg, raw)",
+      "states": [
+        {
+          "stateCode": "raw",
+          "stateLabel": "去壳可食蛋重（约 9–10 g/枚）",
+          "weightBasisLabel": "可食净重",
+          "yieldFromBase": 1.0,
+          "energyKcal": 158.0,
+          "proteinG": 13.0,
+          "fatG": 11.1,
+          "carbsG": 0.4,
+          "fiberG": 0.0,
+          "typicalServingMinG": 45.0,
+          "typicalServingMaxG": 100.0,
+          "referenceNote": "USDA FDC #172191"
+        }
+      ],
+      "imagePath": "assets/images/foods/food_quail_egg.webp",
+      "imageAsset": "assets/images/foods/food_quail_egg.webp",
+      "imageLicense": "CC0 1.0 | 作者：Openverse Contributor | 来源：Openverse (rawpixel) (Free quail eggs image) https://www.rawpixel.com/image/5923894/photo-image-public-domain-food-free",
+      "dataVersion": "v2.0.0",
+      "lastVerifiedDate": "2026-12-27",
+      "reviewStatus": "approved"
+    },
+    {
+      "id": "food_tuna",
+      "nameZh": "金枪鱼",
+      "nameEn": "Fresh Tuna",
+      "aliases": [
+        "吞拿鱼",
+        "鲔鱼",
+        "金枪鱼排"
+      ],
+      "primaryCategoryId": "seafood",
+      "portionGroup": "high_protein",
+      "nutritionTags": [
+        "high_protein",
+        "omega_3",
+        "muscle_friendly",
+        "mineral_rich"
+      ],
+      "ediblePart": "去骨纯鱼肉",
+      "defaultStateCode": "raw",
+      "oneLineBenefit": "高蛋白深海鱼代表，富含烟酸、维生素B12、硒与 Omega-3。",
+      "keyVitamins": [
+        "烟酸（维生素B3）",
+        "维生素B12",
+        "维生素B6",
+        "维生素D"
+      ],
+      "keyMinerals": [
+        "硒",
+        "磷",
+        "钾"
+      ],
+      "featuredNutrients": [
+        "高密度鱼肉蛋白",
+        "EPA 与 DHA"
+      ],
+      "whyRecommended": "金枪鱼每 100 g 即可提供超过 23 g 优质蛋白，同时提供高含量硒、烟酸与一定比例的海洋 Omega-3 脂肪酸。",
+      "bodyBenefits": "硒与 B 族维生素协同支持抗氧化酶活性与能量代谢，优质海洋蛋白有助于维持日常肌肉与组织健康。",
+      "fitnessValue": "蛋白质密度在常见鱼类中名列前茅，适合高频力量训练或控碳阶段的蛋白质轮换。",
+      "eatingSuggestions": "鲜鱼排推荐少油平底锅香煎、烘烤或水煮；若选罐头金枪鱼，优先水浸无油低钠款并沥干汤汁。",
+      "precautions": "鱼类属于常见过敏原；大型深海捕食性金枪鱼（如蓝鳍、大目）汞富集风险相对偏高，建议每周适量轮换中小体型海鱼，孕期及哺乳期人群请遵照权威水产安全指引限量食用。",
+      "allergens": [
+        "fish"
+      ],
+      "dataSource": "USDA FoodData Central SR Legacy (#173706 生 / #173707 干热烹熟)",
+      "states": [
+        {
+          "stateCode": "raw",
+          "stateLabel": "去骨生鱼肉",
+          "weightBasisLabel": "生重",
+          "yieldFromBase": 1.0,
+          "energyKcal": 144.0,
+          "proteinG": 23.3,
+          "fatG": 4.9,
+          "carbsG": 0.0,
+          "fiberG": 0.0,
+          "typicalServingMinG": 90.0,
+          "typicalServingMaxG": 170.0,
+          "referenceNote": "USDA FDC #173706"
+        },
+        {
+          "stateCode": "cooked",
+          "stateLabel": "煎烤熟重",
+          "weightBasisLabel": "熟重",
+          "yieldFromBase": 0.78,
+          "energyKcal": 184.0,
+          "proteinG": 29.9,
+          "fatG": 6.3,
+          "carbsG": 0.0,
+          "fiberG": 0.0,
+          "typicalServingMinG": 75.0,
+          "typicalServingMaxG": 135.0,
+          "referenceNote": "USDA FDC #173707"
+        }
+      ],
+      "imagePath": "assets/images/placeholder_food.webp",
+      "imageAsset": "assets/images/placeholder_food.webp",
+      "imageLicense": "项目原创统一占位图（该食材暂缺经核验的无版权风险实拍图，后续阶段 C 补齐）",
+      "dataVersion": "v2.0.0",
+      "lastVerifiedDate": "2026-12-27",
+      "reviewStatus": "approved"
+    },
+    {
+      "id": "food_sea_bass",
+      "nameZh": "鲈鱼",
+      "nameEn": "Sea Bass",
+      "aliases": [
+        "海鲈鱼",
+        "花鲈",
+        "七星鲈"
+      ],
+      "primaryCategoryId": "seafood",
+      "portionGroup": "high_protein",
+      "nutritionTags": [
+        "high_protein",
+        "low_fat",
+        "omega_3",
+        "muscle_friendly"
+      ],
+      "ediblePart": "去鳞去内脏去骨纯鱼肉",
+      "defaultStateCode": "raw",
+      "oneLineBenefit": "肉质细嫩刺少的低脂优质鱼肉，易消化且富含硒与维生素B6。",
+      "keyVitamins": [
+        "维生素B6",
+        "维生素B12",
+        "烟酸"
+      ],
+      "keyMinerals": [
+        "硒",
+        "磷",
+        "钾"
+      ],
+      "featuredNutrients": [
+        "易消化鱼肉蛋白",
+        "海洋不饱和脂肪酸"
+      ],
+      "whyRecommended": "鲈鱼肌间小刺少、肉质紧实清甜，每 100 g 生重仅含约 2 g 脂肪却提供 18.4 g 优质蛋白，非常适合中式清蒸。",
+      "bodyBenefits": "提供易吸收的动物蛋白、硒和钾，有助于维持正常代谢与心血管友好型饮食结构。",
+      "fitnessValue": "热量与脂肪控制友好，清蒸后几乎不引入额外烹调油，适合减脂和日常均衡健身餐单。",
+      "eatingSuggestions": "首选姜葱清蒸或烤箱纸包烤，出锅淋少量低钠蒸鱼豉油，避开重油干煎或糖醋做法。",
+      "precautions": "鱼类属于常见过敏原；食用整鱼仍须留意主刺与鱼鳍骨；确保鱼肉鲜度并彻底蒸熟。",
+      "allergens": [
+        "fish"
+      ],
+      "dataSource": "USDA FoodData Central SR Legacy (#175142 生 / #173694 烹熟)",
+      "states": [
+        {
+          "stateCode": "raw",
+          "stateLabel": "去骨纯鱼肉生重",
+          "weightBasisLabel": "生重",
+          "yieldFromBase": 1.0,
+          "energyKcal": 97.0,
+          "proteinG": 18.4,
+          "fatG": 2.0,
+          "carbsG": 0.0,
+          "fiberG": 0.0,
+          "typicalServingMinG": 110.0,
+          "typicalServingMaxG": 210.0,
+          "referenceNote": "USDA FDC #175142"
+        },
+        {
+          "stateCode": "cooked",
+          "stateLabel": "清蒸/烤熟净鱼肉",
+          "weightBasisLabel": "熟重",
+          "yieldFromBase": 0.78,
+          "energyKcal": 124.0,
+          "proteinG": 23.6,
+          "fatG": 2.6,
+          "carbsG": 0.0,
+          "fiberG": 0.0,
+          "typicalServingMinG": 85.0,
+          "typicalServingMaxG": 165.0,
+          "referenceNote": "USDA FDC #173694"
+        }
+      ],
+      "imagePath": "assets/images/foods/food_sea_bass.webp",
+      "imageAsset": "assets/images/foods/food_sea_bass.webp",
+      "imageLicense": "CC BY 4.0 | 作者：Olivier Dugornay | 来源：Wikimedia Commons (File:Bar (Dicentrarchus labrax) (Ifremer 00735-84702) (cropped).jpg) https://commons.wikimedia.org/wiki/File:Bar_(Dicentrarchus_labrax)_(Ifremer_00735-84702)_(cropped).jpg",
+      "dataVersion": "v2.0.0",
+      "lastVerifiedDate": "2026-12-27",
+      "reviewStatus": "approved"
+    },
+    {
+      "id": "food_scallop",
+      "nameZh": "扇贝肉",
+      "nameEn": "Scallop",
+      "aliases": [
+        "鲜贝柱",
+        "带子",
+        "瑶柱鲜肉"
+      ],
+      "primaryCategoryId": "seafood",
+      "portionGroup": "high_protein",
+      "nutritionTags": [
+        "high_protein",
+        "low_fat",
+        "low_energy_density",
+        "mineral_rich"
+      ],
+      "ediblePart": "去壳去内脏可食贝柱肉",
+      "defaultStateCode": "raw",
+      "oneLineBenefit": "脂肪不足 1% 的鲜甜贝类，富含优质蛋白、维生素B12 与锌。",
+      "keyVitamins": [
+        "维生素B12",
+        "烟酸"
+      ],
+      "keyMinerals": [
+        "硒",
+        "磷",
+        "锌",
+        "钾"
+      ],
+      "featuredNutrients": [
+        "低脂贝类蛋白",
+        "天然牛磺酸"
+      ],
+      "whyRecommended": "扇贝闭壳肌（贝柱）脂肪含量极低，热量低且鲜味自然，几乎无需重调料即可烹出清甜口感。",
+      "bodyBenefits": "富含维生素B12、硒与锌，支持正常神经功能、免疫与红细胞合成，同时脂肪负担极轻。",
+      "fitnessValue": "非常契合控脂期高蛋白低热量需求，清蒸或少油快煎数分钟即熟，准备高效。",
+      "eatingSuggestions": "建议去沙囊洗净后清蒸、白灼或少油快煎，避免蒜蓉重油粉丝烤制带来的额外油脂负担。",
+      "precautions": "贝类属于常见过敏原；贝类嘌呤含量偏高，痛风或高尿酸人群需谨慎控制份量；须彻底加热熟透并清理黑色消化腺。",
+      "allergens": [
+        "shellfish"
+      ],
+      "dataSource": "USDA FoodData Central SR Legacy (#174220 生 / #167742 清蒸熟)",
+      "states": [
+        {
+          "stateCode": "raw",
+          "stateLabel": "鲜贝柱生重",
+          "weightBasisLabel": "生重",
+          "yieldFromBase": 1.0,
+          "energyKcal": 69.0,
+          "proteinG": 12.1,
+          "fatG": 0.5,
+          "carbsG": 3.2,
+          "fiberG": 0.0,
+          "typicalServingMinG": 110.0,
+          "typicalServingMaxG": 220.0,
+          "referenceNote": "USDA FDC #174220"
+        },
+        {
+          "stateCode": "cooked",
+          "stateLabel": "清蒸熟重",
+          "weightBasisLabel": "熟重",
+          "yieldFromBase": 0.65,
+          "energyKcal": 111.0,
+          "proteinG": 20.5,
+          "fatG": 0.8,
+          "carbsG": 5.4,
+          "fiberG": 0.0,
+          "typicalServingMinG": 75.0,
+          "typicalServingMaxG": 150.0,
+          "referenceNote": "USDA FDC #167742"
+        }
+      ],
+      "imagePath": "assets/images/placeholder_food.webp",
+      "imageAsset": "assets/images/placeholder_food.webp",
+      "imageLicense": "项目原创统一占位图（该食材暂缺经核验的无版权风险实拍图，后续阶段 C 补齐）",
+      "dataVersion": "v2.0.0",
+      "lastVerifiedDate": "2026-12-27",
+      "reviewStatus": "approved"
+    },
+    {
+      "id": "food_asparagus",
+      "nameZh": "芦笋",
+      "nameEn": "Asparagus",
+      "aliases": [
+        "绿芦笋",
+        "石刁柏"
+      ],
+      "primaryCategoryId": "vegetable",
+      "portionGroup": "vegetable",
+      "nutritionTags": [
+        "low_energy_density",
+        "high_fiber",
+        "antioxidant",
+        "potassium_rich"
+      ],
+      "ediblePart": "去除根部老茎后的可食嫩茎",
+      "defaultStateCode": "raw",
+      "oneLineBenefit": "清爽脆嫩的低热量蔬菜，富含叶酸、维生素K 与钾。",
+      "keyVitamins": [
+        "维生素K",
+        "叶酸（维生素B9）",
+        "维生素C",
+        "维生素A前体"
+      ],
+      "keyMinerals": [
+        "钾",
+        "磷",
+        "铁"
+      ],
+      "featuredNutrients": [
+        "芦丁",
+        "天冬酰胺",
+        "菊粉类益生元"
+      ],
+      "whyRecommended": "芦笋每 100 g 仅约 20 kcal，却含有丰富的叶酸、维生素K 和膳食纤维，烹调快且口感清脆。",
+      "bodyBenefits": "叶酸支持正常细胞更新与同型半胱氨酸代谢，钾与低钠特性有助于日常电解质平衡，膳食纤维有益肠道。",
+      "fitnessValue": "减脂期增加蔬菜体积感且几无热量负担，搭配烤肉或鱼类非常协调，易长期坚持。",
+      "eatingSuggestions": "削去底部约 2–3 cm 纤维较粗的老皮，沸水焯烫 1–2 分钟或少量橄榄油干煎、空气炸锅烤至微脆即可。",
+      "precautions": "食用芦笋后尿液可能出现特殊气味，属于含硫代谢物的正常生理现象；芦笋嘌呤在蔬菜中属中等偏高，痛风急性期注意适量；服抗凝药者需留意维生素K摄入稳定。",
+      "allergens": [],
+      "dataSource": "USDA FoodData Central SR Legacy (#168389 生 / #168390 水煮熟)",
+      "states": [
+        {
+          "stateCode": "raw",
+          "stateLabel": "去老根生重",
+          "weightBasisLabel": "生重",
+          "yieldFromBase": 1.0,
+          "energyKcal": 20.0,
+          "proteinG": 2.2,
+          "fatG": 0.1,
+          "carbsG": 3.9,
+          "fiberG": 2.1,
+          "typicalServingMinG": 100.0,
+          "typicalServingMaxG": 220.0,
+          "referenceNote": "USDA FDC #168389"
+        },
+        {
+          "stateCode": "cooked",
+          "stateLabel": "焯水熟重",
+          "weightBasisLabel": "熟重",
+          "yieldFromBase": 0.95,
+          "energyKcal": 22.0,
+          "proteinG": 2.4,
+          "fatG": 0.2,
+          "carbsG": 4.1,
+          "fiberG": 2.0,
+          "typicalServingMinG": 100.0,
+          "typicalServingMaxG": 220.0,
+          "referenceNote": "USDA FDC #168390"
+        }
+      ],
+      "imagePath": "assets/images/foods/food_asparagus.webp",
+      "imageAsset": "assets/images/foods/food_asparagus.webp",
+      "imageLicense": "CC0 | 作者：Alabama Extension | 来源：Wikimedia Commons (File:Asparagus Prepped for Cooking.jpg) https://commons.wikimedia.org/wiki/File:Asparagus_Prepped_for_Cooking.jpg",
+      "dataVersion": "v2.0.0",
+      "lastVerifiedDate": "2026-12-27",
+      "reviewStatus": "approved"
+    },
+    {
+      "id": "food_kale",
+      "nameZh": "羽衣甘蓝",
+      "nameEn": "Kale",
+      "aliases": [
+        "绿叶甘蓝",
+        "无头甘蓝"
+      ],
+      "primaryCategoryId": "vegetable",
+      "portionGroup": "vegetable",
+      "nutritionTags": [
+        "high_fiber",
+        "low_energy_density",
+        "vitamin_c_rich",
+        "calcium_rich",
+        "antioxidant"
+      ],
+      "ediblePart": "去除粗硬叶梗后的可食嫩叶",
+      "defaultStateCode": "raw",
+      "oneLineBenefit": "微量营养素密度极高的深绿叶菜，富含维K、维C、钙与膳食纤维。",
+      "keyVitamins": [
+        "维生素K",
+        "维生素C",
+        "维生素A前体",
+        "叶酸"
+      ],
+      "keyMinerals": [
+        "钙",
+        "钾",
+        "锰",
+        "镁"
+      ],
+      "featuredNutrients": [
+        "叶黄素与玉米黄质",
+        "十字花科硫苷"
+      ],
+      "whyRecommended": "羽衣甘蓝在深色叶菜中以高密度维生素C、维生素K、膳食纤维（约 4.1 g/100g）和植物钙著称，草酸含量明显低于菠菜。",
+      "bodyBenefits": "支持抗氧化、视网膜叶黄素补充及日常骨骼微营养需求，丰富的纤维有助于维持肠道菌群多样性。",
+      "fitnessValue": "能用很少热量补充多种易缺的微量营养素与膳食纤维，适合与其它嫩叶蔬菜轮换食用。",
+      "eatingSuggestions": "撕去中间较硬叶脉，可焯水、少油清炒、蒸制或少量橄榄油揉软后食用，以改善生食时的偏硬口感。",
+      "precautions": "羽衣甘蓝维生素K含量很高，服用华法林等抗凝药物者须保持摄入量稳定并遵医嘱；甲状腺功能异常者避免长期大量生食，建议焯熟后适量食用。",
+      "allergens": [],
+      "dataSource": "USDA FoodData Central SR Legacy (#168421 Kale, raw)",
+      "states": [
+        {
+          "stateCode": "raw",
+          "stateLabel": "去粗梗鲜叶生重",
+          "weightBasisLabel": "生重",
+          "yieldFromBase": 1.0,
+          "energyKcal": 35.0,
+          "proteinG": 2.9,
+          "fatG": 1.5,
+          "carbsG": 4.4,
+          "fiberG": 4.1,
+          "typicalServingMinG": 80.0,
+          "typicalServingMaxG": 180.0,
+          "referenceNote": "USDA FDC #168421"
+        }
+      ],
+      "imagePath": "assets/images/foods/food_kale.webp",
+      "imageAsset": "assets/images/foods/food_kale.webp",
+      "imageLicense": "CC BY 3.0 us | 作者：Forest and Kim Starr | 来源：Wikimedia Commons (File:Starr-170615-0243-Brassica oleracea-leaves kale-Hydroponics Town Sand Island-Midway Atoll (36223747971).jpg) https://commons.wikimedia.org/wiki/File:Starr-170615-0243-Brassica_oleracea-leaves_kale-Hydroponics_Town_Sand_Island-Midway_Atoll_(36223747971).jpg",
+      "dataVersion": "v2.0.0",
+      "lastVerifiedDate": "2026-12-27",
+      "reviewStatus": "approved"
+    },
+    {
+      "id": "food_tomato",
+      "nameZh": "番茄",
+      "nameEn": "Tomato",
+      "aliases": [
+        "西红柿",
+        "大番茄"
+      ],
+      "primaryCategoryId": "vegetable",
+      "portionGroup": "vegetable",
+      "nutritionTags": [
+        "low_energy_density",
+        "vitamin_c_rich",
+        "antioxidant",
+        "potassium_rich"
+      ],
+      "ediblePart": "去蒂洗净整果",
+      "defaultStateCode": "edible_raw",
+      "oneLineBenefit": "多汁低热量红果蔬菜，富含番茄红素、维生素C 与钾。",
+      "keyVitamins": [
+        "维生素C",
+        "维生素K",
+        "维生素A前体",
+        "叶酸"
+      ],
+      "keyMinerals": [
+        "钾"
+      ],
+      "featuredNutrients": [
+        "番茄红素",
+        "有机酸"
+      ],
+      "whyRecommended": "番茄水分含量超过 94%、每 100 g 仅约 18 kcal，酸甜开胃，可生食也可熟烹，日常获取极为便利。",
+      "bodyBenefits": "番茄红素属于脂溶性类胡萝卜素抗氧化物，维生素C 与钾协同支持日常抗氧化与体液电解质平衡。",
+      "fitnessValue": "在减脂和日常餐单中能以极低热量带来丰富汁水与酸甜风味，生吃补水补维C、熟吃更利于番茄红素吸收。",
+      "eatingSuggestions": "洗净直接切块生吃，或少量橄榄油翻炒、清炖出汁；少加额外白糖以免徒增游离糖。",
+      "precautions": "避免食用尚未成熟的青绿色番茄；胃食管反流或胃酸过多人群空腹大量生吃可能感觉反酸，建议随餐适量食用。",
+      "allergens": [],
+      "dataSource": "USDA FoodData Central SR Legacy (#170457 Tomatoes, red, ripe, raw)",
+      "states": [
+        {
+          "stateCode": "edible_raw",
+          "stateLabel": "洗净可食鲜重",
+          "weightBasisLabel": "可食部鲜重",
+          "yieldFromBase": 1.0,
+          "energyKcal": 18.0,
+          "proteinG": 0.9,
+          "fatG": 0.2,
+          "carbsG": 3.9,
+          "fiberG": 1.2,
+          "typicalServingMinG": 120.0,
+          "typicalServingMaxG": 260.0,
+          "referenceNote": "USDA FDC #170457"
+        }
+      ],
+      "imagePath": "assets/images/foods/food_tomato.webp",
+      "imageAsset": "assets/images/foods/food_tomato.webp",
+      "imageLicense": "CC0 | 作者：GTSPACE | 来源：Wikimedia Commons (File:Burmese Tomatoes.jpg) https://commons.wikimedia.org/wiki/File:Burmese_Tomatoes.jpg",
+      "dataVersion": "v2.0.0",
+      "lastVerifiedDate": "2026-12-27",
+      "reviewStatus": "approved"
+    },
+    {
+      "id": "food_cucumber",
+      "nameZh": "黄瓜",
+      "nameEn": "Cucumber",
+      "aliases": [
+        "青瓜",
+        "胡瓜"
+      ],
+      "primaryCategoryId": "vegetable",
+      "portionGroup": "vegetable",
+      "nutritionTags": [
+        "low_energy_density",
+        "high_satiety",
+        "potassium_rich"
+      ],
+      "ediblePart": "洗净带皮鲜瓜",
+      "defaultStateCode": "edible_raw",
+      "oneLineBenefit": "含水量约 95% 的极低热量爽脆蔬菜，补水清爽零负担。",
+      "keyVitamins": [
+        "维生素K",
+        "维生素C"
+      ],
+      "keyMinerals": [
+        "钾",
+        "镁"
+      ],
+      "featuredNutrients": [
+        "高含水量（约 95%）",
+        "果皮植物纤维"
+      ],
+      "whyRecommended": "黄瓜每 100 g 仅约 15 kcal，脆嫩多汁、洗净即食，非常适合作为两餐间清爽咀嚼加餐或正餐凉菜。",
+      "bodyBenefits": "有助于补充日常水分和少量钾、维生素K，带皮清洗食用可保留更多膳食纤维。",
+      "fitnessValue": "在控热量阶段提供良好咀嚼满足感与补水效果，但不应只吃黄瓜代替多样化深色蔬菜和正餐蛋白。",
+      "eatingSuggestions": "流水充分刷洗表皮后带皮生吃、拍碎加少量醋和蒜末凉拌，避开高热量重油沙拉酱。",
+      "precautions": "黄瓜营养素密度低于深绿叶菜，建议与西兰花、菠菜等深色蔬菜搭配轮换；脾胃虚寒者避免从冰箱取出直接大量生食。",
+      "allergens": [],
+      "dataSource": "USDA FoodData Central SR Legacy (#168409 Cucumber, with peel, raw)",
+      "states": [
+        {
+          "stateCode": "edible_raw",
+          "stateLabel": "洗净带皮鲜重",
+          "weightBasisLabel": "可食部鲜重",
+          "yieldFromBase": 1.0,
+          "energyKcal": 15.0,
+          "proteinG": 0.7,
+          "fatG": 0.1,
+          "carbsG": 3.6,
+          "fiberG": 0.5,
+          "typicalServingMinG": 120.0,
+          "typicalServingMaxG": 260.0,
+          "referenceNote": "USDA FDC #168409"
+        }
+      ],
+      "imagePath": "assets/images/foods/food_cucumber.webp",
+      "imageAsset": "assets/images/foods/food_cucumber.webp",
+      "imageLicense": "Public domain | 作者：Garitzko | 来源：Wikimedia Commons (File:Bended cucumber.jpg) https://commons.wikimedia.org/wiki/File:Bended_cucumber.jpg",
+      "dataVersion": "v2.0.0",
+      "lastVerifiedDate": "2026-12-27",
+      "reviewStatus": "approved"
+    },
+    {
+      "id": "food_carrot",
+      "nameZh": "胡萝卜",
+      "nameEn": "Carrot",
+      "aliases": [
+        "红萝卜",
+        "甘荀"
+      ],
+      "primaryCategoryId": "vegetable",
+      "portionGroup": "vegetable",
+      "nutritionTags": [
+        "high_fiber",
+        "antioxidant",
+        "low_energy_density",
+        "potassium_rich"
+      ],
+      "ediblePart": "洗净去头尾可食肉质根",
+      "defaultStateCode": "raw",
+      "oneLineBenefit": "富含 β-胡萝卜素与膳食纤维的橙色根茎蔬菜，耐储存易搭配。",
+      "keyVitamins": [
+        "维生素A前体（β-胡萝卜素）",
+        "维生素K",
+        "维生素B6",
+        "维生素C"
+      ],
+      "keyMinerals": [
+        "钾"
+      ],
+      "featuredNutrients": [
+        "高密度 β-胡萝卜素",
+        "α-胡萝卜素"
+      ],
+      "whyRecommended": "胡萝卜是日常饮食中 β-胡萝卜素最稳定、最实惠的来源之一，兼具清甜脆嫩口感与扎实膳食纤维。",
+      "bodyBenefits": "β-胡萝卜素可在体内按需转化为维生素A，支持暗视力、皮肤与呼吸道黏膜屏障健康。",
+      "fitnessValue": "能有效补齐日常橙黄色蔬菜缺口，无论是切条生嚼还是清蒸炖煮，都方便控量并增加饱腹感。",
+      "eatingSuggestions": "可洗净切条直接生吃，或与少量健康油脂（如橄榄油、坚果同餐）清炒、蒸熟食用，有助于脂溶性胡萝卜素吸收。",
+      "precautions": "长期每天大量食用胡萝卜可能出现手掌或皮肤暂时性微黄（高胡萝卜素血症），减少摄入后可自行消退，无须恐慌。",
+      "allergens": [],
+      "dataSource": "USDA FoodData Central SR Legacy (#170393 Carrots, raw)",
+      "states": [
+        {
+          "stateCode": "raw",
+          "stateLabel": "去头尾可食生重",
+          "weightBasisLabel": "生重",
+          "yieldFromBase": 1.0,
+          "energyKcal": 41.0,
+          "proteinG": 0.9,
+          "fatG": 0.2,
+          "carbsG": 9.6,
+          "fiberG": 2.8,
+          "typicalServingMinG": 80.0,
+          "typicalServingMaxG": 180.0,
+          "referenceNote": "USDA FDC #170393"
+        }
+      ],
+      "imagePath": "assets/images/foods/food_carrot.webp",
+      "imageAsset": "assets/images/foods/food_carrot.webp",
+      "imageLicense": "Public domain | 作者：Evan-Amos | 来源：Wikimedia Commons (File:Vegetable-Carrot-Bundle-wStalks.jpg) https://commons.wikimedia.org/wiki/File:Vegetable-Carrot-Bundle-wStalks.jpg",
+      "dataVersion": "v2.0.0",
+      "lastVerifiedDate": "2026-12-27",
+      "reviewStatus": "approved"
+    },
+    {
+      "id": "food_purple_cabbage",
+      "nameZh": "紫甘蓝",
+      "nameEn": "Red Cabbage",
+      "aliases": [
+        "紫包菜",
+        "紫椰菜",
+        "红甘蓝"
+      ],
+      "primaryCategoryId": "vegetable",
+      "portionGroup": "vegetable",
+      "nutritionTags": [
+        "antioxidant",
+        "vitamin_c_rich",
+        "high_fiber",
+        "low_energy_density"
+      ],
+      "ediblePart": "去硬芯洗净可食叶片",
+      "defaultStateCode": "raw",
+      "oneLineBenefit": "富含花青素与维生素C 的紫色十字花科蔬菜，久放不易坏。",
+      "keyVitamins": [
+        "维生素C",
+        "维生素K",
+        "维生素B6",
+        "叶酸"
+      ],
+      "keyMinerals": [
+        "钾",
+        "锰"
+      ],
+      "featuredNutrients": [
+        "花青素",
+        "十字花科硫苷"
+      ],
+      "whyRecommended": "紫甘蓝颜色深紫，花青素与维生素C 含量显著高于普通浅色圆白菜，热量仅约 31 kcal/100g，冷藏耐储存。",
+      "bodyBenefits": "花青素与维生素C 提供良好的日常抗氧化支持，膳食纤维有助于肠道菌群健康。",
+      "fitnessValue": "备餐极省心，切细丝凉拌或快炒皆可，能用极低成本丰富紫色蔬菜摄入。",
+      "eatingSuggestions": "切细丝后加少量苹果醋或柠檬汁与几滴橄榄油轻拌（酸性环境还能保护花青素色泽），也可快火清炒避免久煮流失色素。",
+      "precautions": "十字花科蔬菜生食偏硬，肠胃易胀气者建议切极细丝或短时焯水/快炒熟食。",
+      "allergens": [],
+      "dataSource": "USDA FoodData Central SR Legacy (#169977 Cabbage, red, raw)",
+      "states": [
+        {
+          "stateCode": "raw",
+          "stateLabel": "洗净可食生重",
+          "weightBasisLabel": "生重",
+          "yieldFromBase": 1.0,
+          "energyKcal": 31.0,
+          "proteinG": 1.4,
+          "fatG": 0.2,
+          "carbsG": 7.4,
+          "fiberG": 2.1,
+          "typicalServingMinG": 90.0,
+          "typicalServingMaxG": 200.0,
+          "referenceNote": "USDA FDC #169977"
+        }
+      ],
+      "imagePath": "assets/images/placeholder_food.webp",
+      "imageAsset": "assets/images/placeholder_food.webp",
+      "imageLicense": "项目原创统一占位图（该食材暂缺经核验的无版权风险实拍图，后续阶段 C 补齐）",
+      "dataVersion": "v2.0.0",
+      "lastVerifiedDate": "2026-12-27",
+      "reviewStatus": "approved"
+    },
+    {
+      "id": "food_white_button_mushroom",
+      "nameZh": "白口蘑",
+      "nameEn": "White Button Mushroom",
+      "aliases": [
+        "口蘑",
+        "双孢菇",
+        "白蘑菇"
+      ],
+      "primaryCategoryId": "vegetable",
+      "portionGroup": "vegetable",
+      "nutritionTags": [
+        "low_energy_density",
+        "mineral_rich",
+        "high_satiety"
+      ],
+      "ediblePart": "洗净去泥根整朵鲜菇",
+      "defaultStateCode": "raw",
+      "oneLineBenefit": "每 100 g 仅约 22 kcal 的鲜美鲜菇，富含硒、钾与 B 族维生素。",
+      "keyVitamins": [
+        "核黄素（维生素B2）",
+        "烟酸（维生素B3）",
+        "泛酸（维生素B5）"
+      ],
+      "keyMinerals": [
+        "硒",
+        "铜",
+        "钾",
+        "磷"
+      ],
+      "featuredNutrients": [
+        "麦角硫因",
+        "天然鲜味核苷酸"
+      ],
+      "whyRecommended": "白口蘑热量极低且质地饱满多汁，自带清鲜风味，还含有植物中少见的抗氧化物麦角硫因及丰富 B 族维生素。",
+      "bodyBenefits": "提供硒、铜与钾等矿物质，支持正常能量代谢与抗氧化防线，有助于在清淡饮食中减少食盐用量。",
+      "fitnessValue": "减脂期极佳的配菜食材，干煎或空气炸锅烤出鲜汤后满足感很强，几乎不增加热量压力。",
+      "eatingSuggestions": "快速冲净表面泥沙后整朵去蒂朝上干煎/空气炸锅烘烤，或切片少油快炒，撒少许黑胡椒即可。",
+      "precautions": "菌菇务必充分加热熟透再食用；不建议长时间浸泡清洗以免吸水变烂影响风味；高尿酸人群注意适量。",
+      "allergens": [],
+      "dataSource": "USDA FoodData Central SR Legacy (#169251 Mushrooms, white, raw)",
+      "states": [
+        {
+          "stateCode": "raw",
+          "stateLabel": "鲜菇可食生重",
+          "weightBasisLabel": "生重",
+          "yieldFromBase": 1.0,
+          "energyKcal": 22.0,
+          "proteinG": 3.1,
+          "fatG": 0.3,
+          "carbsG": 3.3,
+          "fiberG": 1.0,
+          "typicalServingMinG": 90.0,
+          "typicalServingMaxG": 200.0,
+          "referenceNote": "USDA FDC #169251"
+        }
+      ],
+      "imagePath": "assets/images/placeholder_food.webp",
+      "imageAsset": "assets/images/placeholder_food.webp",
+      "imageLicense": "项目原创统一占位图（该食材暂缺经核验的无版权风险实拍图，后续阶段 C 补齐）",
+      "dataVersion": "v2.0.0",
+      "lastVerifiedDate": "2026-12-27",
+      "reviewStatus": "approved"
+    },
+    {
+      "id": "food_okra",
+      "nameZh": "秋葵",
+      "nameEn": "Okra",
+      "aliases": [
+        "黄秋葵",
+        "羊角豆",
+        "咖啡黄葵"
+      ],
+      "primaryCategoryId": "vegetable",
+      "portionGroup": "vegetable",
+      "nutritionTags": [
+        "high_fiber",
+        "low_energy_density",
+        "vitamin_c_rich",
+        "mineral_rich"
+      ],
+      "ediblePart": "去硬蒂洗净嫩果荚",
+      "defaultStateCode": "raw",
+      "oneLineBenefit": "富含可溶性黏液果胶纤维与叶酸、维生素C 的清爽绿蔬。",
+      "keyVitamins": [
+        "维生素K",
+        "维生素C",
+        "叶酸",
+        "维生素B6"
+      ],
+      "keyMinerals": [
+        "镁",
+        "钾",
+        "钙"
+      ],
+      "featuredNutrients": [
+        "秋葵果胶多糖",
+        "可溶性膳食纤维"
+      ],
+      "whyRecommended": "秋葵热量低（约 33 kcal/100g）、膳食纤维丰富（约 3.2 g/100g），特有的植物黏液主要由果胶和黏多糖构成。",
+      "bodyBenefits": "果胶类可溶性膳食纤维有助于延缓餐后血糖上升速度、增加肠道益生元供给与温和保护胃肠黏膜。",
+      "fitnessValue": "水煮或白灼仅需 2 分钟，清爽不油腻，是减脂与高纤维饮食中极易备餐的深绿色蔬菜。",
+      "eatingSuggestions": "搓去表皮细绒毛后整根沸水焯烫 1.5–2 分钟（整根焯水可减少黏液流失），捞出切段蘸少量低钠酱油或芥末食用。",
+      "precautions": "秋葵切口黏液属正常果胶成分；部分对草酸或高果聚糖敏感的人群建议适量食用，避免生吃老硬果荚。",
+      "allergens": [],
+      "dataSource": "USDA FoodData Central SR Legacy (#169260 Okra, raw)",
+      "states": [
+        {
+          "stateCode": "raw",
+          "stateLabel": "去蒂嫩荚生重",
+          "weightBasisLabel": "生重",
+          "yieldFromBase": 1.0,
+          "energyKcal": 33.0,
+          "proteinG": 1.9,
+          "fatG": 0.2,
+          "carbsG": 7.5,
+          "fiberG": 3.2,
+          "typicalServingMinG": 90.0,
+          "typicalServingMaxG": 200.0,
+          "referenceNote": "USDA FDC #169260"
+        }
+      ],
+      "imagePath": "assets/images/foods/food_okra.webp",
+      "imageAsset": "assets/images/foods/food_okra.webp",
+      "imageLicense": "Public domain | 作者：Bill Tarpenning | 来源：Wikimedia Commons (File:Bucket of raw okra pods.jpg) https://commons.wikimedia.org/wiki/File:Bucket_of_raw_okra_pods.jpg",
+      "dataVersion": "v2.0.0",
+      "lastVerifiedDate": "2026-12-27",
+      "reviewStatus": "approved"
+    },
+    {
+      "id": "food_avocado",
+      "nameZh": "牛油果",
+      "nameEn": "Avocado",
+      "aliases": [
+        "鳄梨",
+        "酪梨",
+        "油梨"
+      ],
+      "primaryCategoryId": "fruit",
+      "portionGroup": "fruit",
+      "nutritionTags": [
+        "healthy_fat",
+        "high_fiber",
+        "potassium_rich",
+        "high_satiety"
+      ],
+      "ediblePart": "去皮去核可食果肉",
+      "defaultStateCode": "edible_raw",
+      "oneLineBenefit": "富含单不饱和脂肪、高膳食纤维与钾的低糖奶油感水果。",
+      "keyVitamins": [
+        "叶酸",
+        "维生素K",
+        "维生素E",
+        "维生素C",
+        "维生素B6"
+      ],
+      "keyMinerals": [
+        "钾",
+        "镁",
+        "铜"
+      ],
+      "featuredNutrients": [
+        "油酸（单不饱和脂肪）",
+        "高密度膳食纤维（约 6.7 g/100g）"
+      ],
+      "whyRecommended": "牛油果与常见高糖水果截然不同，糖分极低而富含类似橄榄油的单不饱和脂肪酸，每 100 g 还含约 6.7 g 膳食纤维和丰富钾。",
+      "bodyBenefits": "优质不饱和脂肪有助于支持心血管健康并促进同餐脂溶性维生素（A/D/E/K）吸收，钾和纤维有益血压与肠道健康。",
+      "fitnessValue": "饱腹感极佳，是日常优质脂肪和膳食纤维来源；因其能量密度高于普通水果（约 160 kcal/100g），控脂期单次建议取半颗左右（约 60–80 g 果肉）。",
+      "eatingSuggestions": "成熟至轻按微软时对半切开去核挖肉，直接撒少许黑胡椒或柠檬汁食用，切开后尽快吃完以防氧化褐变。",
+      "precautions": "热量明显高于常规多汁水果，减脂期请按半颗或克重计量，勿按普通水果 200–300 g 标准大量食用；乳胶过敏人群偶有交叉过敏可能，初次少量尝试。",
+      "allergens": [],
+      "dataSource": "USDA FoodData Central SR Legacy (#171705 Avocados, raw, all commercial varieties)",
+      "states": [
+        {
+          "stateCode": "edible_raw",
+          "stateLabel": "去皮去核可食果肉",
+          "weightBasisLabel": "可食部鲜重",
+          "yieldFromBase": 1.0,
+          "energyKcal": 160.0,
+          "proteinG": 2.0,
+          "fatG": 14.7,
+          "carbsG": 8.5,
+          "fiberG": 6.7,
+          "typicalServingMinG": 50.0,
+          "typicalServingMaxG": 110.0,
+          "referenceNote": "USDA FDC #171705"
+        }
+      ],
+      "imagePath": "assets/images/placeholder_food.webp",
+      "imageAsset": "assets/images/placeholder_food.webp",
+      "imageLicense": "项目原创统一占位图（该食材暂缺经核验的无版权风险实拍图，后续阶段 C 补齐）",
+      "dataVersion": "v2.0.0",
+      "lastVerifiedDate": "2026-12-27",
+      "reviewStatus": "approved"
+    },
+    {
+      "id": "food_banana",
+      "nameZh": "香蕉",
+      "nameEn": "Banana",
+      "aliases": [
+        "甘蕉",
+        "芭蕉果"
+      ],
+      "primaryCategoryId": "fruit",
+      "portionGroup": "fruit",
+      "nutritionTags": [
+        "potassium_rich",
+        "complex_carb",
+        "high_fiber"
+      ],
+      "ediblePart": "去皮可食果肉（中等一根约 100–120 g）",
+      "defaultStateCode": "edible_raw",
+      "oneLineBenefit": "便携易消化的天然能量水果，富含钾、维生素B6 与膳食纤维。",
+      "keyVitamins": [
+        "维生素B6",
+        "维生素C"
+      ],
+      "keyMinerals": [
+        "钾",
+        "镁",
+        "锰"
+      ],
+      "featuredNutrients": [
+        "天然易利用碳水",
+        "抗性淀粉（偏青时更高）"
+      ],
+      "whyRecommended": "香蕉自带果皮、无需清洗削切，每 100 g 提供约 22.8 g 碳水化合物、丰富钾元素与维生素B6，消化负担轻。",
+      "bodyBenefits": "钾与镁有助于维持正常神经肌肉收缩和运动出汗后的电解质平衡，维生素B6 参与蛋白质与糖原代谢。",
+      "fitnessValue": "非常经典的训练前 30–60 分钟或训练后快速便携碳水补充选择，帮助维持训练能量表现。",
+      "eatingSuggestions": "剥皮直接整果食用；偏青微硬时抗性淀粉比例更高、升糖更温和，成熟带梅花点时更易快速消化。",
+      "precautions": "需控糖或减脂期控制总碳水者，注意一根大香蕉可食部可达 130–150 g，建议优先选单根中等或偏小香蕉；肾功能不全需限钾人群请遵医嘱。",
+      "allergens": [],
+      "dataSource": "USDA FoodData Central SR Legacy (#173944 Bananas, raw)",
+      "states": [
+        {
+          "stateCode": "edible_raw",
+          "stateLabel": "去皮可食果肉",
+          "weightBasisLabel": "可食部鲜重",
+          "yieldFromBase": 1.0,
+          "energyKcal": 89.0,
+          "proteinG": 1.1,
+          "fatG": 0.3,
+          "carbsG": 22.8,
+          "fiberG": 2.6,
+          "typicalServingMinG": 80.0,
+          "typicalServingMaxG": 150.0,
+          "referenceNote": "USDA FDC #173944"
+        }
+      ],
+      "imagePath": "assets/images/placeholder_food.webp",
+      "imageAsset": "assets/images/placeholder_food.webp",
+      "imageLicense": "项目原创统一占位图（该食材暂缺经核验的无版权风险实拍图，后续阶段 C 补齐）",
+      "dataVersion": "v2.0.0",
+      "lastVerifiedDate": "2026-12-27",
+      "reviewStatus": "approved"
+    },
+    {
+      "id": "food_apple",
+      "nameZh": "苹果",
+      "nameEn": "Apple",
+      "aliases": [
+        "红富士",
+        "青苹果",
+        "平安果"
+      ],
+      "primaryCategoryId": "fruit",
+      "portionGroup": "fruit",
+      "nutritionTags": [
+        "high_fiber",
+        "high_satiety",
+        "antioxidant"
+      ],
+      "ediblePart": "洗净去核带皮鲜果",
+      "defaultStateCode": "edible_raw",
+      "oneLineBenefit": "四季易得、耐嚼饱腹的温和水果，富含果胶与多酚。",
+      "keyVitamins": [
+        "维生素C"
+      ],
+      "keyMinerals": [
+        "钾"
+      ],
+      "featuredNutrients": [
+        "苹果果胶",
+        "槲皮素（主要在果皮）"
+      ],
+      "whyRecommended": "苹果升糖反应温和、耐储存且咀嚼感扎实，果皮与果肉富含果胶及槲皮素等多酚抗氧化物，是高性价比的日常基础水果。",
+      "bodyBenefits": "果胶属于优质可溶性膳食纤维，有助于调节肠道菌群与平稳餐后血糖；整果咀嚼比果汁更具饱腹感。",
+      "fitnessValue": "适合作为下午防饥饿加餐，帮助平稳精力并避免随手选择高糖零食；热量适中（约 52 kcal/100g）。",
+      "eatingSuggestions": "流水洗净后优先带皮整果啃食或切块食用，不建议榨汁过滤果渣，也避免高糖蜜渍苹果干。",
+      "precautions": "果核含微量苦杏仁苷，食用时请去核勿嚼碎吞食；部分对桦树花粉过敏人群生吃苹果可能出现轻度口腔发痒。",
+      "allergens": [],
+      "dataSource": "USDA FoodData Central SR Legacy (#171688 Apples, raw, with skin)",
+      "states": [
+        {
+          "stateCode": "edible_raw",
+          "stateLabel": "去核带皮可食部",
+          "weightBasisLabel": "可食部鲜重",
+          "yieldFromBase": 1.0,
+          "energyKcal": 52.0,
+          "proteinG": 0.3,
+          "fatG": 0.2,
+          "carbsG": 13.8,
+          "fiberG": 2.4,
+          "typicalServingMinG": 120.0,
+          "typicalServingMaxG": 230.0,
+          "referenceNote": "USDA FDC #171688"
+        }
+      ],
+      "imagePath": "assets/images/foods/food_apple.webp",
+      "imageAsset": "assets/images/foods/food_apple.webp",
+      "imageLicense": "CC0 | 作者：Krishnam Moosaddee krishnam_moosaddee | 来源：Wikimedia Commons (File:Apples 2016 (Unsplash).jpg) https://commons.wikimedia.org/wiki/File:Apples_2016_(Unsplash).jpg",
+      "dataVersion": "v2.0.0",
+      "lastVerifiedDate": "2026-12-27",
+      "reviewStatus": "approved"
+    },
+    {
+      "id": "food_kiwifruit",
+      "nameZh": "猕猴桃",
+      "nameEn": "Kiwifruit",
+      "aliases": [
+        "奇异果",
+        "绿心奇异果",
+        "阳桃"
+      ],
+      "primaryCategoryId": "fruit",
+      "portionGroup": "fruit",
+      "nutritionTags": [
+        "vitamin_c_rich",
+        "high_fiber",
+        "antioxidant",
+        "potassium_rich"
+      ],
+      "ediblePart": "去皮可食鲜果肉",
+      "defaultStateCode": "edible_raw",
+      "oneLineBenefit": "维生素C 含量极高的酸甜鲜果，富含膳食纤维与奇异果蛋白酶。",
+      "keyVitamins": [
+        "维生素C",
+        "维生素K",
+        "维生素E",
+        "叶酸"
+      ],
+      "keyMinerals": [
+        "钾",
+        "铜"
+      ],
+      "featuredNutrients": [
+        "高密度维生素C",
+        "奇异果蛋白酶（Actinidin）"
+      ],
+      "whyRecommended": "绿心猕猴桃每 100 g 维生素C 含量接近成年人每日推荐摄入量，同时含约 3 g 膳食纤维与丰富钾、维生素E。",
+      "bodyBenefits": "维生素C 支持免疫防御与非血红素铁吸收，膳食纤维与天然蛋白酶有助于日常胃肠舒适与规律排便。",
+      "fitnessValue": "在高蛋白饮食中搭配食用清爽解腻，能高效补充维生素C 和钾元素，单颗热量较低（约 50–60 kcal）。",
+      "eatingSuggestions": "成熟至轻捏有微弹性时对半切开用勺挖食或去皮切片，未熟硬果可与苹果/香蕉同袋室温催熟。",
+      "precautions": "部分人群对猕猴桃存在过敏反应（口唇发麻、发痒或皮疹），有过敏史请避免食用；胃溃疡活动期不宜空腹多食。",
+      "allergens": [],
+      "dataSource": "USDA FoodData Central SR Legacy (#168153 Kiwifruit, green, raw)",
+      "states": [
+        {
+          "stateCode": "edible_raw",
+          "stateLabel": "去皮可食果肉",
+          "weightBasisLabel": "可食部鲜重",
+          "yieldFromBase": 1.0,
+          "energyKcal": 61.0,
+          "proteinG": 1.1,
+          "fatG": 0.5,
+          "carbsG": 14.7,
+          "fiberG": 3.0,
+          "typicalServingMinG": 80.0,
+          "typicalServingMaxG": 160.0,
+          "referenceNote": "USDA FDC #168153"
+        }
+      ],
+      "imagePath": "assets/images/foods/food_kiwifruit.webp",
+      "imageAsset": "assets/images/foods/food_kiwifruit.webp",
+      "imageLicense": "CC0 | 作者：rajucreddy | 来源：Wikimedia Commons (File:Kiwi Kaleidoscope Nature's Circular Elegance by Raju C Reddy.jpg) https://commons.wikimedia.org/wiki/File:Kiwi_Kaleidoscope_Nature%27s_Circular_Elegance_by_Raju_C_Reddy.jpg",
+      "dataVersion": "v2.0.0",
+      "lastVerifiedDate": "2026-12-27",
+      "reviewStatus": "approved"
+    },
+    {
+      "id": "food_grapefruit",
+      "nameZh": "西柚",
+      "nameEn": "Pink Grapefruit",
+      "aliases": [
+        "葡萄柚",
+        "红心西柚",
+        "红西柚"
+      ],
+      "primaryCategoryId": "fruit",
+      "portionGroup": "fruit",
+      "nutritionTags": [
+        "vitamin_c_rich",
+        "low_energy_density",
+        "antioxidant"
+      ],
+      "ediblePart": "去皮去白络可食果肉",
+      "defaultStateCode": "edible_raw",
+      "oneLineBenefit": "酸甜微苦的低热量柑橘水果，富含维生素C 与红心番茄红素。",
+      "keyVitamins": [
+        "维生素C",
+        "维生素A前体"
+      ],
+      "keyMinerals": [
+        "钾"
+      ],
+      "featuredNutrients": [
+        "柚皮苷",
+        "番茄红素（红心品种）"
+      ],
+      "whyRecommended": "西柚水分充足、每 100 g 仅约 42 kcal，酸甜清爽不腻口，红心品种除维生素C 外还提供类胡萝卜素与柚皮苷。",
+      "bodyBenefits": "提供维生素C 与柑橘类黄酮抗氧化物，低能量密度有助于在控制总热量时保持清爽水果多样性。",
+      "fitnessValue": "适合减脂期作为清爽水果加餐，需明确西柚本身并不具备「直接燃脂」功效，价值在于低热量与高水分饱腹感。",
+      "eatingSuggestions": "剥去外皮与厚白膜直接吃果肉，或对半切开用勺挖食；不建议加白糖腌制，优先整果而非滤渣西柚汁。",
+      "precautions": "重要提示：西柚含呋喃香豆素，可显著抑制肝脏 CYP3A4 酶活性，与他汀类降脂药、部分降压药、抗心律失常药及免疫抑制剂存在明确药物相互作用；长期服药人群食用前务必咨询医生或药师！",
+      "allergens": [],
+      "dataSource": "USDA FoodData Central SR Legacy (#174673 Grapefruit, raw, pink and red)",
+      "states": [
+        {
+          "stateCode": "edible_raw",
+          "stateLabel": "去皮可食果肉",
+          "weightBasisLabel": "可食部鲜重",
+          "yieldFromBase": 1.0,
+          "energyKcal": 42.0,
+          "proteinG": 0.8,
+          "fatG": 0.1,
+          "carbsG": 10.7,
+          "fiberG": 1.6,
+          "typicalServingMinG": 100.0,
+          "typicalServingMaxG": 220.0,
+          "referenceNote": "USDA FDC #174673"
+        }
+      ],
+      "imagePath": "assets/images/placeholder_food.webp",
+      "imageAsset": "assets/images/placeholder_food.webp",
+      "imageLicense": "项目原创统一占位图（该食材暂缺经核验的无版权风险实拍图，后续阶段 C 补齐）",
+      "dataVersion": "v2.0.0",
+      "lastVerifiedDate": "2026-12-27",
+      "reviewStatus": "approved"
+    },
+    {
+      "id": "food_quinoa",
+      "nameZh": "藜麦",
+      "nameEn": "Quinoa",
+      "aliases": [
+        "三色藜麦",
+        "印第安麦",
+        "灰米"
+      ],
+      "primaryCategoryId": "grain_tuber",
+      "portionGroup": "staple",
+      "nutritionTags": [
+        "complex_carb",
+        "high_fiber",
+        "plant_protein",
+        "mineral_rich",
+        "muscle_friendly"
+      ],
+      "ediblePart": "清洗脱皂苷后的完整藜麦粒",
+      "defaultStateCode": "cooked",
+      "oneLineBenefit": "含全部必需氨基酸的假谷物主食，富含膳食纤维、镁与铁。",
+      "keyVitamins": [
+        "叶酸",
+        "维生素B1",
+        "维生素B6",
+        "维生素E"
+      ],
+      "keyMinerals": [
+        "锰",
+        "镁",
+        "磷",
+        "铁",
+        "锌"
+      ],
+      "featuredNutrients": [
+        "赖氨酸相对充足的植物蛋白",
+        "天然无麸质全谷物"
+      ],
+      "whyRecommended": "藜麦虽归类为主食，但赖氨酸比例优于多数常见谷物，蛋白质与膳食纤维俱佳，且天然不含小麦麸质。",
+      "bodyBenefits": "镁、铁与叶酸支持能量代谢与日常体力维持，完整籽粒结构有助于平稳餐后血糖并延长饱腹时间。",
+      "fitnessValue": "非常契合增肌和减脂阶段的全谷物主食轮换，煮熟后蓬松有嚼劲，易于与各类蛋白及蔬菜同餐搭配。",
+      "eatingSuggestions": "下锅前先用细滤网流水搓洗 1–2 遍去除表面微苦皂苷，按藜麦:水 ≈ 1:2 煮 15 分钟至出现小白芽即可。",
+      "precautions": "干重与煮熟吸水后重量相差约 3 倍，称量时务必核对生熟口径；未洗净皂苷可能带来微苦感，少数胃肠敏感者需适量适应。",
+      "allergens": [],
+      "dataSource": "USDA FoodData Central SR Legacy (#168874 干重 / #168917 熟重)",
+      "states": [
+        {
+          "stateCode": "cooked",
+          "stateLabel": "水煮熟藜麦（熟重）",
+          "weightBasisLabel": "熟重",
+          "yieldFromBase": 3.0,
+          "energyKcal": 120.0,
+          "proteinG": 4.4,
+          "fatG": 1.9,
+          "carbsG": 21.3,
+          "fiberG": 2.8,
+          "typicalServingMinG": 110.0,
+          "typicalServingMaxG": 240.0,
+          "referenceNote": "USDA FDC #168917，煮熟吸水膨胀约 3 倍"
+        },
+        {
+          "stateCode": "dry",
+          "stateLabel": "未煮干藜麦（干重）",
+          "weightBasisLabel": "干重",
+          "yieldFromBase": 1.0,
+          "energyKcal": 368.0,
+          "proteinG": 14.1,
+          "fatG": 6.1,
+          "carbsG": 64.2,
+          "fiberG": 7.0,
+          "typicalServingMinG": 40.0,
+          "typicalServingMaxG": 85.0,
+          "referenceNote": "USDA FDC #168874"
+        }
+      ],
+      "imagePath": "assets/images/placeholder_food.webp",
+      "imageAsset": "assets/images/placeholder_food.webp",
+      "imageLicense": "项目原创统一占位图（该食材暂缺经核验的无版权风险实拍图，后续阶段 C 补齐）",
+      "dataVersion": "v2.0.0",
+      "lastVerifiedDate": "2026-12-27",
+      "reviewStatus": "approved"
+    },
+    {
+      "id": "food_sweet_corn",
+      "nameZh": "甜玉米",
+      "nameEn": "Sweet Corn",
+      "aliases": [
+        "水果玉米",
+        "鲜黄玉米",
+        "甜玉米粒"
+      ],
+      "primaryCategoryId": "grain_tuber",
+      "portionGroup": "staple",
+      "nutritionTags": [
+        "complex_carb",
+        "high_fiber",
+        "antioxidant",
+        "high_satiety"
+      ],
+      "ediblePart": "去芯可食鲜玉米粒",
+      "defaultStateCode": "cooked",
+      "oneLineBenefit": "清甜耐嚼的天然鲜谷物主食，富含叶黄素、玉米黄质与纤维。",
+      "keyVitamins": [
+        "维生素B1",
+        "叶酸",
+        "维生素C",
+        "烟酸"
+      ],
+      "keyMinerals": [
+        "钾",
+        "镁",
+        "磷"
+      ],
+      "featuredNutrients": [
+        "叶黄素与玉米黄质",
+        "全谷物玉米粒纤维"
+      ],
+      "whyRecommended": "鲜甜玉米水分充足、单位重量热量低于干米干面（熟粒约 96 kcal/100g），富含护眼类胡萝卜素且准备极方便。",
+      "bodyBenefits": "叶黄素与玉米黄质有益于日常视觉黄斑保护，完整谷粒外皮提供不溶性膳食纤维促进肠道蠕动。",
+      "fitnessValue": "非常适合作为减脂期或日常训练前后的便捷全谷物主食，一根中等鲜玉米可食粒约 120–160 g，份量直观好掌握。",
+      "eatingSuggestions": "首选整根带皮清蒸或清水煮熟（蒸煮可减少水溶性营养流失），不刷黄油或炼乳；计入主食碳水份额。",
+      "precautions": "玉米粒外皮富含纤维，食用时充分咀嚼更利于消化；应将甜玉米算作主食碳水而非低热量配菜；避开添加糖的即食罐头甜玉米。",
+      "allergens": [],
+      "dataSource": "USDA FoodData Central SR Legacy (#169998 生粒 / NDB 11168 煮熟粒)",
+      "states": [
+        {
+          "stateCode": "cooked",
+          "stateLabel": "水煮去芯鲜玉米粒（熟重）",
+          "weightBasisLabel": "熟重（净粒）",
+          "yieldFromBase": 1.0,
+          "energyKcal": 96.0,
+          "proteinG": 3.4,
+          "fatG": 1.5,
+          "carbsG": 21.0,
+          "fiberG": 2.5,
+          "typicalServingMinG": 100.0,
+          "typicalServingMaxG": 220.0,
+          "referenceNote": "USDA SR Legacy NDB 11168"
+        },
+        {
+          "stateCode": "raw",
+          "stateLabel": "鲜甜玉米净粒（生重）",
+          "weightBasisLabel": "生重（净粒）",
+          "yieldFromBase": 1.0,
+          "energyKcal": 86.0,
+          "proteinG": 3.3,
+          "fatG": 1.4,
+          "carbsG": 18.7,
+          "fiberG": 2.0,
+          "typicalServingMinG": 100.0,
+          "typicalServingMaxG": 220.0,
+          "referenceNote": "USDA FDC #169998"
+        }
+      ],
+      "imagePath": "assets/images/foods/food_sweet_corn.webp",
+      "imageAsset": "assets/images/foods/food_sweet_corn.webp",
+      "imageLicense": "Public domain | 作者：The original Uploader was wstoakLL at English Wikipedia | 来源：Wikimedia Commons (File:VegCorn.jpg) https://commons.wikimedia.org/wiki/File:VegCorn.jpg",
+      "dataVersion": "v2.0.0",
+      "lastVerifiedDate": "2026-12-27",
+      "reviewStatus": "approved"
+    },
+    {
+      "id": "food_potato",
+      "nameZh": "土豆",
+      "nameEn": "Potato",
+      "aliases": [
+        "马铃薯",
+        "洋芋",
+        "山药蛋"
+      ],
+      "primaryCategoryId": "grain_tuber",
+      "portionGroup": "staple",
+      "nutritionTags": [
+        "complex_carb",
+        "high_satiety",
+        "potassium_rich",
+        "vitamin_c_rich"
+      ],
+      "ediblePart": "洗净去芽眼可食薯块",
+      "defaultStateCode": "raw",
+      "oneLineBenefit": "饱腹指数极高的天然薯类主食，低脂高钾且含维生素C。",
+      "keyVitamins": [
+        "维生素C",
+        "维生素B6",
+        "叶酸"
+      ],
+      "keyMinerals": [
+        "钾",
+        "锰",
+        "镁"
+      ],
+      "featuredNutrients": [
+        "高钾低钠薯类碳水",
+        "冷却后抗性淀粉增加"
+      ],
+      "whyRecommended": "蒸煮原味土豆热量不高（约 77–87 kcal/100g）、几乎不含脂肪，却是常见主食中饱腹感评分极高且富含钾与维生素C 的食材。",
+      "bodyBenefits": "丰富的钾元素支持电解质与血压健康，维生素B6 与碳水化合物协同提供平稳的能量供给。",
+      "fitnessValue": "蒸煮替代部分精制主食时，同等热量下体积大、满足感强，无论是力量训练补糖还是减脂控饿都非常实用。",
+      "eatingSuggestions": "优先带皮清蒸、水煮或空气炸锅原味烘烤；放温略冷却后抗性淀粉比例会提升；坚决避免薯条、油炸薯片或重奶油土豆泥。",
+      "precautions": "严禁食用发芽、表皮明显变绿的土豆（龙葵碱中毒风险）；须将其计入主食碳水额度，不建议和大量米饭叠加当作纯蔬菜吃。",
+      "allergens": [],
+      "dataSource": "USDA FoodData Central SR Legacy (#170026 生 / #170438 带皮煮熟去皮)",
+      "states": [
+        {
+          "stateCode": "raw",
+          "stateLabel": "可食生重",
+          "weightBasisLabel": "生重",
+          "yieldFromBase": 1.0,
+          "energyKcal": 77.0,
+          "proteinG": 2.1,
+          "fatG": 0.1,
+          "carbsG": 17.5,
+          "fiberG": 2.1,
+          "typicalServingMinG": 130.0,
+          "typicalServingMaxG": 300.0,
+          "referenceNote": "USDA FDC #170026"
+        },
+        {
+          "stateCode": "cooked",
+          "stateLabel": "蒸煮熟重",
+          "weightBasisLabel": "熟重",
+          "yieldFromBase": 0.96,
+          "energyKcal": 87.0,
+          "proteinG": 1.9,
+          "fatG": 0.1,
+          "carbsG": 20.1,
+          "fiberG": 1.8,
+          "typicalServingMinG": 120.0,
+          "typicalServingMaxG": 280.0,
+          "referenceNote": "USDA FDC #170438"
+        }
+      ],
+      "imagePath": "assets/images/foods/food_potato.webp",
+      "imageAsset": "assets/images/foods/food_potato.webp",
+      "imageLicense": "Public domain | 作者：Scott Bauer, USDA ARS | 来源：Wikimedia Commons (File:Patates.jpg) https://commons.wikimedia.org/wiki/File:Patates.jpg",
+      "dataVersion": "v2.0.0",
+      "lastVerifiedDate": "2026-12-27",
+      "reviewStatus": "approved"
+    },
+    {
+      "id": "food_chickpea",
+      "nameZh": "鹰嘴豆",
+      "nameEn": "Chickpeas",
+      "aliases": [
+        "鸡心豆",
+        "桃豆",
+        "雪莲子豆"
+      ],
+      "primaryCategoryId": "legume",
+      "portionGroup": "legume",
+      "nutritionTags": [
+        "plant_protein",
+        "high_fiber",
+        "complex_carb",
+        "high_satiety",
+        "mineral_rich"
+      ],
+      "ediblePart": "浸泡煮熟的完整鹰嘴豆仁",
+      "defaultStateCode": "cooked",
+      "oneLineBenefit": "兼顾慢消化碳水、植物蛋白与高膳食纤维的耐饱杂豆。",
+      "keyVitamins": [
+        "叶酸（维生素B9）",
+        "维生素B6",
+        "维生素B1"
+      ],
+      "keyMinerals": [
+        "锰",
+        "铁",
+        "磷",
+        "镁",
+        "钾"
+      ],
+      "featuredNutrients": [
+        "慢消化杂豆淀粉",
+        "高密度膳食纤维（熟约 7.6 g/100g）"
+      ],
+      "whyRecommended": "煮熟鹰嘴豆每 100 g 同时提供约 8.9 g 植物蛋白和 7.6 g 膳食纤维，粉糯微香，血糖生成指数偏低。",
+      "bodyBenefits": "高膳食纤维与叶酸、铁协同支持肠道健康、平稳餐后血糖波动及日常微量矿物质供给。",
+      "fitnessValue": "非常契合「主食 + 植物蛋白」复合型轮换，适合替代部分精白米面，提高整餐饱腹续航能力。",
+      "eatingSuggestions": "干豆提前浸泡 8–12 小时后换水彻底煮熟至软糯，可直接当杂豆主食、轻拌黑胡椒或空气炸锅低温烤脆；若买罐装款请用清水冲洗去钠。",
+      "precautions": "干豆务必充分浸泡并彻底煮熟以减少低聚糖产气；肠胃易胀气者建议从 50–80 g 熟重起逐步加量；痛风急性期注意控制干豆总量。",
+      "allergens": [],
+      "dataSource": "USDA FoodData Central SR Legacy (#173757 熟 / #173756 干)",
+      "states": [
+        {
+          "stateCode": "cooked",
+          "stateLabel": "水煮熟重（无盐）",
+          "weightBasisLabel": "熟重",
+          "yieldFromBase": 2.3,
+          "energyKcal": 164.0,
+          "proteinG": 8.9,
+          "fatG": 2.6,
+          "carbsG": 27.4,
+          "fiberG": 7.6,
+          "typicalServingMinG": 70.0,
+          "typicalServingMaxG": 160.0,
+          "referenceNote": "USDA FDC #173757，泡发煮熟约 2.3 倍"
+        },
+        {
+          "stateCode": "dry",
+          "stateLabel": "干豆生重",
+          "weightBasisLabel": "干重",
+          "yieldFromBase": 1.0,
+          "energyKcal": 378.0,
+          "proteinG": 20.5,
+          "fatG": 6.0,
+          "carbsG": 63.0,
+          "fiberG": 12.2,
+          "typicalServingMinG": 30.0,
+          "typicalServingMaxG": 70.0,
+          "referenceNote": "USDA FDC #173756"
+        }
+      ],
+      "imagePath": "assets/images/foods/food_chickpea.webp",
+      "imageAsset": "assets/images/foods/food_chickpea.webp",
+      "imageLicense": "CC0 | 作者：Fumikas Sagisavas | 来源：Wikimedia Commons (File:Chickpeas (1).jpg) https://commons.wikimedia.org/wiki/File:Chickpeas_(1).jpg",
+      "dataVersion": "v2.0.0",
+      "lastVerifiedDate": "2026-12-27",
+      "reviewStatus": "approved"
+    },
+    {
+      "id": "food_black_bean",
+      "nameZh": "黑豆",
+      "nameEn": "Black Beans",
+      "aliases": [
+        "乌豆",
+        "黑芸豆",
+        "黑龟豆"
+      ],
+      "primaryCategoryId": "legume",
+      "portionGroup": "legume",
+      "nutritionTags": [
+        "plant_protein",
+        "high_fiber",
+        "complex_carb",
+        "antioxidant",
+        "mineral_rich"
+      ],
+      "ediblePart": "浸泡煮熟完整黑豆粒",
+      "defaultStateCode": "cooked",
+      "oneLineBenefit": "富含花青素、高膳食纤维与植物蛋白的深色杂豆。",
+      "keyVitamins": [
+        "叶酸",
+        "维生素B1"
+      ],
+      "keyMinerals": [
+        "镁",
+        "铁",
+        "钾",
+        "磷",
+        "锰"
+      ],
+      "featuredNutrients": [
+        "豆皮花青素",
+        "高膳食纤维（熟约 8.7 g/100g）"
+      ],
+      "whyRecommended": "煮熟黑豆脂肪含量低于 1%，每 100 g 含约 8.9 g 植物蛋白和 8.7 g 膳食纤维，深黑种皮还富含花青素多酚。",
+      "bodyBenefits": "提供高密度膳食纤维、镁与叶酸，支持肠道微生态、心血管友好膳食结构及平稳餐后血糖。",
+      "fitnessValue": "与糙米或其他全谷物搭配食用可提升氨基酸互补度，在减脂和日常杂粮饮食中饱腹感突出。",
+      "eatingSuggestions": "干豆提前浸泡过夜后换水彻底煮熟至软烂，可与全谷物同焖或单独当杂豆主食，无需加糖熬成甜汤。",
+      "precautions": "必须彻底煮熟破坏生豆植物凝集素；一次食用过多可能引起腹部产气，建议循序渐进并充分咀嚼；痛风急性发作期注意控制干豆用量。",
+      "allergens": [],
+      "dataSource": "USDA FoodData Central SR Legacy (#173735 熟 / #173734 干)",
+      "states": [
+        {
+          "stateCode": "cooked",
+          "stateLabel": "水煮熟重（无盐）",
+          "weightBasisLabel": "熟重",
+          "yieldFromBase": 2.4,
+          "energyKcal": 132.0,
+          "proteinG": 8.9,
+          "fatG": 0.5,
+          "carbsG": 23.7,
+          "fiberG": 8.7,
+          "typicalServingMinG": 70.0,
+          "typicalServingMaxG": 160.0,
+          "referenceNote": "USDA FDC #173735"
+        },
+        {
+          "stateCode": "dry",
+          "stateLabel": "干豆生重",
+          "weightBasisLabel": "干重",
+          "yieldFromBase": 1.0,
+          "energyKcal": 341.0,
+          "proteinG": 21.6,
+          "fatG": 1.4,
+          "carbsG": 62.4,
+          "fiberG": 15.5,
+          "typicalServingMinG": 30.0,
+          "typicalServingMaxG": 70.0,
+          "referenceNote": "USDA FDC #173734"
+        }
+      ],
+      "imagePath": "assets/images/placeholder_food.webp",
+      "imageAsset": "assets/images/placeholder_food.webp",
+      "imageLicense": "项目原创统一占位图（该食材暂缺经核验的无版权风险实拍图，后续阶段 C 补齐）",
+      "dataVersion": "v2.0.0",
+      "lastVerifiedDate": "2026-12-27",
+      "reviewStatus": "approved"
+    },
+    {
+      "id": "food_chia_seed",
+      "nameZh": "奇亚籽",
+      "nameEn": "Chia Seeds",
+      "aliases": [
+        "欧鼠尾草籽",
+        "奇雅籽"
+      ],
+      "primaryCategoryId": "nut_seed",
+      "portionGroup": "nut_seed",
+      "nutritionTags": [
+        "high_fiber",
+        "omega_3",
+        "healthy_fat",
+        "calcium_rich",
+        "high_satiety"
+      ],
+      "ediblePart": "干燥完整奇亚籽",
+      "defaultStateCode": "dry",
+      "oneLineBenefit": "膳食纤维高达约 34% 的功能种子，富含植物 Omega-3 与钙。",
+      "keyVitamins": [
+        "烟酸",
+        "维生素B1"
+      ],
+      "keyMinerals": [
+        "钙",
+        "镁",
+        "磷",
+        "锰",
+        "铁"
+      ],
+      "featuredNutrients": [
+        "高密度可溶性胶质纤维（约 34.4 g/100g）",
+        "α-亚麻酸（ALA）"
+      ],
+      "whyRecommended": "奇亚籽每 100 g 含约 34.4 g 膳食纤维、16.5 g 植物蛋白及丰富植物性 Omega-3 与钙，遇水可吸收自身重量数倍水分形成凝胶。",
+      "bodyBenefits": "极高的可溶性膳食纤维有助于延缓胃排空与滋养肠道菌群，同时补充植物钙、镁和必需脂肪酸。",
+      "fitnessValue": "每天仅需 10–15 g（约 1 汤匙）泡发即可显著提升饱腹感与全天膳食纤维达标率，非常方便加入日常饮食。",
+      "eatingSuggestions": "务必用充足清水、牛奶或无糖酸奶浸泡 15 分钟以上至完全吸饱水分呈布丁凝胶状后再吃，避免干吞。",
+      "precautions": "切忌干吃大量奇亚籽后仅喝少量水，以免在食管吸水膨胀引起吞咽不适；高纤维人群初次从 5–10 g 起并保证全天充足饮水。",
+      "allergens": [],
+      "dataSource": "USDA FoodData Central SR Legacy (#170554 Seeds, chia seeds, dried)",
+      "states": [
+        {
+          "stateCode": "dry",
+          "stateLabel": "原味干籽重（1 汤匙约 12 g）",
+          "weightBasisLabel": "干重",
+          "yieldFromBase": 1.0,
+          "energyKcal": 486.0,
+          "proteinG": 16.5,
+          "fatG": 30.7,
+          "carbsG": 42.1,
+          "fiberG": 34.4,
+          "typicalServingMinG": 10.0,
+          "typicalServingMaxG": 25.0,
+          "referenceNote": "USDA FDC #170554"
+        }
+      ],
+      "imagePath": "assets/images/foods/food_chia_seed.webp",
+      "imageAsset": "assets/images/foods/food_chia_seed.webp",
+      "imageLicense": "CC0 | 作者：MaRoKa ( Diskussion ) | 来源：Wikimedia Commons (File:Salvia hispanica seeds.jpg) https://commons.wikimedia.org/wiki/File:Salvia_hispanica_seeds.jpg",
+      "dataVersion": "v2.0.0",
+      "lastVerifiedDate": "2026-12-27",
+      "reviewStatus": "approved"
+    },
+    {
+      "id": "food_pumpkin_seed",
+      "nameZh": "南瓜籽仁",
+      "nameEn": "Pumpkin Seeds",
+      "aliases": [
+        "白瓜子仁",
+        "南瓜仁",
+        "佩皮塔"
+      ],
+      "primaryCategoryId": "nut_seed",
+      "portionGroup": "nut_seed",
+      "nutritionTags": [
+        "high_protein",
+        "healthy_fat",
+        "mineral_rich",
+        "iron_rich"
+      ],
+      "ediblePart": "去壳原味绿色南瓜籽仁",
+      "defaultStateCode": "dry",
+      "oneLineBenefit": "坚果种子中蛋白与镁、锌含量亮眼的脆香种子，宜小份适量。",
+      "keyVitamins": [
+        "维生素K",
+        "烟酸"
+      ],
+      "keyMinerals": [
+        "镁",
+        "锌",
+        "铁",
+        "磷",
+        "锰"
+      ],
+      "featuredNutrients": [
+        "高密度植物蛋白（约 30.2 g/100g）",
+        "植物甾醇",
+        "高密度镁与锌"
+      ],
+      "whyRecommended": "去壳南瓜籽仁每 100 g 含约 30.2 g 植物蛋白以及极高密度的镁、锌和铁，且不属于常见树坚果过敏原，香脆耐嚼。",
+      "bodyBenefits": "镁和锌支持正常肌肉神经功能、睡眠与免疫健康，不饱和脂肪酸与植物甾醇有助于维持健康血脂结构。",
+      "fitnessValue": "仅需 15–20 g 一小把就能高效补充训练人群容易欠缺的镁与锌，并带来优质脂肪与饱腹感。",
+      "eatingSuggestions": "优先购买无盐、无油低温烘焙或生原味去壳南瓜籽仁直接嚼食，避免五香重盐或糖霜口味。",
+      "precautions": "热量密度较高（约 559 kcal/100g），请提前称量或控制在 10–25 g 区间；密封避光防潮保存，有哈喇味切勿食用。",
+      "allergens": [],
+      "dataSource": "USDA FoodData Central SR Legacy (#170556 Seeds, pumpkin and squash seed kernels, dried)",
+      "states": [
+        {
+          "stateCode": "dry",
+          "stateLabel": "去壳原味干重",
+          "weightBasisLabel": "干重",
+          "yieldFromBase": 1.0,
+          "energyKcal": 559.0,
+          "proteinG": 30.2,
+          "fatG": 49.1,
+          "carbsG": 10.7,
+          "fiberG": 6.0,
+          "typicalServingMinG": 10.0,
+          "typicalServingMaxG": 30.0,
+          "referenceNote": "USDA FDC #170556"
+        }
+      ],
+      "imagePath": "assets/images/placeholder_food.webp",
+      "imageAsset": "assets/images/placeholder_food.webp",
+      "imageLicense": "项目原创统一占位图（该食材暂缺经核验的无版权风险实拍图，后续阶段 C 补齐）",
+      "dataVersion": "v2.0.0",
+      "lastVerifiedDate": "2026-12-27",
+      "reviewStatus": "approved"
+    },
+    {
+      "id": "food_lowfat_milk",
+      "nameZh": "低脂纯牛奶",
+      "nameEn": "Low-Fat Milk (1%)",
+      "aliases": [
+        "低脂牛奶",
+        "1%脂肪纯牛奶",
+        "半脱脂牛奶"
+      ],
+      "primaryCategoryId": "dairy_egg",
+      "portionGroup": "dairy",
+      "nutritionTags": [
+        "calcium_rich",
+        "low_fat",
+        "muscle_friendly"
+      ],
+      "ediblePart": "无添加糖低脂液态纯牛奶（1% 乳脂）",
+      "defaultStateCode": "ready_to_eat",
+      "oneLineBenefit": "兼顾清爽乳香、优质乳蛋白与高生物利用率乳钙的日常基础奶品。",
+      "keyVitamins": [
+        "维生素B12",
+        "核黄素（维生素B2）",
+        "维生素D（强化款）",
+        "维生素A"
+      ],
+      "keyMinerals": [
+        "钙",
+        "磷",
+        "钾",
+        "碘"
+      ],
+      "featuredNutrients": [
+        "酪蛋白与乳清蛋白",
+        "高吸收率乳钙"
+      ],
+      "whyRecommended": "1% 低脂纯牛奶保留了生牛乳的全部优质蛋白与钙质，同时大幅降低了饱和脂肪与热量，每 250 ml 仅约 108 kcal。",
+      "bodyBenefits": "提供易吸收的乳钙、磷和维生素B12，支持骨骼密度维持与日常蛋白补充，也是落实膳食指南每日 300–500 g 奶制品最便捷的方式。",
+      "fitnessValue": "运动后饮用可同时补水、补电解质并补充乳清与酪蛋白；控脂期用低脂奶替代全脂奶可平稳节省每日油脂额度。",
+      "eatingSuggestions": "开盒直接冷藏或温热饮用即可，选购时查看配料表仅含「生牛乳」（或部分脱脂生牛乳），避开含糖调制乳与风味奶饮。",
+      "precautions": "乳制品属于常见过敏原；乳糖不耐受人群可优先选择零乳糖（舒化）低脂纯牛奶或无糖酸奶，避免空腹大量冷饮引起腹泻。",
+      "allergens": [
+        "dairy"
+      ],
+      "dataSource": "USDA FoodData Central SR Legacy / Foundation (NDB 01082 / FDC #746753 Milk, lowfat, 1%)",
+      "states": [
+        {
+          "stateCode": "ready_to_eat",
+          "stateLabel": "液态即饮净重（约 250 g ≈ 245 ml）",
+          "weightBasisLabel": "即饮净重",
+          "yieldFromBase": 1.0,
+          "energyKcal": 43.0,
+          "proteinG": 3.5,
+          "fatG": 1.0,
+          "carbsG": 5.0,
+          "fiberG": 0.0,
+          "typicalServingMinG": 200.0,
+          "typicalServingMaxG": 350.0,
+          "referenceNote": "USDA NDB 01082"
+        }
+      ],
+      "imagePath": "assets/images/foods/food_lowfat_milk.webp",
+      "imageAsset": "assets/images/foods/food_lowfat_milk.webp",
+      "imageLicense": "CC0 | 作者：www.Pixel.la Free Stock Photos | 来源：Wikimedia Commons (File:Milk (24299977096).jpg) https://commons.wikimedia.org/wiki/File:Milk_(24299977096).jpg",
+      "dataVersion": "v2.0.0",
+      "lastVerifiedDate": "2026-12-27",
+      "reviewStatus": "approved"
+    },
+    {
+      "id": "food_cottage_cheese",
+      "nameZh": "低脂茅屋奶酪",
+      "nameEn": "Low-Fat Cottage Cheese (1%)",
+      "aliases": [
+        "茅屋芝士",
+        "农家奶酪",
+        "乡村干酪"
+      ],
+      "primaryCategoryId": "dairy_egg",
+      "portionGroup": "dairy",
+      "nutritionTags": [
+        "high_protein",
+        "low_fat",
+        "calcium_rich",
+        "high_satiety",
+        "muscle_friendly"
+      ],
+      "ediblePart": "低脂新鲜凝乳茅屋奶酪",
+      "defaultStateCode": "ready_to_eat",
+      "oneLineBenefit": "富含缓释酪蛋白、极低脂肪的新鲜凝乳奶酪，饱腹续航出色。",
+      "keyVitamins": [
+        "维生素B12",
+        "核黄素（维生素B2）"
+      ],
+      "keyMinerals": [
+        "钙",
+        "磷",
+        "硒"
+      ],
+      "featuredNutrients": [
+        "高比例缓释酪蛋白",
+        "低脂高蛋白乳制品"
+      ],
+      "whyRecommended": "1% 低脂茅屋奶酪每 100 g 仅约 72 kcal、脂肪约 1 g，却含有高达 12.4 g 优质乳蛋白，口感清淡带微酸乳香。",
+      "bodyBenefits": "在极低饱和脂肪前提下补充优质蛋白、钙、磷和维生素B12，支持骨骼与日常肌肉组织维护。",
+      "fitnessValue": "以消化吸收速度平稳的酪蛋白为主，非常受到健身人群欢迎，适合作为加餐或睡前轻负担高蛋白奶制品。",
+      "eatingSuggestions": "冷藏直接挖食，可撒少许黑胡椒或搭配原味鲜果，避开含糖果酱口味款。",
+      "precautions": "乳制品属于常见过敏原；不同品牌茅屋奶酪含钠量差异较大，选购时建议查看营养成分表优先低钠款；开封后严格冷藏并尽快吃完。",
+      "allergens": [
+        "dairy"
+      ],
+      "dataSource": "USDA FoodData Central SR Legacy (#173417 Cheese, cottage, lowfat, 1% milkfat)",
+      "states": [
+        {
+          "stateCode": "ready_to_eat",
+          "stateLabel": "新鲜凝乳即食净重",
+          "weightBasisLabel": "即食净重",
+          "yieldFromBase": 1.0,
+          "energyKcal": 72.0,
+          "proteinG": 12.4,
+          "fatG": 1.0,
+          "carbsG": 2.7,
+          "fiberG": 0.0,
+          "typicalServingMinG": 100.0,
+          "typicalServingMaxG": 220.0,
+          "referenceNote": "USDA FDC #173417"
+        }
+      ],
+      "imagePath": "assets/images/placeholder_food.webp",
+      "imageAsset": "assets/images/placeholder_food.webp",
+      "imageLicense": "项目原创统一占位图（该食材暂缺经核验的无版权风险实拍图，后续阶段 C 补齐）",
+      "dataVersion": "v2.0.0",
+      "lastVerifiedDate": "2026-12-27",
+      "reviewStatus": "approved"
+    },
+    {
+      "id": "food_extra_virgin_olive_oil",
+      "nameZh": "特级初榨橄榄油",
+      "nameEn": "Extra Virgin Olive Oil",
+      "aliases": [
+        "橄榄油",
+        "初榨橄榄油",
+        "EVOO"
+      ],
+      "primaryCategoryId": "dairy_egg",
+      "portionGroup": "other",
+      "nutritionTags": [
+        "healthy_fat",
+        "antioxidant"
+      ],
+      "ediblePart": "冷榨未精炼纯橄榄油（1 汤匙约 10–14 g）",
+      "defaultStateCode": "ready_to_eat",
+      "oneLineBenefit": "地中海饮食核心单品油脂，富含单不饱和脂肪油酸与橄榄多酚。",
+      "keyVitamins": [
+        "维生素E",
+        "维生素K"
+      ],
+      "keyMinerals": [],
+      "featuredNutrients": [
+        "油酸（单不饱和脂肪酸）",
+        "橄榄多酚（羟基酪醇等）"
+      ],
+      "whyRecommended": "特级初榨橄榄油经机械物理冷榨，保留了丰富的单不饱和脂肪酸（油酸）、维生素E 和橄榄多酚，适合替代部分富含饱和脂肪的动物油。",
+      "bodyBenefits": "以单不饱和脂肪酸替代部分饱和脂肪有助于维护心血管健康，并帮助同餐蔬菜中的脂溶性类胡萝卜素和维生素吸收。",
+      "fitnessValue": "帮助严格低脂饮食的健身人群补足每日必需健康脂肪；但纯油脂热量密度极高，务必使用量勺或控油壶精准计量。",
+      "eatingSuggestions": "最推荐用于凉拌、淋在蒸熟蔬菜或煎好肉类表面，或中低温短时轻炒；避免长时间冒烟高温油炸。",
+      "precautions": "纯油脂热量密度达 884 kcal/100g（10 g 约 88 kcal），减脂期切忌直接倒瓶无节制放油；需装在深色玻璃瓶中避光阴凉密封保存。",
+      "allergens": [],
+      "dataSource": "USDA FoodData Central SR Legacy (#171413 Oil, olive, salad or cooking)",
+      "states": [
+        {
+          "stateCode": "ready_to_eat",
+          "stateLabel": "液态纯油净重（1 瓷勺约 10 g）",
+          "weightBasisLabel": "净重",
+          "yieldFromBase": 1.0,
+          "energyKcal": 884.0,
+          "proteinG": 0.0,
+          "fatG": 100.0,
+          "carbsG": 0.0,
+          "fiberG": 0.0,
+          "typicalServingMinG": 5.0,
+          "typicalServingMaxG": 15.0,
+          "referenceNote": "USDA FDC #171413"
+        }
+      ],
+      "imagePath": "assets/images/placeholder_food.webp",
+      "imageAsset": "assets/images/placeholder_food.webp",
+      "imageLicense": "项目原创统一占位图（该食材暂缺经核验的无版权风险实拍图，后续阶段 C 补齐）",
+      "dataVersion": "v2.0.0",
+      "lastVerifiedDate": "2026-12-27",
+      "reviewStatus": "approved"
     }
   ]
 }

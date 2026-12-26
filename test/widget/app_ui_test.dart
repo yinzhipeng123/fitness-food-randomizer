@@ -163,7 +163,10 @@ void main() {
       WidgetTester tester,
     ) async {
       final AppDependencies deps = await createTestDependencies(
-        initialProfile: const UserProfile(allergens: <String>['tree_nut']),
+        initialProfile: const UserProfile(
+          allergens: <String>['tree_nut'],
+          excludedFoodIds: <String>['food_chia_seed', 'food_pumpkin_seed'],
+        ),
       );
       addTearDown(deps.dispose);
 
@@ -175,7 +178,7 @@ void main() {
       );
       await tester.pumpAndSettle();
 
-      // Scroll category bar if needed and tap "坚果" (all nuts are tree_nut allergen -> friendly empty state)
+      // Scroll category bar if needed and tap "坚果" (tree nuts filtered by allergen + seeds excluded -> empty state)
       await tester.ensureVisible(find.text('坚果'));
       await tester.pumpAndSettle();
       await tester.tap(find.text('坚果'));

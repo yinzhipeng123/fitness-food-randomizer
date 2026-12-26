@@ -36,3 +36,4 @@ flutter:
   assets:
     - assets/data/foods_v1.json
     - assets/images/
+    - assets/images/foods/

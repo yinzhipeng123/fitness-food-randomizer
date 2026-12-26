@@ -54,10 +54,45 @@ class _FavoritesPageState extends State<FavoritesPage> {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: <Widget>[
                 Text('从收藏中为你抽中', style: theme.textTheme.bodySmall),
-                const SizedBox(height: 6),
-                Text(picked.nameZh, style: theme.textTheme.headlineSmall),
-                const SizedBox(height: 6),
-                Text(picked.oneLineBenefit, style: theme.textTheme.bodyLarge),
+                const SizedBox(height: 10),
+                Row(
+                  crossAxisAlignment: CrossAxisAlignment.center,
+                  children: <Widget>[
+                    SizedBox(
+                      width: 68,
+                      height: 68,
+                      child: FoodImage(
+                        food: picked,
+                        categoryLabel: widget.controller.categoryShortNameFor(
+                          picked.primaryCategoryId,
+                        ),
+                        borderRadius: 14,
+                        compact: true,
+                      ),
+                    ),
+                    const SizedBox(width: 14),
+                    Expanded(
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: <Widget>[
+                          Text(
+                            picked.nameZh,
+                            maxLines: 2,
+                            overflow: TextOverflow.ellipsis,
+                            style: theme.textTheme.headlineSmall,
+                          ),
+                          const SizedBox(height: 4),
+                          Text(
+                            picked.oneLineBenefit,
+                            maxLines: 2,
+                            overflow: TextOverflow.ellipsis,
+                            style: theme.textTheme.bodyMedium,
+                          ),
+                        ],
+                      ),
+                    ),
+                  ],
+                ),
                 const SizedBox(height: 12),
                 Container(
                   width: double.infinity,
@@ -220,13 +255,23 @@ class _FavoritesPageState extends State<FavoritesPage> {
                                             CrossAxisAlignment.start,
                                         children: <Widget>[
                                           Row(
+                                            crossAxisAlignment:
+                                                CrossAxisAlignment.start,
                                             children: <Widget>[
                                               Expanded(
-                                                child: Text(
-                                                  food.nameZh,
-                                                  style: theme
-                                                      .textTheme
-                                                      .titleMedium,
+                                                child: Padding(
+                                                  padding: const EdgeInsets.only(
+                                                    top: 6,
+                                                  ),
+                                                  child: Text(
+                                                    food.nameZh,
+                                                    maxLines: 2,
+                                                    overflow:
+                                                        TextOverflow.ellipsis,
+                                                    style: theme
+                                                        .textTheme
+                                                        .titleMedium,
+                                                  ),
                                                 ),
                                               ),
                                               IconButton(
@@ -245,6 +290,8 @@ class _FavoritesPageState extends State<FavoritesPage> {
                                           ),
                                           Text(
                                             '$categoryName · ${portion.singleServingSummary}',
+                                            maxLines: 2,
+                                            overflow: TextOverflow.ellipsis,
                                             style: theme.textTheme.bodySmall
                                                 ?.copyWith(
                                                   color: scheme.primary,

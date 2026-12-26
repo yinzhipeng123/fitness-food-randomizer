@@ -99,6 +99,9 @@ class Food {
 
   bool get isApproved => reviewStatus == ReviewStatus.approved;
 
+  /// Canonical offline asset path for this food's image (alias of [imagePath]).
+  String get imageAsset => imagePath;
+
   bool get hasDedicatedPhoto =>
       imagePath.isNotEmpty && imagePath != AppConstants.placeholderImagePath;
 
@@ -191,7 +194,10 @@ class Food {
       nutritionTags: List<String>.unmodifiable(
         (json['nutritionTags'] as List<dynamic>).cast<String>(),
       ),
-      imagePath: json['imagePath'] as String? ?? AppConstants.placeholderImagePath,
+      imagePath:
+          json['imageAsset'] as String? ??
+          json['imagePath'] as String? ??
+          AppConstants.placeholderImagePath,
       imageLicense: json['imageLicense'] as String,
       ediblePart: json['ediblePart'] as String,
       defaultStateCode: json['defaultStateCode'] as String,

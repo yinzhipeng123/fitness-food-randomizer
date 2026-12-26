@@ -43,29 +43,41 @@ class DatabaseSeeder {
         .toList(growable: false);
 
     await db.transaction((Transaction txn) async {
-      final Batch batch = txn.batch();
-
+      // Use in-place UPDATE + fallback INSERT instead of ConflictAlgorithm.replace.
+      // SQLite INSERT OR REPLACE deletes the existing row first, which under
+      // PRAGMA foreign_keys = ON would fail on categories or cascade-delete
+      // user favorites and random_history on seed version upgrades.
       for (final FoodCategory category in categories) {
-        batch.insert(
+        final Map<String, Object?> row = category.toDbMap();
+        final int updated = await txn.update(
           'categories',
-          category.toDbMap(),
-          conflictAlgorithm: ConflictAlgorithm.replace,
+          row,
+          where: 'id = ?',
+          whereArgs: <Object>[category.id],
         );
+        if (updated == 0) {
+          await txn.insert('categories', row);
+        }
       }
 
       for (final Food food in foods) {
-        batch.insert(
+        final Map<String, Object?> row = food.toDbMap();
+        final int updated = await txn.update(
           'foods',
-          food.toDbMap(),
-          conflictAlgorithm: ConflictAlgorithm.replace,
+          row,
+          where: 'id = ?',
+          whereArgs: <Object>[food.id],
         );
-        batch.delete(
+        if (updated == 0) {
+          await txn.insert('foods', row);
+        }
+        await txn.delete(
           'food_nutrition_states',
           where: 'food_id = ?',
           whereArgs: <Object>[food.id],
         );
         for (final FoodNutritionState state in food.states) {
-          batch.insert(
+          await txn.insert(
             'food_nutrition_states',
             state.toDbMap(),
             conflictAlgorithm: ConflictAlgorithm.replace,
@@ -73,7 +85,7 @@ class DatabaseSeeder {
         }
       }
 
-      batch.insert(
+      await txn.insert(
         'app_meta',
         <String, Object?>{
           'key': _seedVersionMetaKey,
@@ -81,8 +93,6 @@ class DatabaseSeeder {
         },
         conflictAlgorithm: ConflictAlgorithm.replace,
       );
-
-      await batch.commit(noResult: true);
     });
   }
 }

@@ -187,13 +187,23 @@ class _FoodLibraryPageState extends State<FoodLibraryPage> {
                                             CrossAxisAlignment.start,
                                         children: <Widget>[
                                           Row(
+                                            crossAxisAlignment:
+                                                CrossAxisAlignment.start,
                                             children: <Widget>[
                                               Expanded(
-                                                child: Text(
-                                                  food.nameZh,
-                                                  style: theme
-                                                      .textTheme
-                                                      .titleMedium,
+                                                child: Padding(
+                                                  padding: const EdgeInsets.only(
+                                                    top: 6,
+                                                  ),
+                                                  child: Text(
+                                                    food.nameZh,
+                                                    maxLines: 2,
+                                                    overflow:
+                                                        TextOverflow.ellipsis,
+                                                    style: theme
+                                                        .textTheme
+                                                        .titleMedium,
+                                                  ),
                                                 ),
                                               ),
                                               IconButton(
@@ -220,6 +230,8 @@ class _FoodLibraryPageState extends State<FoodLibraryPage> {
                                             '$categoryName · 每100g 约 '
                                             '${NumberFormatters.formatNullableNumber(food.defaultState.energyKcal, unit: 'kcal', decimals: 0)} · '
                                             '蛋白 ${NumberFormatters.formatNullableNumber(food.defaultState.proteinG, unit: 'g')}',
+                                            maxLines: 2,
+                                            overflow: TextOverflow.ellipsis,
                                             style: theme.textTheme.bodySmall,
                                           ),
                                           const SizedBox(height: 4),

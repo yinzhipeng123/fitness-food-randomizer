@@ -31,6 +31,7 @@
 | [docs/DATA_SCHEMA.md](docs/DATA_SCHEMA.md) | SQLite 表结构、JSON 种子结构与生熟状态模型 |
 | [docs/NUTRITION_RULES.md](docs/NUTRITION_RULES.md) | 个性化参考食用量规则引擎、公式、边界与免责声明 |
 | [docs/DATA_SOURCES.md](docs/DATA_SOURCES.md) | 营养数据权威来源、食材匹配记录、图片许可登记表 |
+| [docs/FOOD_CATALOG_500.md](docs/FOOD_CATALOG_500.md) | 500 种健康单食材规划清单、8 大分类配额与分批核验规范（`T4.1-FOOD-01`） |
 | [docs/DECISIONS.md](docs/DECISIONS.md) | 重要架构与产品决策记录（ADR） |
 | [docs/IAP_GUIDE.md](docs/IAP_GUIDE.md) | 7 天试用与 Apple StoreKit 永久买断接入方案、Guideline 3.1.1 合规分析与 App Store Connect 清单（`T3.6-IAP-01`） |
 | [docs/ACCEPTANCE.md](docs/ACCEPTANCE.md) | 验收清单、静态分析/测试/云端构建/真机验证状态 |

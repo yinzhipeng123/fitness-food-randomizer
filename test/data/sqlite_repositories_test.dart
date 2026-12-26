@@ -1,4 +1,6 @@
+import 'dart:convert';
 import 'dart:io';
+import 'dart:math';
 
 import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';
@@ -22,7 +24,7 @@ void main() {
     sqfliteFfiInit();
   });
 
-  group('SQLite persistence, search, favorites, history, and restart restore', () {
+  group('SQLite persistence, search, category random, favorites compatibility & restart [T4.1-FOOD-01]', () {
     late AppDatabase appDatabase;
     late SqliteFoodRepository foodRepo;
     late SqliteUserDataRepository userDataRepo;
@@ -43,35 +45,69 @@ void main() {
       await appDatabase.close();
     });
 
-    test('seeds 20 approved foods and database-driven categories idempotently', () async {
+    test('seeds 50 approved foods and database-driven categories idempotently', () async {
       final List<FoodCategory> categories = await foodRepo.getCategories();
       final List<Food> foods = await foodRepo.getApprovedFoods();
       expect(categories.length, 10);
-      expect(foods.length, 20);
+      expect(foods.length, 50);
 
       // Re-seeding does not wipe user favorites or duplicate rows.
       await userDataRepo.addFavorite('food_chicken_breast');
       await DatabaseSeeder(appDatabase).ensureSeeded(jsonOverride: seedJson);
-      expect((await foodRepo.getApprovedFoods()).length, 20);
-      expect(await userDataRepo.getFavoriteFoodIds(), contains('food_chicken_breast'));
+      expect((await foodRepo.getApprovedFoods()).length, 50);
+      expect(
+        await userDataRepo.getFavoriteFoodIds(),
+        contains('food_chicken_breast'),
+      );
     });
 
-    test('supports Chinese name, alias, and English search with category filters', () async {
+    test('supports Chinese name, alias, and English search across legacy and new Stage B foods', () async {
       final List<Food> byChinese = await foodRepo.searchApprovedFoods(query: '西兰花');
       expect(byChinese.map((Food f) => f.id), <String>['food_broccoli']);
 
-      // Alias searches: 鸡脯肉 -> 鸡胸肉, 地瓜 -> 红薯, 覆盆子 -> 树莓
-      final List<Food> byAlias1 = await foodRepo.searchApprovedFoods(query: '鸡脯肉');
-      expect(byAlias1.map((Food f) => f.id), <String>['food_chicken_breast']);
+      // Legacy aliases: 鸡脯肉 -> 鸡胸肉, 地瓜 -> 红薯, 覆盆子 -> 树莓
+      expect(
+        (await foodRepo.searchApprovedFoods(query: '鸡脯肉')).map((Food f) => f.id),
+        <String>['food_chicken_breast'],
+      );
+      expect(
+        (await foodRepo.searchApprovedFoods(query: '地瓜')).map((Food f) => f.id),
+        <String>['food_sweet_potato'],
+      );
+      expect(
+        (await foodRepo.searchApprovedFoods(query: '覆盆子')).map((Food f) => f.id),
+        <String>['food_raspberry'],
+      );
 
-      final List<Food> byAlias2 = await foodRepo.searchApprovedFoods(query: '地瓜');
-      expect(byAlias2.map((Food f) => f.id), <String>['food_sweet_potato']);
-
-      final List<Food> byAlias3 = await foodRepo.searchApprovedFoods(query: '覆盆子');
-      expect(byAlias3.map((Food f) => f.id), <String>['food_raspberry']);
-
-      final List<Food> byEnglish = await foodRepo.searchApprovedFoods(query: 'salmon');
-      expect(byEnglish.map((Food f) => f.id), <String>['food_salmon']);
+      // Stage B new aliases & English search
+      expect(
+        (await foodRepo.searchApprovedFoods(query: '西红柿')).map((Food f) => f.id),
+        <String>['food_tomato'],
+      );
+      expect(
+        (await foodRepo.searchApprovedFoods(query: '鳄梨')).map((Food f) => f.id),
+        <String>['food_avocado'],
+      );
+      expect(
+        (await foodRepo.searchApprovedFoods(query: '奇异果')).map((Food f) => f.id),
+        <String>['food_kiwifruit'],
+      );
+      expect(
+        (await foodRepo.searchApprovedFoods(query: '洋芋')).map((Food f) => f.id),
+        <String>['food_potato'],
+      );
+      expect(
+        (await foodRepo.searchApprovedFoods(query: '鸡心豆')).map((Food f) => f.id),
+        <String>['food_chickpea'],
+      );
+      expect(
+        (await foodRepo.searchApprovedFoods(query: 'EVOO')).map((Food f) => f.id),
+        <String>['food_extra_virgin_olive_oil'],
+      );
+      expect(
+        (await foodRepo.searchApprovedFoods(query: 'salmon')).map((Food f) => f.id),
+        <String>['food_salmon'],
+      );
 
       final List<FoodCategory> cats = await foodRepo.getCategories();
       final FoodCategory highProtein = cats.firstWhere(
@@ -80,11 +116,138 @@ void main() {
       final List<Food> highProteinFoods = await foodRepo.searchApprovedFoods(
         category: highProtein,
       );
-      expect(highProteinFoods.length, greaterThanOrEqualTo(8));
+      expect(highProteinFoods.length, greaterThanOrEqualTo(16));
       expect(
         highProteinFoods.every((Food f) => f.nutritionTags.contains('high_protein')),
         isTrue,
       );
+    });
+
+    test('supports category random across all 8 primary categories and high_protein tag filter', () async {
+      final List<FoodCategory> randomCats = await foodRepo.getCategories(
+        forRandomBar: true,
+      );
+      final List<Food> allFoods = await foodRepo.getApprovedFoods();
+      final FoodRandomizer randomizer = FoodRandomizer(random: Random(2026));
+      const UserProfile profile = UserProfile();
+
+      // 8 primary categories + 1 high_protein tag filter = 9 random bar categories
+      expect(randomCats.length, 9);
+
+      for (final FoodCategory category in randomCats) {
+        String? previousId;
+        final List<RandomHistoryEntry> history = <RandomHistoryEntry>[];
+        for (int i = 0; i < 6; i++) {
+          final RandomDrawResult drawResult = randomizer.draw(
+            allFoods: allFoods,
+            profile: profile,
+            category: category,
+            recentHistory: history,
+            currentDisplayedFoodId: previousId,
+          );
+          final Food? picked = drawResult.food;
+          expect(picked, isNotNull, reason: 'Category ${category.id} returned null');
+          expect(
+            category.matchesFood(picked!),
+            isTrue,
+            reason: 'Picked ${picked.id} does not match category ${category.id}',
+          );
+          if (previousId != null) {
+            expect(
+              picked.id,
+              isNot(previousId),
+              reason: 'Consecutive duplicate in category ${category.id}',
+            );
+          }
+          previousId = picked.id;
+          history.insert(
+            0,
+            RandomHistoryEntry(
+              foodId: picked.id,
+              categoryFilterId: category.id,
+              drawnAt: DateTime(2026, 12, 27, 12, i),
+            ),
+          );
+        }
+      }
+    });
+
+    test('preserves existing favorites and history when upgrading from 1.0.0-starter20 to 2.0.0-batch50', () async {
+      final Directory tempDir = Directory.systemTemp.createTempSync(
+        'what_to_eat_upgrade_test_',
+      );
+      final String dbPath = '${tempDir.path}${Platform.pathSeparator}upgrade.db';
+      final AppDatabase upgradeDb = AppDatabase(
+        databaseFactoryOverride: databaseFactoryFfi,
+        databasePathOverride: dbPath,
+      );
+      addTearDown(() async {
+        await upgradeDb.close();
+        if (tempDir.existsSync()) {
+          tempDir.deleteSync(recursive: true);
+        }
+      });
+
+      // Build a simulated 1.0.0-starter20 payload (first 20 foods, egg previously in dairy_egg).
+      final Map<String, dynamic> fullSeed =
+          jsonDecode(seedJson) as Map<String, dynamic>;
+      final List<dynamic> first20 = (fullSeed['foods'] as List<dynamic>)
+          .take(20)
+          .map((dynamic item) {
+            final Map<String, dynamic> copy = Map<String, dynamic>.from(
+              item as Map<String, dynamic>,
+            );
+            if (copy['id'] == 'food_egg') {
+              copy['primaryCategoryId'] = 'dairy_egg';
+            }
+            return copy;
+          })
+          .toList(growable: false);
+      final String legacyV1Seed = jsonEncode(<String, dynamic>{
+        'seedVersion': '1.0.0-starter20',
+        'categories': fullSeed['categories'],
+        'foods': first20,
+      });
+
+      final DatabaseSeeder seeder = DatabaseSeeder(upgradeDb);
+      final SqliteFoodRepository upgradeFoodRepo = SqliteFoodRepository(upgradeDb);
+      final SqliteUserDataRepository upgradeUserRepo =
+          SqliteUserDataRepository(upgradeDb);
+
+      await seeder.ensureSeeded(jsonOverride: legacyV1Seed);
+      expect((await upgradeFoodRepo.getApprovedFoods()).length, 20);
+
+      // Save user favorites & history on v1.
+      await upgradeUserRepo.addFavorite('food_chicken_breast');
+      await upgradeUserRepo.addFavorite('food_egg');
+      await upgradeUserRepo.addFavorite('food_greek_yogurt');
+      await upgradeUserRepo.recordRandomDraw(
+        foodId: 'food_egg',
+        categoryFilterId: null,
+      );
+
+      // Upgrade to 2.0.0-batch50.
+      await seeder.ensureSeeded(jsonOverride: seedJson);
+
+      final List<Food> upgradedFoods = await upgradeFoodRepo.getApprovedFoods();
+      expect(upgradedFoods.length, 50);
+
+      final Set<String> preservedFavorites =
+          await upgradeUserRepo.getFavoriteFoodIds();
+      expect(
+        preservedFavorites,
+        <String>{'food_chicken_breast', 'food_egg', 'food_greek_yogurt'},
+      );
+
+      final Food? upgradedEgg = await upgradeFoodRepo.getFoodById('food_egg');
+      expect(upgradedEgg, isNotNull);
+      expect(upgradedEgg!.primaryCategoryId, 'meat_poultry');
+      expect(upgradedEgg.imageAsset, 'assets/images/foods/food_egg.webp');
+
+      final List<RandomHistoryEntry> history = await upgradeUserRepo
+          .getRecentHistory(limit: 10);
+      expect(history, isNotEmpty);
+      expect(history.first.foodId, 'food_egg');
     });
 
     test('persists favorites and caps random history at 20 entries', () async {
@@ -166,7 +329,7 @@ void main() {
       expect(secondRun.favoriteIds, isEmpty);
       expect(secondRun.recentHistory, isEmpty);
       expect(secondRun.profile.allergens, isEmpty);
-      expect(secondRun.approvedFoods.length, 20);
+      expect(secondRun.approvedFoods.length, 50);
     });
   });
 }
