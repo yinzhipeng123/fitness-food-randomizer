@@ -135,28 +135,28 @@ class _FoodDetailPageState extends State<FoodDetailPage> {
                 ),
                 const SizedBox(height: 16),
 
-                // 4. Why recommended
+                // 4. Why recommended (dynamically tailored to goal & serving nutrients)
                 _InfoSectionCard(
                   icon: Icons.verified_outlined,
                   title: '为什么推荐吃它？',
-                  body: food.whyRecommended,
+                  body: portion.guidance.whyRecommended,
                 ),
                 const SizedBox(height: 14),
 
-                // 5. Body benefits
+                // 5. Body benefits (grounded in food micronutrients + user context)
                 _InfoSectionCard(
                   icon: Icons.favorite_outline_rounded,
                   title: '对身体的实际好处',
-                  body: food.bodyBenefits,
+                  body: portion.guidance.bodyBenefits,
                 ),
                 const SizedBox(height: 14),
 
-                // 6. Fitness value
+                // 6. Goal-driven fitness value
                 _InfoSectionCard(
                   icon: Icons.fitness_center_rounded,
                   title:
-                      '对健身的价值（当前目标：${widget.controller.profile.fitnessGoal.label}）',
-                  body: food.fitnessValue,
+                      '对当前健身目标的价值（${widget.controller.profile.fitnessGoal.label}）',
+                  body: portion.guidance.goalFitnessValue,
                 ),
                 const SizedBox(height: 14),
 
@@ -366,11 +366,28 @@ class _PortionSectionCard extends StatelessWidget {
                 color: scheme.surface.withValues(alpha: 0.85),
                 borderRadius: BorderRadius.circular(14),
               ),
-              child: Text(
-                portion.dailyReferenceGuidance,
-                style: theme.textTheme.bodySmall?.copyWith(
-                  color: scheme.onSurface,
-                ),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: <Widget>[
+                  Text(
+                    '你的全天营养参考（${portion.dailyTargets.goal.label}）：'
+                    '${portion.dailyTargets.energyMinKcal.round()}–${portion.dailyTargets.energyMaxKcal.round()} kcal · '
+                    '蛋白 ${portion.dailyTargets.proteinGrams.round()} g · '
+                    '脂肪 ${portion.dailyTargets.fatGrams.round()} g · '
+                    '碳水 ${portion.dailyTargets.carbsGrams.round()} g',
+                    style: theme.textTheme.bodySmall?.copyWith(
+                      color: scheme.primary,
+                      fontWeight: FontWeight.w600,
+                    ),
+                  ),
+                  const SizedBox(height: 6),
+                  Text(
+                    portion.dailyReferenceGuidance,
+                    style: theme.textTheme.bodySmall?.copyWith(
+                      color: scheme.onSurface,
+                    ),
+                  ),
+                ],
               ),
             ),
             if (portion.limitations.isNotEmpty) ...<Widget>[
@@ -423,6 +440,11 @@ class _PortionSectionCard extends StatelessWidget {
                         ),
                       ),
                     ),
+                  const SizedBox(height: 4),
+                  Text(
+                    '公式依据：${portion.dailyTargets.formulaReference}',
+                    style: theme.textTheme.bodySmall,
+                  ),
                   const SizedBox(height: 4),
                   Text(
                     portion.disclaimer,

@@ -17,6 +17,7 @@ class _OnboardingPageState extends State<OnboardingPage> {
   late double _weightKg;
   late double _heightCm;
   late int _age;
+  late BiologicalSex _sex;
   late FitnessGoal _goal;
   late int _weeklyWorkouts;
   late ActivityLevel _activityLevel;
@@ -30,6 +31,7 @@ class _OnboardingPageState extends State<OnboardingPage> {
     _weightKg = p.weightKg;
     _heightCm = p.heightCm;
     _age = p.age;
+    _sex = p.sex;
     _goal = p.fitnessGoal;
     _weeklyWorkouts = p.weeklyWorkouts;
     _activityLevel = p.activityLevel;
@@ -42,6 +44,7 @@ class _OnboardingPageState extends State<OnboardingPage> {
       weightKg: _weightKg,
       heightCm: _heightCm,
       age: _age,
+      sex: _sex,
       fitnessGoal: _goal,
       weeklyWorkouts: _weeklyWorkouts,
       activityLevel: _activityLevel,
@@ -107,6 +110,29 @@ class _OnboardingPageState extends State<OnboardingPage> {
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: <Widget>[
                           Text('1. 基本参数', style: theme.textTheme.titleMedium),
+                          const SizedBox(height: 12),
+                          Text('生理性别（用于精确计算基础代谢）', style: theme.textTheme.bodyLarge),
+                          const SizedBox(height: 8),
+                          Wrap(
+                            spacing: 8,
+                            runSpacing: 8,
+                            children: <Widget>[
+                              for (final BiologicalSex s in BiologicalSex.values)
+                                ChoiceChip(
+                                  key: Key('onboarding_sex_${s.code}'),
+                                  label: Text(s.label),
+                                  selected: _sex == s,
+                                  onSelected: (_) => setState(() => _sex = s),
+                                ),
+                            ],
+                          ),
+                          if (_sex == BiologicalSex.unspecified) ...<Widget>[
+                            const SizedBox(height: 6),
+                            Text(
+                              '暂不填写将采用男女中性保守估算，随时可在「我的」补充。',
+                              style: theme.textTheme.bodySmall,
+                            ),
+                          ],
                           const SizedBox(height: 12),
                           _SliderRow(
                             label: '体重',

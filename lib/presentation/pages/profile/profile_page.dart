@@ -2,6 +2,7 @@ import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 
 import '../../../core/constants/app_constants.dart';
+import '../../../domain/entities/daily_nutrition_targets.dart';
 import '../../../domain/entities/entitlement.dart';
 import '../../../domain/entities/food.dart';
 import '../../../domain/entities/user_profile.dart';
@@ -31,6 +32,8 @@ class ProfilePage extends StatelessWidget {
         final ThemeData theme = Theme.of(context);
         final ColorScheme scheme = theme.colorScheme;
         final UserProfile profile = controller.profile;
+        final DailyNutritionTargets dailyTargets =
+            controller.dailyNutritionTargets;
         final EntitlementSnapshot entitlementSnap =
             entitlementController.snapshot;
 
@@ -57,6 +60,57 @@ class ProfilePage extends StatelessWidget {
               Card(
                 child: Column(
                   children: <Widget>[
+                    Padding(
+                      padding: const EdgeInsets.fromLTRB(16, 14, 16, 12),
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: <Widget>[
+                          Row(
+                            children: <Widget>[
+                              Expanded(
+                                child: Text(
+                                  '生理性别',
+                                  style: theme.textTheme.bodyLarge,
+                                ),
+                              ),
+                              Text(
+                                profile.sex.label,
+                                key: const Key('profile_sex_value'),
+                                style: theme.textTheme.titleMedium?.copyWith(
+                                  color: scheme.primary,
+                                ),
+                              ),
+                            ],
+                          ),
+                          const SizedBox(height: 8),
+                          Wrap(
+                            spacing: 8,
+                            runSpacing: 8,
+                            children: <Widget>[
+                              for (final BiologicalSex s
+                                  in BiologicalSex.values)
+                                ChoiceChip(
+                                  key: Key('profile_sex_${s.code}'),
+                                  label: Text(s.label),
+                                  selected: profile.sex == s,
+                                  onSelected: (_) => controller.updateProfile(
+                                    profile.copyWith(sex: s),
+                                  ),
+                                ),
+                            ],
+                          ),
+                          if (profile.sex ==
+                              BiologicalSex.unspecified) ...<Widget>[
+                            const SizedBox(height: 6),
+                            Text(
+                              '补充性别后，基础代谢（BMR）与每日热量计算将更贴合，不再使用中性保守估算。',
+                              style: theme.textTheme.bodySmall,
+                            ),
+                          ],
+                        ],
+                      ),
+                    ),
+                    const Divider(indent: 16, endIndent: 16, height: 1),
                     _MetricTile(
                       label: '体重',
                       value: '${profile.weightKg.toStringAsFixed(1)} kg',
@@ -189,25 +243,120 @@ class ProfilePage extends StatelessWidget {
                         profile.activityLevel.description,
                         style: theme.textTheme.bodySmall,
                       ),
-                      const SizedBox(height: 12),
-                      const Divider(),
+                    ],
+                  ),
+                ),
+              ),
+              const SizedBox(height: 18),
+
+              // 2.5 Live Daily Nutrition Targets Summary
+              _SectionTitle(title: '每日参考营养目标（动态计算）'),
+              const SizedBox(height: 8),
+              _DailyTargetsSummaryCard(targets: dailyTargets),
+              const SizedBox(height: 18),
+
+              // 2.6 Explicit Special Population & Safety Protection
+              _SectionTitle(title: '安全与特殊人群保护'),
+              const SizedBox(height: 8),
+              Card(
+                child: Padding(
+                  padding: const EdgeInsets.all(16),
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: <Widget>[
+                      Container(
+                        width: double.infinity,
+                        padding: const EdgeInsets.all(12),
+                        decoration: BoxDecoration(
+                          color: dailyTargets.isConservativeMode
+                              ? scheme.tertiaryContainer
+                              : scheme.primaryContainer.withValues(alpha: 0.45),
+                          borderRadius: BorderRadius.circular(12),
+                        ),
+                        child: Text(
+                          dailyTargets.isConservativeMode
+                              ? '当前已启用保守参考模式：${dailyTargets.conservativeReasons.map((ConservativeModeReason r) => r.label).join('、')}'
+                              : '当前适用标准健康成年人动态计算（年龄 ${profile.age} 岁，BMI ${dailyTargets.bmi.toStringAsFixed(1)}）。未满 18 岁、超过 65 岁或体重明显偏低/偏高会自动启用保护。',
+                          key: const Key('profile_safety_mode_banner'),
+                          style: theme.textTheme.bodySmall?.copyWith(
+                            color: dailyTargets.isConservativeMode
+                                ? scheme.onTertiaryContainer
+                                : scheme.onSurface,
+                            fontWeight: FontWeight.w600,
+                          ),
+                        ),
+                      ),
+                      const SizedBox(height: 6),
                       SwitchListTile(
+                        key: const Key('profile_pregnant_switch'),
                         contentPadding: EdgeInsets.zero,
                         title: Text(
-                          '特殊人群保守参考模式',
+                          '孕期或哺乳期',
                           style: theme.textTheme.bodyLarge?.copyWith(
                             fontWeight: FontWeight.w600,
                           ),
                         ),
                         subtitle: Text(
-                          '如处于孕期、哺乳期、未成年人或有慢性病饮食医嘱，开启后将采用保守参考并提示咨询专业人员。',
+                          '开启后停止使用普通健身增肌/减脂强化系数，切换为温和保守参考。',
                           style: theme.textTheme.bodySmall,
                         ),
-                        value: profile.isSpecialPopulation,
+                        value: profile.isPregnantOrLactating,
                         onChanged: (bool val) => controller.updateProfile(
-                          profile.copyWith(isSpecialPopulation: val),
+                          profile.copyWith(
+                            isPregnantOrLactating: val,
+                            isSpecialPopulation: val
+                                ? false
+                                : profile.isSpecialPopulation,
+                          ),
                         ),
                       ),
+                      const Divider(height: 1),
+                      SwitchListTile(
+                        key: const Key('profile_medical_switch'),
+                        contentPadding: EdgeInsets.zero,
+                        title: Text(
+                          '慢性病或医嘱饮食需求',
+                          style: theme.textTheme.bodyLarge?.copyWith(
+                            fontWeight: FontWeight.w600,
+                          ),
+                        ),
+                        subtitle: Text(
+                          '如存在肾脏疾病、糖尿病、痛风急性期或医生定制饮食限制，建议开启并遵医嘱。',
+                          style: theme.textTheme.bodySmall,
+                        ),
+                        value: profile.hasMedicalDietaryRestriction,
+                        onChanged: (bool val) => controller.updateProfile(
+                          profile.copyWith(
+                            hasMedicalDietaryRestriction: val,
+                            isSpecialPopulation: val
+                                ? false
+                                : profile.isSpecialPopulation,
+                          ),
+                        ),
+                      ),
+                      if (profile.isSpecialPopulation &&
+                          !profile.isPregnantOrLactating &&
+                          !profile.hasMedicalDietaryRestriction) ...<Widget>[
+                        const Divider(height: 1),
+                        SwitchListTile(
+                          key: const Key('profile_legacy_special_switch'),
+                          contentPadding: EdgeInsets.zero,
+                          title: Text(
+                            '旧版手动特殊人群保护开关（已开启）',
+                            style: theme.textTheme.bodyLarge?.copyWith(
+                              fontWeight: FontWeight.w600,
+                            ),
+                          ),
+                          subtitle: Text(
+                            '如你属于健康成年人且之前误触开启，关闭后将立即恢复标准动态营养计算。',
+                            style: theme.textTheme.bodySmall,
+                          ),
+                          value: profile.isSpecialPopulation,
+                          onChanged: (bool val) => controller.updateProfile(
+                            profile.copyWith(isSpecialPopulation: val),
+                          ),
+                        ),
+                      ],
                     ],
                   ),
                 ),
@@ -809,6 +958,148 @@ class _SectionTitle extends StatelessWidget {
       child: Text(
         title,
         style: Theme.of(context).textTheme.titleMedium,
+      ),
+    );
+  }
+}
+
+class _DailyTargetsSummaryCard extends StatelessWidget {
+  const _DailyTargetsSummaryCard({required this.targets});
+
+  final DailyNutritionTargets targets;
+
+  @override
+  Widget build(BuildContext context) {
+    final ThemeData theme = Theme.of(context);
+    final ColorScheme scheme = theme.colorScheme;
+
+    return Card(
+      key: const Key('profile_daily_targets_card'),
+      child: Padding(
+        padding: const EdgeInsets.all(16),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: <Widget>[
+            Text(
+              '目标：${targets.goal.label} · 建议热量 '
+              '${targets.energyMinKcal.round()}–${targets.energyMaxKcal.round()} kcal/天',
+              style: theme.textTheme.titleMedium?.copyWith(
+                color: scheme.primary,
+                fontWeight: FontWeight.w800,
+              ),
+            ),
+            const SizedBox(height: 6),
+            Text(targets.strategySummary, style: theme.textTheme.bodySmall),
+            const SizedBox(height: 12),
+            Wrap(
+              spacing: 8,
+              runSpacing: 8,
+              children: <Widget>[
+                _TargetStatPill(
+                  label: '基础代谢 BMR',
+                  value: '${targets.bmrKcal.round()} kcal',
+                ),
+                _TargetStatPill(
+                  label: '总消耗 TDEE',
+                  value: '${targets.tdeeKcal.round()} kcal',
+                ),
+                _TargetStatPill(
+                  label: 'BMI',
+                  value: targets.bmi.toStringAsFixed(1),
+                ),
+                _TargetStatPill(
+                  label: '每日蛋白质',
+                  value: '${targets.proteinGrams.round()} g',
+                  highlighted: true,
+                ),
+                _TargetStatPill(
+                  label: '每日脂肪',
+                  value: '${targets.fatGrams.round()} g',
+                ),
+                _TargetStatPill(
+                  label: '每日碳水',
+                  value: '${targets.carbsGrams.round()} g',
+                ),
+              ],
+            ),
+            if (targets.safetyNotices.isNotEmpty) ...<Widget>[
+              const SizedBox(height: 12),
+              Container(
+                width: double.infinity,
+                padding: const EdgeInsets.all(10),
+                decoration: BoxDecoration(
+                  color: scheme.tertiaryContainer,
+                  borderRadius: BorderRadius.circular(12),
+                ),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: <Widget>[
+                    for (final String notice in targets.safetyNotices)
+                      Padding(
+                        padding: const EdgeInsets.only(bottom: 4),
+                        child: Text(
+                          '• $notice',
+                          style: theme.textTheme.bodySmall?.copyWith(
+                            color: scheme.onTertiaryContainer,
+                          ),
+                        ),
+                      ),
+                  ],
+                ),
+              ),
+            ],
+            const SizedBox(height: 8),
+            Text(
+              '计算依据：${targets.formulaReference}',
+              style: theme.textTheme.bodySmall,
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+}
+
+class _TargetStatPill extends StatelessWidget {
+  const _TargetStatPill({
+    required this.label,
+    required this.value,
+    this.highlighted = false,
+  });
+
+  final String label;
+  final String value;
+  final bool highlighted;
+
+  @override
+  Widget build(BuildContext context) {
+    final ThemeData theme = Theme.of(context);
+    final ColorScheme scheme = theme.colorScheme;
+    return Container(
+      padding: const EdgeInsets.symmetric(horizontal: 11, vertical: 8),
+      decoration: BoxDecoration(
+        color: highlighted
+            ? scheme.primaryContainer
+            : scheme.surfaceContainerLow,
+        borderRadius: BorderRadius.circular(12),
+        border: Border.all(
+          color: highlighted ? scheme.primary.withValues(alpha: 0.35) : scheme.outlineVariant,
+        ),
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        mainAxisSize: MainAxisSize.min,
+        children: <Widget>[
+          Text(label, style: theme.textTheme.bodySmall),
+          const SizedBox(height: 2),
+          Text(
+            value,
+            style: theme.textTheme.titleSmall?.copyWith(
+              color: highlighted ? scheme.primary : scheme.onSurface,
+              fontWeight: FontWeight.w700,
+            ),
+          ),
+        ],
       ),
     );
   }

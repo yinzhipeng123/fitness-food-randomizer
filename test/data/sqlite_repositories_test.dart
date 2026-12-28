@@ -407,5 +407,70 @@ void main() {
       expect(secondRun.profile.allergens, isEmpty);
       expect(secondRun.approvedFoods.length, 100);
     });
+
+    test('preserves legacy user profile, favorites, and history when upgrading to T4.2-NUTRITION-01 profile fields', () async {
+      // Simulate a pre-T4.2 saved profile JSON that lacks sex / isPregnantOrLactating / hasMedicalDietaryRestriction
+      final String legacyProfileJson = jsonEncode(<String, dynamic>{
+        'weightKg': 72.5,
+        'heightCm': 176.0,
+        'age': 28,
+        'fitnessGoal': 'muscle_gain',
+        'weeklyWorkouts': 4,
+        'activityLevel': 'moderate',
+        'mealsPerDay': 4,
+        'isSpecialPopulation': false,
+        'allergens': <String>['peanut'],
+        'dislikedFoodIds': <String>['food_celery'],
+        'excludedFoodIds': <String>['food_oyster'],
+        'hasCompletedOnboarding': true,
+        'themePreference': 'light',
+      });
+      SharedPreferences.setMockInitialValues(<String, Object>{
+        SharedPrefsUserPreferencesRepository.profileKey: legacyProfileJson,
+      });
+      final SharedPreferences prefs = await SharedPreferences.getInstance();
+      final SharedPrefsUserPreferencesRepository prefRepo =
+          SharedPrefsUserPreferencesRepository(prefs);
+
+      await userDataRepo.addFavorite('food_pork_tenderloin');
+      await userDataRepo.recordRandomDraw(
+        foodId: 'food_pork_tenderloin',
+        categoryFilterId: 'meat_poultry',
+      );
+
+      final AppController controller = AppController(
+        foodRepository: foodRepo,
+        userDataRepository: userDataRepo,
+        preferencesRepository: prefRepo,
+        nutritionCalculator: const NutritionCalculator(),
+        foodRandomizer: FoodRandomizer(),
+      );
+      await controller.initialize();
+
+      // Legacy profile loads cleanly without losing any prior preferences, defaulting sex to unspecified
+      expect(controller.profile.weightKg, 72.5);
+      expect(controller.profile.heightCm, 176.0);
+      expect(controller.profile.age, 28);
+      expect(controller.profile.sex, BiologicalSex.unspecified);
+      expect(controller.profile.fitnessGoal, FitnessGoal.muscleGain);
+      expect(controller.profile.allergens, <String>['peanut']);
+      expect(controller.profile.excludedFoodIds, <String>['food_oyster']);
+      expect(controller.favoriteIds, contains('food_pork_tenderloin'));
+      expect(controller.recentHistory.first.foodId, 'food_pork_tenderloin');
+
+      // Updating sex and switching fitnessGoal persists cleanly and keeps favorites/history intact
+      await controller.updateProfile(
+        controller.profile.copyWith(
+          sex: BiologicalSex.male,
+          fitnessGoal: FitnessGoal.fatLoss,
+        ),
+      );
+      final UserProfile reloaded = await prefRepo.loadProfile();
+      expect(reloaded.sex, BiologicalSex.male);
+      expect(reloaded.fitnessGoal, FitnessGoal.fatLoss);
+      expect(reloaded.allergens, <String>['peanut']);
+      expect(await userDataRepo.getFavoriteFoodIds(), contains('food_pork_tenderloin'));
+      expect((await userDataRepo.getRecentHistory()).first.foodId, 'food_pork_tenderloin');
+    });
   });
 }

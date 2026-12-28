@@ -538,7 +538,7 @@ class _FoodHeroCard extends StatelessWidget {
               ),
               const SizedBox(height: 6),
               Text(
-                food.oneLineBenefit,
+                portion.guidance.oneLineSummary,
                 style: theme.textTheme.bodyLarge,
               ),
               const SizedBox(height: 14),

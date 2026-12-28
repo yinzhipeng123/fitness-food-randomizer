@@ -1,4 +1,6 @@
+import 'daily_nutrition_targets.dart';
 import 'food_nutrition_state.dart';
+import 'user_profile.dart';
 
 class NutritionAmount {
   const NutritionAmount({
@@ -18,6 +20,22 @@ class NutritionAmount {
   final double? fiberG;
 }
 
+/// Goal-driven, food-data-grounded personalized nutrition copy generated for a
+/// specific food, active state, and user profile.
+class PersonalizedFoodGuidance {
+  const PersonalizedFoodGuidance({
+    required this.oneLineSummary,
+    required this.whyRecommended,
+    required this.bodyBenefits,
+    required this.goalFitnessValue,
+  });
+
+  final String oneLineSummary;
+  final String whyRecommended;
+  final String bodyBenefits;
+  final String goalFitnessValue;
+}
+
 class NutritionPortionResult {
   const NutritionPortionResult({
     required this.foodId,
@@ -33,6 +51,9 @@ class NutritionPortionResult {
     required this.disclaimer,
     required this.isFallbackEstimate,
     required this.estimatedNutrients,
+    required this.dailyTargets,
+    required this.guidance,
+    required this.conservativeReasons,
   });
 
   final String foodId;
@@ -48,4 +69,7 @@ class NutritionPortionResult {
   final String disclaimer;
   final bool isFallbackEstimate;
   final NutritionAmount estimatedNutrients;
+  final DailyNutritionTargets dailyTargets;
+  final PersonalizedFoodGuidance guidance;
+  final List<ConservativeModeReason> conservativeReasons;
 }

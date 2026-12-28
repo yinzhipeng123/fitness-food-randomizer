@@ -239,5 +239,94 @@ void main() {
       await tester.pumpAndSettle();
       expect(tester.takeException(), isNull);
     });
+
+    testWidgets('pork tenderloin detail page updates portion and dynamic copy across goals without false conservative mode for 28yo adult [T4.2-NUTRITION-01]', (
+      WidgetTester tester,
+    ) async {
+      final AppDependencies deps = await createTestDependencies(
+        initialProfile: const UserProfile(
+          weightKg: 68,
+          heightCm: 172,
+          age: 28,
+          sex: BiologicalSex.male,
+          fitnessGoal: FitnessGoal.muscleGain,
+          weeklyWorkouts: 3,
+          activityLevel: ActivityLevel.moderate,
+          mealsPerDay: 3,
+        ),
+      );
+      addTearDown(deps.dispose);
+
+      await tester.pumpWidget(
+        WhatToEatApp(
+          controller: deps.controller,
+          entitlementController: deps.entitlementController,
+        ),
+      );
+      await tester.pumpAndSettle();
+
+      // Open Library -> search 猪里脊 -> open FoodDetailPage under muscleGain
+      await tester.tap(find.text('食材库'));
+      await tester.pumpAndSettle();
+      await tester.enterText(
+        find.byKey(const Key('library_search_field')),
+        '猪里脊',
+      );
+      await tester.pumpAndSettle();
+      expect(find.text('共 1 种匹配食材'), findsOneWidget);
+      await tester.tap(find.text('猪里脊').last);
+      await tester.pumpAndSettle();
+
+      // Scroll portion card into view and verify 28yo healthy adult NEVER sees conservative/age-range warning on pork tenderloin
+      await tester.scrollUntilVisible(
+        find.text('个性化单次参考食用量'),
+        250,
+        scrollable: find.byType(Scrollable).first,
+      );
+      expect(find.textContaining('特殊人群保守参考模式'), findsNothing);
+      expect(find.textContaining('18–65'), findsNothing);
+      expect(find.textContaining('约 135 g'), findsWidgets);
+
+      await tester.scrollUntilVisible(
+        find.textContaining('【增肌定位：核心蛋白构建】'),
+        250,
+        scrollable: find.byType(Scrollable).first,
+      );
+      expect(find.textContaining('【增肌定位：核心蛋白构建】'), findsOneWidget);
+
+      // Switch user goal to fatLoss and verify live dynamic recalculation of portion & fitness copy
+      await deps.controller.updateProfile(
+        deps.controller.profile.copyWith(fitnessGoal: FitnessGoal.fatLoss),
+      );
+      await tester.pumpAndSettle();
+
+      expect(find.textContaining('【减脂定位：优先守住瘦体重与饱腹感】'), findsOneWidget);
+      expect(find.textContaining('【增肌定位：核心蛋白构建】'), findsNothing);
+      expect(find.textContaining('特殊人群保守参考模式'), findsNothing);
+
+      // Go back to Profile tab and verify live Daily Nutrition Targets card & sex chips render cleanly
+      await tester.tap(find.byType(BackButton));
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('我的'));
+      await tester.pumpAndSettle();
+      expect(find.byKey(const Key('profile_sex_male')), findsOneWidget);
+
+      await tester.scrollUntilVisible(
+        find.byKey(const Key('profile_daily_targets_card')),
+        250,
+        scrollable: find.byType(Scrollable).first,
+      );
+      expect(find.byKey(const Key('profile_daily_targets_card')), findsOneWidget);
+      expect(find.textContaining('基础代谢 BMR'), findsOneWidget);
+      expect(find.textContaining('总消耗 TDEE'), findsOneWidget);
+
+      await tester.scrollUntilVisible(
+        find.byKey(const Key('profile_safety_mode_banner')),
+        250,
+        scrollable: find.byType(Scrollable).first,
+      );
+      expect(find.textContaining('当前适用标准健康成年人动态计算'), findsOneWidget);
+      expect(tester.takeException(), isNull);
+    });
   });
 }

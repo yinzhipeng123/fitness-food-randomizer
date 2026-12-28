@@ -22,6 +22,7 @@
 - **Phase 3.5（iOS 云端构建配置）**：唯一英文开发路径、iOS Bundle ID（`com.yinzhipeng.fitnessfood`）、全套图标与启动屏、`codemagic.yaml`（`flutter: 3.47.9`）与手动签名配置均已就绪。
 - **Phase 3.6（`T3.6-IAP-01`）**：已完成 7 天免费试用与一次性永久买断 Pro 架构、不可绕过门禁、StoreKit 接入代码与 Debug 隔离测试能力（待 App Store Connect 商品配置与真机 Sandbox 验收）。
 - **Phase 4（`T4.1-FOOD-01` / `T4.1-FOOD-02`）**：已完成 500 种结构化健康单食材总清单，并将应用内活跃食材库扩容至 **100 种**经 USDA 官方核验的独立单食材，达成 **100 / 100（100%）** 商业合规离线 WebP 实拍照片全覆盖，同时保持老用户收藏与随机历史零丢失无损升级。
+- **Phase 4.2（`T4.2-NUTRITION-01`）**：已完成全项目营养计算引擎审计与目标驱动统一重构，支持生理性别/体重/身高/年龄/活动水平/训练频率/每日餐次/三大健身目标动态计算 BMR、TDEE、每日热量范围与蛋白/脂肪/碳水目标，全部 100 种食材接入动态份量与目标差异化文案，精准修复特殊人群保守模式触发逻辑。
 - 详细进度、未完成任务与下一阶段计划请查看 [docs/AI_HANDOFF.md](docs/AI_HANDOFF.md) 与 [docs/tasks.md](docs/tasks.md)。
 
 ## 目录概览

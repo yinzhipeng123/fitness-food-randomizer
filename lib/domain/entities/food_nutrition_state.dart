@@ -44,9 +44,11 @@ class FoodNutritionState {
       fiberG == null;
 
   NutritionAmount scaledForGrams(double grams) {
-    final double factor = grams / 100.0;
+    final double safeGrams =
+        (!grams.isFinite || grams <= 0) ? 0.0 : grams;
+    final double factor = safeGrams / 100.0;
     return NutritionAmount(
-      grams: grams,
+      grams: safeGrams,
       energyKcal: energyKcal == null ? null : energyKcal! * factor,
       proteinG: proteinG == null ? null : proteinG! * factor,
       fatG: fatG == null ? null : fatG! * factor,

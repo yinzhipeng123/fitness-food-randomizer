@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../../domain/entities/category.dart';
+import '../../domain/entities/daily_nutrition_targets.dart';
 import '../../domain/entities/food.dart';
 import '../../domain/entities/nutrition_portion_result.dart';
 import '../../domain/entities/random_history_entry.dart';
@@ -268,4 +269,7 @@ class AppController extends ChangeNotifier {
       stateCode: stateCode,
     );
   }
+
+  DailyNutritionTargets get dailyNutritionTargets =>
+      _nutritionCalculator.calculateDailyTargets(_profile);
 }
