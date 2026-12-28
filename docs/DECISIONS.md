@@ -91,3 +91,12 @@
   - 引入统一每日营养目标模型 `DailyNutritionTargets`（Mifflin-St Jeor 1990 BMR + PAL 与按体重折算的训练能耗 TDEE + 安全热量底线 + 增肌/减脂/维持健康三套完整能量与宏量策略 + 高 BMI 校准体重 AdjBW），实现性别、年龄、身高、体重、活动水平、每周训练频率、每日用餐次数与健身目标全参数真实联动。
   - 将全部 100 种食材（含原归类 `other` 的特级初榨橄榄油与无糖纯可可粉、高脂 vs 低脂高蛋白食材、牛油果、浓缩奶酪与淀粉豆类）统一接入基于单餐能量/蛋白/脂肪/碳水预算的动态份量引擎；新增纯 Dart 服务 `FoodGuidanceGenerator`，按当前目标、实际估算营养素及其占全天目标百分比动态生成首页一句话摘要及详情页「为什么推荐吃它？」「对身体的实际好处」「对当前健身目标的价值」，杜绝静态文案假个性化与伪科学表述。
 - **原因**：彻底解决原有引擎中 89/100 食材未联动 TDEE、默认 3 次/周训练下增肌与减脂蛋白系数相同导致 41/100 食材份量无差异、详情页文案静态不变及保守模式文案笼统误导等核心体验缺陷。
+
+## ADR-015：迁移 iOS 云端编译至公开仓库 GitHub Actions 标准 macOS Runner（`T4.3-CI-01`）
+- **日期**：2026-12-28
+- **决策**：
+  - 经全历史 10 次提交（506 个 Git 对象）与工作区全量安全审计确认零证书、零私钥、零 API Key/Token/密码后，将 GitHub 仓库 `yinzhipeng123/fitness-food-randomizer` 转为 `PUBLIC`，以合法使用 GitHub Actions 公开仓库免费标准 macOS Runner 计算额度。
+  - 新建 `.github/workflows/ios-build.yml`：采用标准 `macos-15` Runner（严禁 Larger Runner 与第三方付费服务）、仅保留 `workflow_dispatch` 手动触发（禁止 push/PR/定时自动触发）、固定 Flutter `3.47.9`、启用 Flutter/CocoaPods/SwiftPM 缓存、编译前强制执行 `flutter pub get` / `flutter analyze` / `flutter test --reporter expanded`。
+  - 使用 macOS 原生 `security`、`PlistBuddy` 与 `plutil` 从 5 个 GitHub Actions Secrets（`IOS_CERTIFICATE_BASE64`、`IOS_CERTIFICATE_PASSWORD`、`IOS_PROVISIONING_PROFILE_BASE64`、`KEYCHAIN_PASSWORD`、`APPLE_TEAM_ID`）导入 Apple Distribution 证书与 Ad Hoc 描述文件，完成 Team ID、Bundle ID（`com.yinzhipeng.fitnessfood`）、Ad Hoc 设备列表、Entitlements 与过期校验，在临时工作副本中仅针对 `Runner` Target 的 `Release` 配置注入手动签名并动态生成 `ios/ExportOptions.plist`（绝不入库），导出带版本号/构建号/短 SHA 命名的 Ad Hoc `.ipa` 并保存为 7 天保留期 Artifact，结束后 `if: always()` 强制清理临时 Keychain 与签名材料。
+  - 加固 `.gitignore` 屏蔽 `*.ipa`、`ios/ExportOptions.plist`、`*.keychain-db`、`build_logs/` 与 `dist/`；`codemagic.yaml` 仅保留作历史归档，不再作为必需构建依赖。
+- **原因**：在 Windows 11 开发环境下实现长期零额外费用的 iOS Ad Hoc 真机测试流水线，彻底摆脱 Codemagic 付费编译限制，同时保持最高级别的证书安全与公开仓库零敏感泄露标准。

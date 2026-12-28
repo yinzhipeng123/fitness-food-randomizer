@@ -47,7 +47,7 @@ app.*.map.json
 # Widget Preview related
 .widget_preview/
 
-# Signing certificates, private keys, provisioning profiles, and secrets (NEVER commit)
+# Signing certificates, private keys, provisioning profiles, IPA artifacts, and secrets (NEVER commit)
 *.p12
 *.p8
 *.cer
@@ -57,9 +57,15 @@ app.*.map.json
 *.mobileprovision
 *.jks
 *.keystore
+*.keychain-db
+*.ipa
 AuthKey_*.p8
 export_options.plist
+ExportOptions.plist
+ios/ExportOptions.plist
 android/key.properties
+build_logs/
+dist/
 .env
 .env.*
 

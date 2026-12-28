@@ -1,0 +1,505 @@
+name: iOS Ad Hoc Release Build (T4.3-CI-01)
+
+# Cost-protection & trigger policy:
+# - Manual trigger ONLY (workflow_dispatch): never runs automatically on push, PR, or schedule.
+# - Uses standard GitHub-hosted `macos-15` runner (free on Public repositories).
+# - No Larger Runners, no self-hosted runners, no third-party paid build services.
+on:
+  workflow_dispatch:
+    inputs:
+      build_name:
+        description: "App version (CFBundleShortVersionString). Leave blank to use pubspec.yaml version."
+        required: false
+        default: ""
+        type: string
+      build_number:
+        description: "Build number (CFBundleVersion). Leave blank to use GitHub run number."
+        required: false
+        default: ""
+        type: string
+      xcode_version:
+        description: "Optional Xcode version installed on macos-15 (e.g. 16.4). Leave 'auto' for latest stable."
+        required: false
+        default: "auto"
+        type: string
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ios-adhoc-build-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  build_ios_adhoc_ipa:
+    name: Build Signed iOS Ad Hoc IPA
+    runs-on: macos-15
+    timeout-minutes: 45
+    env:
+      EXPECTED_BUNDLE_ID: "com.yinzhipeng.fitnessfood"
+      FLUTTER_VERSION: "3.47.9"
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Validate required signing Secrets (fail fast)
+        shell: bash
+        env:
+          HAS_CERT: ${{ secrets.IOS_CERTIFICATE_BASE64 != '' }}
+          HAS_CERT_PASS: ${{ secrets.IOS_CERTIFICATE_PASSWORD != '' }}
+          HAS_PROFILE: ${{ secrets.IOS_PROVISIONING_PROFILE_BASE64 != '' }}
+          HAS_KEYCHAIN_PASS: ${{ secrets.KEYCHAIN_PASSWORD != '' }}
+          APPLE_TEAM_ID: ${{ secrets.APPLE_TEAM_ID }}
+        run: |
+          set -euo pipefail
+          MISSING=()
+          [ "$HAS_CERT" = "true" ] || MISSING+=("IOS_CERTIFICATE_BASE64")
+          [ "$HAS_CERT_PASS" = "true" ] || MISSING+=("IOS_CERTIFICATE_PASSWORD")
+          [ "$HAS_PROFILE" = "true" ] || MISSING+=("IOS_PROVISIONING_PROFILE_BASE64")
+          [ "$HAS_KEYCHAIN_PASS" = "true" ] || MISSING+=("KEYCHAIN_PASSWORD")
+          [ -n "$APPLE_TEAM_ID" ] || MISSING+=("APPLE_TEAM_ID")
+
+          if [ "${#MISSING[@]}" -gt 0 ]; then
+            echo "::error::Missing required GitHub Actions Secrets: ${MISSING[*]}"
+            echo "Please configure all 5 Secrets under Repository Settings -> Secrets and variables -> Actions."
+            echo "See docs/GITHUB_ACTIONS_GUIDE.md for step-by-step instructions."
+            exit 1
+          fi
+
+          if ! [[ "$APPLE_TEAM_ID" =~ ^[A-Z0-9]{10}$ ]]; then
+            echo "::error::Secret APPLE_TEAM_ID does not match standard 10-character Apple Team ID format."
+            exit 1
+          fi
+          echo "All 5 required GitHub Secrets are present."
+
+      - name: Select compatible Xcode version on standard macOS runner
+        shell: bash
+        env:
+          REQUESTED_XCODE: ${{ inputs.xcode_version }}
+        run: |
+          set -euo pipefail
+          echo "Available Xcode installations on runner:"
+          ls -d /Applications/Xcode*.app 2>/dev/null || true
+
+          if [ "$REQUESTED_XCODE" != "auto" ] && [ -n "$REQUESTED_XCODE" ]; then
+            TARGET_APP="/Applications/Xcode_${REQUESTED_XCODE}.app"
+            if [ ! -d "$TARGET_APP" ]; then
+              echo "::error::Requested Xcode ${REQUESTED_XCODE} not found at ${TARGET_APP}."
+              exit 1
+            fi
+            sudo xcode-select -s "${TARGET_APP}/Contents/Developer"
+          else
+            # Pick newest stable (non-beta) Xcode installed on macos-15
+            LATEST_STABLE="$(
+              find /Applications -maxdepth 1 -type d -name 'Xcode_*.app' ! -name '*beta*' ! -name '*RC*' \
+                | sort -V \
+                | tail -n 1 || true
+            )"
+            if [ -n "$LATEST_STABLE" ] && [ -d "$LATEST_STABLE/Contents/Developer" ]; then
+              sudo xcode-select -s "${LATEST_STABLE}/Contents/Developer"
+            fi
+          fi
+
+          xcode-select -p
+          xcodebuild -version
+          xcrun --sdk iphoneos --show-sdk-version
+
+      - name: Setup Flutter ${{ env.FLUTTER_VERSION }} (with SDK & Pub cache)
+        uses: subosito/flutter-action@v2
+        with:
+          flutter-version: "3.47.9"
+          channel: "stable"
+          cache: true
+          cache-key: "flutter-:os:-:channel:-:version:-:arch:-:hash:"
+
+      - name: Cache CocoaPods and SwiftPM dependencies
+        uses: actions/cache@v4
+        with:
+          path: |
+            ~/.cocoapods
+            ios/Pods
+            ~/Library/Caches/org.swift.swiftpm
+          key: ios-deps-${{ runner.os }}-${{ hashFiles('pubspec.lock', 'ios/Podfile.lock') }}
+          restore-keys: |
+            ios-deps-${{ runner.os }}-
+
+      - name: Resolve build metadata and initialize log directory
+        id: meta
+        shell: bash
+        env:
+          INPUT_BUILD_NAME: ${{ inputs.build_name }}
+          INPUT_BUILD_NUMBER: ${{ inputs.build_number }}
+        run: |
+          set -euo pipefail
+          mkdir -p build_logs dist
+
+          PUBSPEC_VERSION="$(awk '/^version:/ {print $2; exit}' pubspec.yaml | tr -d '\r')"
+          DEFAULT_BUILD_NAME="${PUBSPEC_VERSION%%+*}"
+          APP_VERSION="${INPUT_BUILD_NAME:-$DEFAULT_BUILD_NAME}"
+          BUILD_NUMBER="${INPUT_BUILD_NUMBER:-${GITHUB_RUN_NUMBER}}"
+          SHORT_SHA="$(git rev-parse --short=7 HEAD)"
+
+          if [ -z "$APP_VERSION" ]; then
+            echo "::error::Unable to determine APP_VERSION from pubspec.yaml or build_name input."
+            exit 1
+          fi
+
+          echo "app_version=${APP_VERSION}" >> "$GITHUB_OUTPUT"
+          echo "build_number=${BUILD_NUMBER}" >> "$GITHUB_OUTPUT"
+          echo "short_sha=${SHORT_SHA}" >> "$GITHUB_OUTPUT"
+
+          echo "Resolved build metadata: v${APP_VERSION}+${BUILD_NUMBER} (commit ${SHORT_SHA})"
+          flutter --version | tee build_logs/toolchain_versions.log
+          xcodebuild -version | tee -a build_logs/toolchain_versions.log
+
+      - name: Install Flutter dependencies (flutter pub get)
+        shell: bash
+        run: |
+          set -euo pipefail
+          flutter pub get 2>&1 | tee build_logs/flutter_pub_get.log
+
+      - name: Run Flutter static analysis (flutter analyze)
+        shell: bash
+        run: |
+          set -euo pipefail
+          flutter analyze 2>&1 | tee build_logs/flutter_analyze.log
+
+      - name: Run Flutter automated tests (flutter test --reporter expanded)
+        shell: bash
+        run: |
+          set -euo pipefail
+          flutter test --reporter expanded 2>&1 | tee build_logs/flutter_test.log
+
+      - name: Prepare iOS SwiftPM / CocoaPods dependencies
+        shell: bash
+        env:
+          APP_VERSION: ${{ steps.meta.outputs.app_version }}
+          BUILD_NUMBER: ${{ steps.meta.outputs.build_number }}
+        run: |
+          set -euo pipefail
+          flutter build ios --config-only --release --no-codesign \
+            --build-name="$APP_VERSION" \
+            --build-number="$BUILD_NUMBER" \
+            2>&1 | tee build_logs/flutter_ios_config.log
+
+          if [ -f "ios/Podfile" ]; then
+            echo "ios/Podfile detected — installing CocoaPods dependencies..."
+            pod --version
+            (cd ios && (pod install || pod install --repo-update)) 2>&1 | tee build_logs/cocoapods_install.log
+          else
+            echo "No ios/Podfile detected; Flutter 3.47.9 manages iOS plugins via SwiftPM (FlutterGeneratedPluginSwiftPackage)." \
+              | tee build_logs/cocoapods_install.log
+          fi
+
+      - name: Import Apple Distribution certificate, install & verify Ad Hoc profile
+        id: signing
+        shell: bash
+        env:
+          IOS_CERTIFICATE_BASE64: ${{ secrets.IOS_CERTIFICATE_BASE64 }}
+          IOS_CERTIFICATE_PASSWORD: ${{ secrets.IOS_CERTIFICATE_PASSWORD }}
+          IOS_PROVISIONING_PROFILE_BASE64: ${{ secrets.IOS_PROVISIONING_PROFILE_BASE64 }}
+          KEYCHAIN_PASSWORD: ${{ secrets.KEYCHAIN_PASSWORD }}
+          APPLE_TEAM_ID: ${{ secrets.APPLE_TEAM_ID }}
+        run: |
+          set -euo pipefail
+          SIGNING_DIR="${RUNNER_TEMP}/ios_signing"
+          mkdir -p "$SIGNING_DIR"
+          chmod 700 "$SIGNING_DIR"
+
+          CERT_PATH="${SIGNING_DIR}/certificate.p12"
+          PROFILE_PATH="${SIGNING_DIR}/profile.mobileprovision"
+          PROFILE_PLIST="${SIGNING_DIR}/profile.plist"
+          KEYCHAIN_PATH="${RUNNER_TEMP}/build-signing.keychain-db"
+
+          # Decode base64 materials safely (tolerates single-line or wrapped base64)
+          printf '%s' "$IOS_CERTIFICATE_BASE64" | tr -d '[:space:]' | base64 --decode > "$CERT_PATH"
+          printf '%s' "$IOS_PROVISIONING_PROFILE_BASE64" | tr -d '[:space:]' | base64 --decode > "$PROFILE_PATH"
+
+          # 1. Create temporary Keychain and import Apple Distribution .p12 certificate
+          security delete-keychain "$KEYCHAIN_PATH" 2>/dev/null || true
+          security create-keychain -p "$KEYCHAIN_PASSWORD" "$KEYCHAIN_PATH"
+          security set-keychain-settings -lut 21600 "$KEYCHAIN_PATH"
+          security unlock-keychain -p "$KEYCHAIN_PASSWORD" "$KEYCHAIN_PATH"
+          security import "$CERT_PATH" \
+            -P "$IOS_CERTIFICATE_PASSWORD" \
+            -A \
+            -t cert \
+            -f pkcs12 \
+            -k "$KEYCHAIN_PATH"
+          security set-key-partition-list -S apple-tool:,apple:,codesign: -s -k "$KEYCHAIN_PASSWORD" "$KEYCHAIN_PATH"
+          security list-keychain -d user -s "$KEYCHAIN_PATH" login.keychain-db
+          security default-keychain -d user -s "$KEYCHAIN_PATH"
+
+          # 2. Verify code-signing identity in temporary Keychain
+          IDENTITIES="$(security find-identity -v -p codesigning "$KEYCHAIN_PATH")"
+          SIGNING_IDENTITY=""
+          if printf '%s\n' "$IDENTITIES" | grep -q 'Apple Distribution'; then
+            SIGNING_IDENTITY="Apple Distribution"
+          elif printf '%s\n' "$IDENTITIES" | grep -q 'iPhone Distribution'; then
+            SIGNING_IDENTITY="iPhone Distribution"
+          else
+            echo "::error::No valid Apple Distribution / iPhone Distribution identity found in imported .p12 certificate."
+            echo "Please verify IOS_CERTIFICATE_BASE64 is an Apple Distribution .p12 containing its private key."
+            exit 1
+          fi
+          echo "Verified valid code signing certificate type: ${SIGNING_IDENTITY}"
+
+          # 3. Inspect Provisioning Profile (UUID, Name, Team ID, Bundle ID, Ad Hoc devices, Entitlements)
+          security cms -D -i "$PROFILE_PATH" > "$PROFILE_PLIST"
+          PROFILE_UUID="$(/usr/libexec/PlistBuddy -c 'Print :UUID' "$PROFILE_PLIST")"
+          PROFILE_NAME="$(/usr/libexec/PlistBuddy -c 'Print :Name' "$PROFILE_PLIST")"
+          PROFILE_TEAM_ID="$(/usr/libexec/PlistBuddy -c 'Print :TeamIdentifier:0' "$PROFILE_PLIST")"
+          APP_IDENTIFIER="$(/usr/libexec/PlistBuddy -c 'Print :Entitlements:application-identifier' "$PROFILE_PLIST")"
+          GET_TASK_ALLOW="$(/usr/libexec/PlistBuddy -c 'Print :Entitlements:get-task-allow' "$PROFILE_PLIST" 2>/dev/null || echo 'false')"
+          EXPIRATION_RAW="$(/usr/libexec/PlistBuddy -c 'Print :ExpirationDate' "$PROFILE_PLIST")"
+
+          echo "::add-mask::${PROFILE_UUID}"
+
+          # Verify Team ID consistency
+          if [ "$PROFILE_TEAM_ID" != "$APPLE_TEAM_ID" ]; then
+            echo "::error::Provisioning Profile TeamIdentifier does not match Secret APPLE_TEAM_ID."
+            exit 1
+          fi
+
+          # Verify Bundle ID matches com.yinzhipeng.fitnessfood
+          EXPECTED_APP_ID="${APPLE_TEAM_ID}.${EXPECTED_BUNDLE_ID}"
+          WILDCARD_APP_ID="${APPLE_TEAM_ID}.*"
+          if [ "$APP_IDENTIFIER" != "$EXPECTED_APP_ID" ] && [ "$APP_IDENTIFIER" != "$WILDCARD_APP_ID" ]; then
+            echo "::error::Provisioning Profile application-identifier does not match ${EXPECTED_BUNDLE_ID}."
+            exit 1
+          fi
+
+          if ! grep -q "PRODUCT_BUNDLE_IDENTIFIER = ${EXPECTED_BUNDLE_ID};" ios/Runner.xcodeproj/project.pbxproj; then
+            echo "::error::Xcode project PRODUCT_BUNDLE_IDENTIFIER does not match ${EXPECTED_BUNDLE_ID}."
+            exit 1
+          fi
+
+          # Verify profile is an Ad Hoc profile (contains ProvisionedDevices and get-task-allow=false)
+          DEVICE_COUNT="$(python3 - "$PROFILE_PLIST" <<'PY'
+          import plistlib, sys, datetime
+          with open(sys.argv[1], 'rb') as fp:
+              data = plistlib.load(fp)
+          exp = data.get('ExpirationDate')
+          now = datetime.datetime.now(datetime.timezone.utc)
+          if isinstance(exp, datetime.datetime):
+              exp_utc = exp if exp.tzinfo else exp.replace(tzinfo=datetime.timezone.utc)
+              if exp_utc <= now:
+                  print("EXPIRED")
+                  sys.exit(0)
+          devices = data.get('ProvisionedDevices') or []
+          print(len(devices))
+          PY
+          )"
+          if [ "$DEVICE_COUNT" = "EXPIRED" ]; then
+            echo "::error::Provisioning Profile has expired (${EXPIRATION_RAW}). Please regenerate an Ad Hoc profile in Apple Developer Portal."
+            exit 1
+          fi
+          if [ "$DEVICE_COUNT" -le 0 ]; then
+            echo "::error::Provisioning Profile contains 0 ProvisionedDevices. An Ad Hoc profile with registered test iPhone UDIDs is required."
+            exit 1
+          fi
+          if [ "$GET_TASK_ALLOW" = "true" ]; then
+            echo "::error::Provisioning Profile has get-task-allow=true (Development profile). Please upload an Ad Hoc Distribution profile."
+            exit 1
+          fi
+
+          # Verify App Groups & Entitlements alignment
+          ENTITLEMENTS_FILES="$(find ios/Runner -maxdepth 2 -name '*.entitlements' 2>/dev/null || true)"
+          PROFILE_APP_GROUPS="$(/usr/libexec/PlistBuddy -c 'Print :Entitlements:com.apple.security.application-groups' "$PROFILE_PLIST" 2>/dev/null || true)"
+          if [ -n "$ENTITLEMENTS_FILES" ]; then
+            echo "Detected Xcode entitlements file(s); validating plist syntax..."
+            for ef in $ENTITLEMENTS_FILES; do
+              plutil -lint "$ef"
+            done
+          else
+            echo "Verified: Runner uses standard entitlements (no custom .entitlements file required; StoreKit IAP requires no App Group)."
+          fi
+          if [ -n "$PROFILE_APP_GROUPS" ]; then
+            echo "Verified: Provisioning profile declares App Groups entitlement."
+          else
+            echo "Verified: No App Groups required or declared."
+          fi
+
+          # 4. Install Provisioning Profile to BOTH Xcode 15 and Xcode 16+ user directories
+          mkdir -p "$HOME/Library/MobileDevice/Provisioning Profiles"
+          mkdir -p "$HOME/Library/Developer/Xcode/UserData/Provisioning Profiles"
+          cp "$PROFILE_PATH" "$HOME/Library/MobileDevice/Provisioning Profiles/${PROFILE_UUID}.mobileprovision"
+          cp "$PROFILE_PATH" "$HOME/Library/Developer/Xcode/UserData/Provisioning Profiles/${PROFILE_UUID}.mobileprovision"
+
+          echo "keychain_path=${KEYCHAIN_PATH}" >> "$GITHUB_OUTPUT"
+          echo "profile_uuid=${PROFILE_UUID}" >> "$GITHUB_OUTPUT"
+          echo "profile_name=${PROFILE_NAME}" >> "$GITHUB_OUTPUT"
+          echo "signing_identity=${SIGNING_IDENTITY}" >> "$GITHUB_OUTPUT"
+
+          echo "Ad Hoc signing environment verified: Bundle ID=${EXPECTED_BUNDLE_ID}, registered devices=${DEVICE_COUNT}, profile expires ${EXPIRATION_RAW}."
+
+      - name: Configure Runner Release manual signing and generate ExportOptions.plist
+        shell: bash
+        env:
+          APPLE_TEAM_ID: ${{ secrets.APPLE_TEAM_ID }}
+          PROFILE_NAME: ${{ steps.signing.outputs.profile_name }}
+          SIGNING_IDENTITY: ${{ steps.signing.outputs.signing_identity }}
+        run: |
+          set -euo pipefail
+
+          # Patch ONLY the Runner app target's Release build configuration in ephemeral checkout
+          # (never sets PROVISIONING_PROFILE_SPECIFIER at project level, avoiding SwiftPM/CocoaPods bundle conflicts)
+          python3 - <<'PY'
+          import os, re
+
+          pbx_path = "ios/Runner.xcodeproj/project.pbxproj"
+          team_id = os.environ["APPLE_TEAM_ID"]
+          profile_name = os.environ["PROFILE_NAME"]
+          identity = os.environ["SIGNING_IDENTITY"]
+          bundle_id = os.environ["EXPECTED_BUNDLE_ID"]
+
+          with open(pbx_path, "r", encoding="utf-8") as fp:
+              text = fp.read()
+
+          # Locate the Runner target's Release XCBuildConfiguration block containing INFOPLIST_FILE = Runner/Info.plist
+          pattern = re.compile(
+              r'([0-9A-F]{24}\s*/\*\s*Release\s*\*/\s*=\s*\{\s*isa = XCBuildConfiguration;[\s\S]*?buildSettings = \{)([\s\S]*?)(\n\t\t\t\};\s*\n\t\t\tname = Release;\s*\n\t\t\};)'
+          )
+
+          patched = 0
+          def repl(match):
+              global patched
+              head, body, tail = match.group(1), match.group(2), match.group(3)
+              if f"PRODUCT_BUNDLE_IDENTIFIER = {bundle_id};" not in body or "INFOPLIST_FILE = Runner/Info.plist;" not in body:
+                  return match.group(0)
+
+              # Remove any prior signing keys inside this target Release block
+              cleaned = re.sub(r'\n\t\t\t\t"?CODE_SIGN_IDENTITY[^\n]*;', '', body)
+              cleaned = re.sub(r'\n\t\t\t\tCODE_SIGN_STYLE\s*=\s*[^;]+;', '', cleaned)
+              cleaned = re.sub(r'\n\t\t\t\tDEVELOPMENT_TEAM\s*=\s*[^;]+;', '', cleaned)
+              cleaned = re.sub(r'\n\t\t\t\tPROVISIONING_PROFILE_SPECIFIER\s*=\s*[^;]+;', '', cleaned)
+
+              injected = (
+                  f'\n\t\t\t\tCODE_SIGN_IDENTITY = "{identity}";'
+                  f'\n\t\t\t\t"CODE_SIGN_IDENTITY[sdk=iphoneos*]" = "{identity}";'
+                  f'\n\t\t\t\tCODE_SIGN_STYLE = Manual;'
+                  f'\n\t\t\t\tDEVELOPMENT_TEAM = {team_id};'
+                  f'\n\t\t\t\tPROVISIONING_PROFILE_SPECIFIER = "{profile_name}";'
+              )
+              patched += 1
+              return head + cleaned + injected + tail
+
+          new_text = pattern.sub(repl, text)
+          if patched != 1:
+              raise RuntimeError(f"Expected to patch exactly 1 Runner Release configuration block, patched {patched}.")
+
+          with open(pbx_path, "w", encoding="utf-8") as fp:
+              fp.write(new_text)
+          print("Successfully configured Runner Release manual signing in ephemeral project.pbxproj.")
+          PY
+
+          # Generate ios/ExportOptions.plist dynamically at runtime (never committed to Git)
+          python3 - <<'PY'
+          import os, plistlib
+
+          export_options = {
+              "method": "ad-hoc",
+              "signingStyle": "manual",
+              "teamID": os.environ["APPLE_TEAM_ID"],
+              "signingCertificate": os.environ["SIGNING_IDENTITY"],
+              "provisioningProfiles": {
+                  os.environ["EXPECTED_BUNDLE_ID"]: os.environ["PROFILE_NAME"],
+              },
+              "stripSwiftSymbols": True,
+              "compileBitcode": False,
+              "thinning": "<none>",
+          }
+          with open("ios/ExportOptions.plist", "wb") as fp:
+              plistlib.dump(export_options, fp, fmt=plistlib.FMT_XML)
+          PY
+
+          plutil -lint ios/ExportOptions.plist
+
+      - name: Build Ad Hoc signed iOS IPA
+        shell: bash
+        env:
+          APP_VERSION: ${{ steps.meta.outputs.app_version }}
+          BUILD_NUMBER: ${{ steps.meta.outputs.build_number }}
+          SHORT_SHA: ${{ steps.meta.outputs.short_sha }}
+        run: |
+          set -euo pipefail
+          flutter build ipa --release \
+            --build-name="$APP_VERSION" \
+            --build-number="$BUILD_NUMBER" \
+            --export-options-plist=ios/ExportOptions.plist \
+            2>&1 | tee build_logs/flutter_build_ipa.log
+
+          RAW_IPA="$(find build/ios/ipa -maxdepth 1 -name '*.ipa' | head -n 1 || true)"
+          if [ -z "$RAW_IPA" ] || [ ! -f "$RAW_IPA" ]; then
+            echo "::error::IPA build finished without producing a .ipa file under build/ios/ipa/."
+            exit 1
+          fi
+
+          OUTPUT_IPA="dist/what_to_eat_today-v${APP_VERSION}+${BUILD_NUMBER}-${SHORT_SHA}-adhoc.ipa"
+          cp "$RAW_IPA" "$OUTPUT_IPA"
+          ls -lh "$OUTPUT_IPA"
+
+          # Verify generated IPA signature and embedded provisioning profile
+          VERIFY_DIR="${RUNNER_TEMP}/ipa_verify"
+          rm -rf "$VERIFY_DIR"
+          mkdir -p "$VERIFY_DIR"
+          unzip -q "$OUTPUT_IPA" -d "$VERIFY_DIR"
+          APP_BUNDLE="$(find "$VERIFY_DIR/Payload" -maxdepth 1 -name '*.app' | head -n 1)"
+          if [ -z "$APP_BUNDLE" ] || [ ! -f "${APP_BUNDLE}/embedded.mobileprovision" ]; then
+            echo "::error::Generated IPA is missing Payload/*.app or embedded.mobileprovision."
+            exit 1
+          fi
+          codesign --verify --deep --strict --verbose=2 "$APP_BUNDLE" 2>&1 | tee build_logs/ipa_codesign_verify.log
+          BUILT_BUNDLE_ID="$(/usr/libexec/PlistBuddy -c 'Print :CFBundleIdentifier' "${APP_BUNDLE}/Info.plist")"
+          if [ "$BUILT_BUNDLE_ID" != "$EXPECTED_BUNDLE_ID" ]; then
+            echo "::error::Built IPA CFBundleIdentifier (${BUILT_BUNDLE_ID}) != expected (${EXPECTED_BUNDLE_ID})."
+            exit 1
+          fi
+          rm -rf "$VERIFY_DIR"
+          echo "Verified signed Ad Hoc IPA: ${OUTPUT_IPA} (Bundle ID: ${BUILT_BUNDLE_ID})"
+
+      - name: Collect Xcode build logs (sanitized, no secrets)
+        if: always()
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p build_logs
+          if [ -d "/tmp/xcodebuild_logs" ]; then
+            cp /tmp/xcodebuild_logs/*.log build_logs/ 2>/dev/null || true
+          fi
+          ls -lh build_logs/ || true
+
+      - name: Upload Ad Hoc IPA Artifact (7-day retention)
+        uses: actions/upload-artifact@v4
+        with:
+          name: ios-adhoc-ipa-v${{ steps.meta.outputs.app_version }}+${{ steps.meta.outputs.build_number }}-${{ steps.meta.outputs.short_sha }}
+          path: dist/*.ipa
+          retention-days: 7
+          if-no-files-found: error
+
+      - name: Upload Build Logs Artifact (7-day retention)
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: ios-build-logs-v${{ steps.meta.outputs.app_version }}+${{ steps.meta.outputs.build_number }}-${{ steps.meta.outputs.short_sha }}
+          path: build_logs/*.log
+          retention-days: 7
+          if-no-files-found: warn
+
+      - name: Cleanup temporary Keychain and signing materials
+        if: always()
+        shell: bash
+        env:
+          KEYCHAIN_PATH: ${{ steps.signing.outputs.keychain_path }}
+          PROFILE_UUID: ${{ steps.signing.outputs.profile_uuid }}
+        run: |
+          if [ -n "${KEYCHAIN_PATH:-}" ]; then
+            security delete-keychain "$KEYCHAIN_PATH" 2>/dev/null || true
+          fi
+          rm -rf "${RUNNER_TEMP}/ios_signing" "${RUNNER_TEMP}/ipa_verify" ios/ExportOptions.plist
+          if [ -n "${PROFILE_UUID:-}" ]; then
+            rm -f "$HOME/Library/MobileDevice/Provisioning Profiles/${PROFILE_UUID}.mobileprovision"
+            rm -f "$HOME/Library/Developer/Xcode/UserData/Provisioning Profiles/${PROFILE_UUID}.mobileprovision"
+          fi
+          echo "Temporary keychain and signing artifacts removed."

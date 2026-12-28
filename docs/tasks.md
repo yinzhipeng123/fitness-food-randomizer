@@ -53,7 +53,13 @@
 - [x] `[T4.2-NUTRITION-01]` **第二阶段（统一引擎与动态文案重构）**：新增 `BiologicalSex`、`ConservativeModeReason`、`DailyNutritionTargets`（Mifflin-St Jeor 1990 BMR + PAL/训练能耗 TDEE + 安全热量底线 + 增肌/减脂/维持健康三套完整热量与 P/F/C 目标 + 高 BMI 校准体重 AdjBW）、全部 100 种食材单餐预算动态份量计算（含 `other` 油脂与可可粉、高脂/低脂蛋白分流、牛油果/奶酪/淀粉豆类细分）及 `FoodGuidanceGenerator`（按目标与实算营养占比动态生成首页摘要与详情页推荐理由/身体好处/健身价值）
 - [x] `[T4.2-NUTRITION-01]` **第三阶段（精准特殊人群保护与 UI 接入）**：分离「未填性别中性保守估算」与「特殊人群保护」，按精确原因触发未成年（<18）、高龄（>65）、孕期/哺乳期、慢性病/医嘱、BMI 偏低（<17.5）/偏高（≥32.0）及旧版手动开关，绝不误伤正常成年人；升级引导页、「我的」页面（性别选择、每日参考营养目标动态卡片、清晰保护开关）、首页摘要与详情页
 - [x] `[T4.2-NUTRITION-01]` **第四至五阶段（自动化测试、文档与 GitHub 推送）**：补充 12 大类全覆盖自动化测试（100 种食材全状态全目标边界校验、极端/NaN/缺失值兜底、旧用户资料与收藏/历史兼容、28 岁猪里脊 UI 端到端测试），同步更新 `docs/NUTRITION_RULES.md`、`docs/DECISIONS.md`（`ADR-014`）、`docs/tasks.md`、`docs/ACCEPTANCE.md` 与 `docs/AI_HANDOFF.md`
-- [ ] `[T4.2-NUTRITION-01]` **iPhone 真机回归验收**：待用户安排下一次 Codemagic `ios-adhoc-manual` 构建后在真机实测性别设置、每日营养目标动态刷新与增肌/减脂/维持健康切换体验
+- [ ] `[T4.2-NUTRITION-01]` **iPhone 真机回归验收**：待通过 GitHub Actions 完成首次 Ad Hoc IPA 编译安装后在真机实测性别设置、每日营养目标动态刷新与增肌/减脂/维持健康切换体验
+
+## Phase 4.3：GitHub Actions 免费 macOS 云端 iOS 编译迁移（`T4.3-CI-01`，配置与文档已完成，待用户配置 Secrets 并手动首编）
+- [x] `[T4.3-CI-01]` **安全审计与仓库公开**：审计当前工作区及全部 10 次提交（506 个 Git 对象），确认零证书/私钥/Token/密码/UDID/Team ID 泄露，完善 `.gitignore`（新增屏蔽 `*.ipa`、`ios/ExportOptions.plist`、`*.keychain-db`、`build_logs/`、`dist/`），并将仓库 `yinzhipeng123/fitness-food-randomizer` 设为 `PUBLIC` 且经 `gh repo view` 与 GitHub API 双重验证
+- [x] `[T4.3-CI-01]` **创建 `.github/workflows/ios-build.yml`**：仅启用 `workflow_dispatch` 手动触发、使用公开仓库免费标准 `macos-15` Runner（零 Larger Runner / 零付费服务）、固定 Flutter `3.47.9`、启用 Flutter/CocoaPods/SwiftPM 缓存、构建前执行 `flutter pub get` / `flutter analyze` / `flutter test --reporter expanded`、原生实现临时 Keychain + Apple Distribution 证书导入 + Ad Hoc 描述文件与 Bundle ID/Team ID/Entitlements 校验 + 动态 `ios/ExportOptions.plist` + `flutter build ipa --release` + `codesign` 校验 + 7 天保留期 IPA 与日志 Artifact 上传 + `if: always()` 签名材料强制清理
+- [x] `[T4.3-CI-01]` **文档与本地验证**：新增 `docs/GITHUB_ACTIONS_GUIDE.md`（含 Windows 11 本地 Base64 转换与 OpenSSL 重新签发 `.p12` 指南）、更新 `docs/DECISIONS.md`（`ADR-015`）、`docs/ACCEPTANCE.md`、`docs/AI_HANDOFF.md`、`AGENTS.md` 与 `README.md`，通过严格 YAML 语法与内嵌脚本校验、`flutter analyze` 与全量 `flutter test`
+- [ ] `[T4.3-CI-01]` **用户配置 5 项 GitHub Secrets 并手动触发首次云端编译**：在仓库 Settings → Secrets and variables → Actions 配置 `IOS_CERTIFICATE_BASE64`、`IOS_CERTIFICATE_PASSWORD`、`IOS_PROVISIONING_PROFILE_BASE64`、`KEYCHAIN_PASSWORD`、`APPLE_TEAM_ID`，手动点击 Actions → `Run workflow` 生成并下载首份 GitHub Actions Ad Hoc IPA 完成真机安装验证（并建议在 Codemagic 控制台关闭自动 Webhook 触发）
 
 ## Phase 5：视觉优化与全量真机回归（待执行）
 - [ ] 完成阶段 C 剩余 400 种食材合规摄影 WebP 图片补齐与视觉一致性复核

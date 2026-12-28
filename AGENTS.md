@@ -25,7 +25,9 @@
 | 文档 | 用途 |
 |---|---|
 | [README.md](README.md) | 项目概览、唯一开发目录、运行方式、测试命令与目录说明 |
-| [codemagic.yaml](codemagic.yaml) | Codemagic macOS 云端 iOS Ad Hoc 构建工作流配置 |
+| [codemagic.yaml](codemagic.yaml) | 历史 Codemagic macOS 云端构建配置归档（已迁移至 GitHub Actions，不再依赖） |
+| [.github/workflows/ios-build.yml](.github/workflows/ios-build.yml) | GitHub Actions 公开仓库免费标准 `macos-15` iOS Ad Hoc 手动编译工作流（`T4.3-CI-01`） |
+| [docs/GITHUB_ACTIONS_GUIDE.md](docs/GITHUB_ACTIONS_GUIDE.md) | GitHub Actions iOS 云端编译、Secrets 配置、证书导出与排错指南（`T4.3-CI-01`） |
 | [docs/PRODUCT.md](docs/PRODUCT.md) | V1.0 产品需求文档（定位、页面、规则、约束） |
 | [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) | 分层架构、状态管理、离线存储与模块职责 |
 | [docs/DATA_SCHEMA.md](docs/DATA_SCHEMA.md) | SQLite 表结构、JSON 种子结构与生熟状态模型 |
