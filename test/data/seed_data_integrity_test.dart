@@ -20,12 +20,12 @@ bool _isValidWebpBytes(List<int> bytes) {
 }
 
 void main() {
-  group('Verified Stage B seed dataset (assets/data/foods_v1.json) [T4.1-FOOD-01]', () {
+  group('Verified 100-food seed dataset (assets/data/foods_v1.json) [T4.1-FOOD-02]', () {
     late Map<String, dynamic> decoded;
     late List<FoodCategory> categories;
     late List<Food> foods;
 
-    const List<String> legacyStarter20Ids = <String>[
+    const List<String> preservedBatch50Ids = <String>[
       'food_chicken_breast',
       'food_beef_tenderloin',
       'food_egg',
@@ -46,17 +46,47 @@ void main() {
       'food_walnut',
       'food_almond',
       'food_greek_yogurt',
+      'food_chicken_thigh',
+      'food_pork_tenderloin',
+      'food_turkey_breast',
+      'food_quail_egg',
+      'food_tuna',
+      'food_sea_bass',
+      'food_scallop',
+      'food_asparagus',
+      'food_kale',
+      'food_tomato',
+      'food_cucumber',
+      'food_carrot',
+      'food_purple_cabbage',
+      'food_white_button_mushroom',
+      'food_okra',
+      'food_avocado',
+      'food_banana',
+      'food_apple',
+      'food_kiwifruit',
+      'food_grapefruit',
+      'food_quinoa',
+      'food_sweet_corn',
+      'food_potato',
+      'food_chickpea',
+      'food_black_bean',
+      'food_chia_seed',
+      'food_pumpkin_seed',
+      'food_lowfat_milk',
+      'food_cottage_cheese',
+      'food_extra_virgin_olive_oil',
     ];
 
-    const Map<String, int> expectedStageBCategoryCounts = <String, int>{
-      'meat_poultry': 7,
-      'seafood': 6,
-      'vegetable': 11,
-      'fruit': 8,
-      'grain_tuber': 6,
-      'legume': 4,
-      'nut_seed': 4,
-      'dairy_egg': 4,
+    const Map<String, int> expectedBatch100CategoryCounts = <String, int>{
+      'meat_poultry': 13,
+      'seafood': 12,
+      'vegetable': 22,
+      'fruit': 17,
+      'grain_tuber': 11,
+      'legume': 9,
+      'nut_seed': 7,
+      'dairy_egg': 9,
     };
 
     setUpAll(() {
@@ -71,11 +101,11 @@ void main() {
           .toList(growable: false);
     });
 
-    test('contains 50 unique approved foods with exact Stage B category distribution and preserves all 20 legacy IDs', () {
-      expect(decoded['seedVersion'], '2.0.0-batch50');
-      expect(decoded['taskId'], 'T4.1-FOOD-01');
+    test('contains 100 unique approved foods with exact 8-category distribution and preserves all 50 prior IDs', () {
+      expect(decoded['seedVersion'], '3.0.0-batch100');
+      expect(decoded['taskId'], 'T4.1-FOOD-02');
       expect(categories.length, 10);
-      expect(foods.length, 50);
+      expect(foods.length, 100);
 
       final Set<String> primaryCategoryIds = categories
           .where((FoodCategory c) => c.kind == CategoryKind.primary)
@@ -123,19 +153,50 @@ void main() {
         );
       }
 
-      expect(categoryCounts, expectedStageBCategoryCounts);
-      for (final String legacyId in legacyStarter20Ids) {
+      expect(categoryCounts, expectedBatch100CategoryCounts);
+      for (final String priorId in preservedBatch50Ids) {
         expect(
           seenIds,
-          contains(legacyId),
-          reason: 'Legacy food ID must be preserved for favorites compatibility: $legacyId',
+          contains(priorId),
+          reason: 'Existing food ID must be preserved for upgrade compatibility: $priorId',
         );
       }
     });
 
-    test('has scientifically sound numeric bounds, explicit per-100g states, and zero prohibited health claims', () {
+    test('verifies scientific numeric bounds, corrected shrimp/beef USDA citations, and zero prohibited claims', () {
+      final Map<String, Food> byId = <String, Food>{
+        for (final Food f in foods) f.id: f,
+      };
+
+      // Explicit audit fixes required by T4.1-FOOD-02:
+      final Food shrimp = byId['food_shrimp']!;
+      expect(shrimp.dataSource, contains('#175179'));
+      expect(shrimp.dataSource, contains('#175180'));
+      expect(shrimp.dataSource, isNot(contains('#175181')));
+      expect(shrimp.stateByCode('raw').energyKcal, 85.0);
+      expect(shrimp.stateByCode('raw').proteinG, 20.1);
+      expect(shrimp.stateByCode('raw').fiberG, isNull);
+      expect(shrimp.stateByCode('cooked').energyKcal, 99.0);
+      expect(shrimp.stateByCode('cooked').proteinG, 24.0);
+
+      final Food beefTenderloin = byId['food_beef_tenderloin']!;
+      expect(beefTenderloin.dataSource, contains('#171767'));
+      expect(beefTenderloin.dataSource, contains('#170641'));
+      expect(beefTenderloin.dataSource, isNot(contains('#170208')));
+      expect(beefTenderloin.dataSource, isNot(contains('#170209')));
+      expect(beefTenderloin.stateByCode('raw').energyKcal, 139.0);
+      expect(beefTenderloin.stateByCode('raw').proteinG, 21.9);
+      expect(beefTenderloin.stateByCode('cooked').energyKcal, 198.0);
+      expect(beefTenderloin.stateByCode('cooked').proteinG, 30.7);
+
+      final Food broccoli = byId['food_broccoli']!;
+      expect(broccoli.dataSource, contains('#170379'));
+      expect(broccoli.dataSource, contains('#169967'));
+      expect(broccoli.dataSource, isNot(contains('#170380')));
+
       for (final Food food in foods) {
         expect(food.dataSource.trim(), isNotEmpty);
+        expect(food.dataSource, contains('USDA FoodData Central'));
         expect(food.dataVersion.trim(), isNotEmpty);
         expect(food.lastVerifiedDate, matches(RegExp(r'^\d{4}-\d{2}-\d{2}$')));
         expect(food.imageLicense.trim(), isNotEmpty);
@@ -185,7 +246,7 @@ void main() {
       }
     });
 
-    test('verifies imageAsset existence, valid WebP encoding, commercial-use licenses, and exact 30/50 coverage', () {
+    test('verifies 100/100 real WebP photos exist, map 1-to-1 to food IDs, and carry complete commercial licenses', () {
       final File placeholderFile = File(AppConstants.placeholderImagePath);
       expect(placeholderFile.existsSync(), isTrue);
       expect(_isValidWebpBytes(placeholderFile.readAsBytesSync()), isTrue);
@@ -201,62 +262,93 @@ void main() {
       ];
 
       final Set<String> referencedDedicatedPaths = <String>{};
+      final Set<String> seenSourceUrls = <String>{};
       int dedicatedCount = 0;
-      int placeholderCount = 0;
 
       for (final Food food in foods) {
         expect(food.imageAsset, food.imagePath);
+        expect(
+          food.hasDedicatedPhoto,
+          isTrue,
+          reason: 'All 100 foods must have dedicated real photography: ${food.id}',
+        );
+        expect(food.imageAsset, 'assets/images/foods/${food.id}.webp');
+        expect(
+          referencedDedicatedPaths.add(food.imageAsset),
+          isTrue,
+          reason: 'Image asset duplicated across foods: ${food.imageAsset}',
+        );
+
         final File assetFile = File(food.imageAsset);
         expect(
           assetFile.existsSync(),
           isTrue,
-          reason: 'Missing image asset for ${food.id}: ${food.imageAsset}',
+          reason: 'Missing WebP asset for ${food.id}: ${food.imageAsset}',
+        );
+        final List<int> bytes = assetFile.readAsBytesSync();
+        expect(
+          bytes.length,
+          greaterThan(1000),
+          reason: 'WebP asset suspiciously small: ${food.imageAsset}',
         );
         expect(
-          _isValidWebpBytes(assetFile.readAsBytesSync()),
+          _isValidWebpBytes(bytes),
           isTrue,
           reason: 'Asset is not a valid WebP file: ${food.imageAsset}',
         );
 
-        if (food.hasDedicatedPhoto) {
-          dedicatedCount++;
-          expect(food.imageAsset, 'assets/images/foods/${food.id}.webp');
+        final String license = food.imageLicense;
+        expect(
+          license.contains('CC0') ||
+              license.contains('Public domain') ||
+              license.contains('Public Domain') ||
+              license.contains('CC BY'),
+          isTrue,
+          reason: 'Photo must carry CC0 / Public domain / CC BY license: ${food.id} -> $license',
+        );
+        expect(
+          license.contains('许可链接：http://') || license.contains('许可链接：https://'),
+          isTrue,
+          reason: 'Photo must include license URL: ${food.id} -> $license',
+        );
+        expect(
+          license.contains('作者：'),
+          isTrue,
+          reason: 'Photo must include author attribution: ${food.id}',
+        );
+        expect(
+          license.contains('来源：'),
+          isTrue,
+          reason: 'Photo must include source attribution: ${food.id}',
+        );
+
+        final Iterable<RegExpMatch> urls = RegExp(r'https?://\S+').allMatches(license);
+        expect(
+          urls.length,
+          greaterThanOrEqualTo(2),
+          reason: 'Photo license must include both license URL and source page URL: ${food.id}',
+        );
+        final String sourceUrl = urls.last.group(0)!;
+        expect(
+          seenSourceUrls.add(sourceUrl),
+          isTrue,
+          reason: 'Duplicate source image URL across different foods: ${food.id} -> $sourceUrl',
+        );
+
+        for (final String forbidden in forbiddenLicenseTokens) {
           expect(
-            referencedDedicatedPaths.add(food.imageAsset),
-            isTrue,
-            reason: 'Dedicated image asset must not be duplicated across foods: ${food.imageAsset}',
+            license.toUpperCase().contains(forbidden.toUpperCase()),
+            isFalse,
+            reason: '${food.id} license contains forbidden token "$forbidden": $license',
           );
-          final String license = food.imageLicense;
-          expect(
-            license.contains('CC0') ||
-                license.contains('Public domain') ||
-                license.contains('Public Domain') ||
-                license.contains('CC BY'),
-            isTrue,
-            reason: 'Dedicated photo must carry permissive commercial license: ${food.id} -> $license',
-          );
-          expect(
-            license.contains('http://') || license.contains('https://'),
-            isTrue,
-            reason: 'Dedicated photo license must include traceable source URL: ${food.id}',
-          );
-          for (final String forbidden in forbiddenLicenseTokens) {
-            expect(
-              license.toUpperCase().contains(forbidden.toUpperCase()),
-              isFalse,
-              reason: '${food.id} license contains forbidden token "$forbidden": $license',
-            );
-          }
-        } else {
-          placeholderCount++;
-          expect(food.imageAsset, AppConstants.placeholderImagePath);
         }
+
+        dedicatedCount++;
       }
 
-      expect(dedicatedCount, 30);
-      expect(placeholderCount, 20);
+      expect(dedicatedCount, 100);
 
-      // Ensure there are zero orphaned/unreferenced files in assets/images/foods/.
+      // Ensure zero orphaned or unreferenced files in assets/images/foods/.
       final Directory foodsImageDir = Directory('assets/images/foods');
       expect(foodsImageDir.existsSync(), isTrue);
       final List<String> diskFiles = foodsImageDir
@@ -264,11 +356,29 @@ void main() {
           .whereType<File>()
           .map((File f) => f.path.replaceAll('\\', '/'))
           .toList(growable: false);
+      expect(diskFiles.length, 100);
       expect(diskFiles.toSet(), referencedDedicatedPaths);
+
+      // Verify docs/DATA_SOURCES.md registers all 100 food IDs and WebP paths.
+      final File dataSourcesDoc = File('docs/DATA_SOURCES.md');
+      expect(dataSourcesDoc.existsSync(), isTrue);
+      final String docText = dataSourcesDoc.readAsStringSync();
+      for (final Food food in foods) {
+        expect(
+          docText,
+          contains(food.id),
+          reason: 'docs/DATA_SOURCES.md missing food ID ${food.id}',
+        );
+        expect(
+          docText,
+          contains(food.imageAsset),
+          reason: 'docs/DATA_SOURCES.md missing image path ${food.imageAsset}',
+        );
+      }
     });
   });
 
-  group('Stage A 500-food master catalog (docs/catalog/food_catalog_500.json) [T4.1-FOOD-01]', () {
+  group('500-food master catalog alignment (docs/catalog/food_catalog_500.json) [T4.1-FOOD-02]', () {
     late Map<String, dynamic> catalog;
     late List<Map<String, dynamic>> items;
     late Set<String> activeSeedIds;
@@ -317,11 +427,11 @@ void main() {
           .toSet();
     });
 
-    test('contains exactly 500 unique single foods matching all 8 category quotas with zero recipes', () {
-      expect(catalog['taskId'], 'T4.1-FOOD-01');
+    test('retains 500 unique single foods with exact quotas and zero recipes', () {
+      expect(catalog['taskId'], 'T4.1-FOOD-02');
       expect(catalog['totalTargetCount'], 500);
-      expect(catalog['verifiedActiveCount'], 50);
-      expect(catalog['pendingVerificationCount'], 450);
+      expect(catalog['verifiedActiveCount'], 100);
+      expect(catalog['pendingVerificationCount'], 400);
       expect(items.length, 500);
 
       final Set<String> seenIds = <String>{};
@@ -366,7 +476,7 @@ void main() {
       expect(categoryCounts, target500Quotas);
     });
 
-    test('aligns verified Stage B items 1-to-1 with active seed and keeps 450 pending items free of fabricated nutrition', () {
+    test('aligns 100 verified items 1-to-1 with active seed and keeps 400 pending items unimported & non-fabricated', () {
       final List<Map<String, dynamic>> verifiedItems = items
           .where((Map<String, dynamic> e) => e['verificationStatus'] == 'verified')
           .toList(growable: false);
@@ -377,8 +487,8 @@ void main() {
           )
           .toList(growable: false);
 
-      expect(verifiedItems.length, 50);
-      expect(pendingItems.length, 450);
+      expect(verifiedItems.length, 100);
+      expect(pendingItems.length, 400);
       expect(
         verifiedItems.map((Map<String, dynamic> e) => e['id'] as String).toSet(),
         activeSeedIds,
@@ -387,13 +497,7 @@ void main() {
       final int verifiedPhotos = verifiedItems
           .where((Map<String, dynamic> e) => e['imageStatus'] == 'verified_photo')
           .length;
-      final int placeholderPending = verifiedItems
-          .where(
-            (Map<String, dynamic> e) => e['imageStatus'] == 'placeholder_pending',
-          )
-          .length;
-      expect(verifiedPhotos, 30);
-      expect(placeholderPending, 20);
+      expect(verifiedPhotos, 100);
 
       for (final Map<String, dynamic> pending in pendingItems) {
         expect(pending['imageStatus'], 'pending');

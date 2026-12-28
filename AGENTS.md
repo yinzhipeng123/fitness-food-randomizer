@@ -31,7 +31,7 @@
 | [docs/DATA_SCHEMA.md](docs/DATA_SCHEMA.md) | SQLite 表结构、JSON 种子结构与生熟状态模型 |
 | [docs/NUTRITION_RULES.md](docs/NUTRITION_RULES.md) | 个性化参考食用量规则引擎、公式、边界与免责声明 |
 | [docs/DATA_SOURCES.md](docs/DATA_SOURCES.md) | 营养数据权威来源、食材匹配记录、图片许可登记表 |
-| [docs/FOOD_CATALOG_500.md](docs/FOOD_CATALOG_500.md) | 500 种健康单食材规划清单、8 大分类配额与分批核验规范（`T4.1-FOOD-01`） |
+| [docs/FOOD_CATALOG_500.md](docs/FOOD_CATALOG_500.md) | 500 种健康单食材规划清单、8 大分类配额与分批核验规范（`T4.1-FOOD-01` / `T4.1-FOOD-02`） |
 | [docs/DECISIONS.md](docs/DECISIONS.md) | 重要架构与产品决策记录（ADR） |
 | [docs/IAP_GUIDE.md](docs/IAP_GUIDE.md) | 7 天试用与 Apple StoreKit 永久买断接入方案、Guideline 3.1.1 合规分析与 App Store Connect 清单（`T3.6-IAP-01`） |
 | [docs/ACCEPTANCE.md](docs/ACCEPTANCE.md) | 验收清单、静态分析/测试/云端构建/真机验证状态 |
@@ -56,7 +56,7 @@ assets/
 
 1. **禁止重复实现**：动工前先阅读 `docs/AI_HANDOFF.md` 与 `docs/tasks.md`，确认现状。
 2. **目录与敏感文件红线**：仅在 `C:\PycharmProjects\fitness_food_randomizer` 内开发；严禁向 Git 提交 `.p12`、`.p8`、`.mobileprovision`、`.cer`、`.key`、API Key 或其他敏感凭据。
-3. **数据扩充纪律**（Phase 4）：食材扩充必须按 `20 -> 100 -> 200 -> 300 -> 400` 分批执行，每批均须完成去重、单位核验、生熟状态核验、来源登记、文案合规审核与图片许可检查。生重和熟重属于同一食材的不同营养状态，不得拆分占用食材计数。
+3. **数据扩充纪律**（Phase 4）：食材扩充按分批核验推进（已完成 `20 -> 50 -> 100`，后续按需向 `200 -> 300 -> 500` 推进），每批均须完成去重、单位核验、生熟状态核验、来源登记、文案合规审核与图片逐图视觉与版权许可检查（仅限 `CC0` / `Public Domain` / `CC BY`）。生重和熟重属于同一食材的不同营养状态，不得拆分占用食材计数；升级种子库严禁删库重装或使用 `INSERT OR REPLACE` 触发外键级联删除收藏与历史。
 4. **每次阶段结束必须执行**：
    - 在 `C:\PycharmProjects\fitness_food_randomizer` 运行 `flutter analyze` 与 `flutter test` 并记录真实结果。
    - 如当前环境无法编译 iOS/真机，必须如实记录为「未执行」，**禁止声称真机验收通过**。

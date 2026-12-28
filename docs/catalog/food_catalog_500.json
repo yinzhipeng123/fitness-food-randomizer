@@ -1,10 +1,10 @@
 {
-  "taskId": "T4.1-FOOD-01",
+  "taskId": "T4.1-FOOD-02",
   "catalogVersion": "1.0.0-master500",
-  "lastUpdated": "2026-12-27",
+  "lastUpdated": "2026-12-28",
   "totalTargetCount": 500,
-  "verifiedActiveCount": 50,
-  "pendingVerificationCount": 450,
+  "verifiedActiveCount": 100,
+  "pendingVerificationCount": 400,
   "categoryQuotas": {
     "meat_poultry": {
       "nameZh": "肉禽与蛋类",
@@ -119,10 +119,11 @@
       "processingType": "single_whole_ingredient",
       "plannedBatch": "stage_b_50",
       "verificationStatus": "verified",
-      "imageStatus": "placeholder_pending",
+      "imageStatus": "verified_photo",
       "nutritionSourceTarget": "USDA FoodData Central (SR Legacy / Foundation Foods) + 中国食物成分表",
       "imageLicensePolicy": "Wikimedia Commons CC0 / Public Domain / CC BY (no NC/ND/SA) or original licensed WebP",
-      "imageAsset": "assets/images/placeholder_food.webp"
+      "imageAsset": "assets/images/foods/food_chicken_thigh.webp",
+      "imageLicense": "CC BY 3.0"
     },
     {
       "id": "food_pork_tenderloin",
@@ -137,10 +138,11 @@
       "processingType": "single_whole_ingredient",
       "plannedBatch": "stage_b_50",
       "verificationStatus": "verified",
-      "imageStatus": "placeholder_pending",
+      "imageStatus": "verified_photo",
       "nutritionSourceTarget": "USDA FoodData Central (SR Legacy / Foundation Foods) + 中国食物成分表",
       "imageLicensePolicy": "Wikimedia Commons CC0 / Public Domain / CC BY (no NC/ND/SA) or original licensed WebP",
-      "imageAsset": "assets/images/placeholder_food.webp"
+      "imageAsset": "assets/images/foods/food_pork_tenderloin.webp",
+      "imageLicense": "Public domain"
     },
     {
       "id": "food_turkey_breast",
@@ -155,10 +157,11 @@
       "processingType": "single_whole_ingredient",
       "plannedBatch": "stage_b_50",
       "verificationStatus": "verified",
-      "imageStatus": "placeholder_pending",
+      "imageStatus": "verified_photo",
       "nutritionSourceTarget": "USDA FoodData Central (SR Legacy / Foundation Foods) + 中国食物成分表",
       "imageLicensePolicy": "Wikimedia Commons CC0 / Public Domain / CC BY (no NC/ND/SA) or original licensed WebP",
-      "imageAsset": "assets/images/placeholder_food.webp"
+      "imageAsset": "assets/images/foods/food_turkey_breast.webp",
+      "imageLicense": "CC0"
     },
     {
       "id": "food_quail_egg",
@@ -254,11 +257,13 @@
       "primaryCategoryId": "meat_poultry",
       "categoryNameZh": "肉禽与蛋类",
       "processingType": "single_whole_ingredient",
-      "plannedBatch": "stage_c_batch1_150",
-      "verificationStatus": "pending_verification",
-      "imageStatus": "pending",
+      "plannedBatch": "stage_b2_100",
+      "verificationStatus": "verified",
+      "imageStatus": "verified_photo",
       "nutritionSourceTarget": "USDA FoodData Central (SR Legacy / Foundation Foods) + 中国食物成分表",
-      "imageLicensePolicy": "Wikimedia Commons CC0 / Public Domain / CC BY (no NC/ND/SA) or original licensed WebP"
+      "imageLicensePolicy": "Wikimedia Commons CC0 / Public Domain / CC BY (no NC/ND/SA) or original licensed WebP",
+      "imageAsset": "assets/images/foods/food_chicken_liver.webp",
+      "imageLicense": "CC BY 4.0"
     },
     {
       "id": "food_chicken_feet",
@@ -351,11 +356,13 @@
       "primaryCategoryId": "meat_poultry",
       "categoryNameZh": "肉禽与蛋类",
       "processingType": "single_whole_ingredient",
-      "plannedBatch": "stage_c_batch1_150",
-      "verificationStatus": "pending_verification",
-      "imageStatus": "pending",
+      "plannedBatch": "stage_b2_100",
+      "verificationStatus": "verified",
+      "imageStatus": "verified_photo",
       "nutritionSourceTarget": "USDA FoodData Central (SR Legacy / Foundation Foods) + 中国食物成分表",
-      "imageLicensePolicy": "Wikimedia Commons CC0 / Public Domain / CC BY (no NC/ND/SA) or original licensed WebP"
+      "imageLicensePolicy": "Wikimedia Commons CC0 / Public Domain / CC BY (no NC/ND/SA) or original licensed WebP",
+      "imageAsset": "assets/images/foods/food_duck_breast.webp",
+      "imageLicense": "Public domain"
     },
     {
       "id": "food_duck_leg",
@@ -576,11 +583,13 @@
       "primaryCategoryId": "meat_poultry",
       "categoryNameZh": "肉禽与蛋类",
       "processingType": "single_whole_ingredient",
-      "plannedBatch": "stage_c_batch2_300",
-      "verificationStatus": "pending_verification",
-      "imageStatus": "pending",
+      "plannedBatch": "stage_b2_100",
+      "verificationStatus": "verified",
+      "imageStatus": "verified_photo",
       "nutritionSourceTarget": "USDA FoodData Central (SR Legacy / Foundation Foods) + 中国食物成分表",
-      "imageLicensePolicy": "Wikimedia Commons CC0 / Public Domain / CC BY (no NC/ND/SA) or original licensed WebP"
+      "imageLicensePolicy": "Wikimedia Commons CC0 / Public Domain / CC BY (no NC/ND/SA) or original licensed WebP",
+      "imageAsset": "assets/images/foods/food_beef_shank.webp",
+      "imageLicense": "CC BY 2.0"
     },
     {
       "id": "food_beef_chuck",
@@ -609,11 +618,13 @@
       "primaryCategoryId": "meat_poultry",
       "categoryNameZh": "肉禽与蛋类",
       "processingType": "single_whole_ingredient",
-      "plannedBatch": "stage_c_batch2_300",
-      "verificationStatus": "pending_verification",
-      "imageStatus": "pending",
+      "plannedBatch": "stage_b2_100",
+      "verificationStatus": "verified",
+      "imageStatus": "verified_photo",
       "nutritionSourceTarget": "USDA FoodData Central (SR Legacy / Foundation Foods) + 中国食物成分表",
-      "imageLicensePolicy": "Wikimedia Commons CC0 / Public Domain / CC BY (no NC/ND/SA) or original licensed WebP"
+      "imageLicensePolicy": "Wikimedia Commons CC0 / Public Domain / CC BY (no NC/ND/SA) or original licensed WebP",
+      "imageAsset": "assets/images/foods/food_beef_sirloin.webp",
+      "imageLicense": "CC BY 2.0"
     },
     {
       "id": "food_beef_round",
@@ -981,11 +992,13 @@
       "primaryCategoryId": "meat_poultry",
       "categoryNameZh": "肉禽与蛋类",
       "processingType": "single_whole_ingredient",
-      "plannedBatch": "stage_c_batch3_500",
-      "verificationStatus": "pending_verification",
-      "imageStatus": "pending",
+      "plannedBatch": "stage_b2_100",
+      "verificationStatus": "verified",
+      "imageStatus": "verified_photo",
       "nutritionSourceTarget": "USDA FoodData Central (SR Legacy / Foundation Foods) + 中国食物成分表",
-      "imageLicensePolicy": "Wikimedia Commons CC0 / Public Domain / CC BY (no NC/ND/SA) or original licensed WebP"
+      "imageLicensePolicy": "Wikimedia Commons CC0 / Public Domain / CC BY (no NC/ND/SA) or original licensed WebP",
+      "imageAsset": "assets/images/foods/food_lamb_leg_lean.webp",
+      "imageLicense": "CC0"
     },
     {
       "id": "food_lamb_shoulder",
@@ -1078,11 +1091,13 @@
       "primaryCategoryId": "meat_poultry",
       "categoryNameZh": "肉禽与蛋类",
       "processingType": "single_whole_ingredient",
-      "plannedBatch": "stage_c_batch3_500",
-      "verificationStatus": "pending_verification",
-      "imageStatus": "pending",
+      "plannedBatch": "stage_b2_100",
+      "verificationStatus": "verified",
+      "imageStatus": "verified_photo",
       "nutritionSourceTarget": "USDA FoodData Central (SR Legacy / Foundation Foods) + 中国食物成分表",
-      "imageLicensePolicy": "Wikimedia Commons CC0 / Public Domain / CC BY (no NC/ND/SA) or original licensed WebP"
+      "imageLicensePolicy": "Wikimedia Commons CC0 / Public Domain / CC BY (no NC/ND/SA) or original licensed WebP",
+      "imageAsset": "assets/images/foods/food_duck_egg.webp",
+      "imageLicense": "CC0"
     },
     {
       "id": "food_goose_egg",
@@ -1168,10 +1183,11 @@
       "processingType": "single_whole_ingredient",
       "plannedBatch": "stage_b_50",
       "verificationStatus": "verified",
-      "imageStatus": "placeholder_pending",
+      "imageStatus": "verified_photo",
       "nutritionSourceTarget": "USDA FoodData Central (SR Legacy / Foundation Foods) + 中国食物成分表",
       "imageLicensePolicy": "Wikimedia Commons CC0 / Public Domain / CC BY (no NC/ND/SA) or original licensed WebP",
-      "imageAsset": "assets/images/placeholder_food.webp"
+      "imageAsset": "assets/images/foods/food_cod.webp",
+      "imageLicense": "CC0"
     },
     {
       "id": "food_tuna",
@@ -1186,10 +1202,11 @@
       "processingType": "single_whole_ingredient",
       "plannedBatch": "stage_b_50",
       "verificationStatus": "verified",
-      "imageStatus": "placeholder_pending",
+      "imageStatus": "verified_photo",
       "nutritionSourceTarget": "USDA FoodData Central (SR Legacy / Foundation Foods) + 中国食物成分表",
       "imageLicensePolicy": "Wikimedia Commons CC0 / Public Domain / CC BY (no NC/ND/SA) or original licensed WebP",
-      "imageAsset": "assets/images/placeholder_food.webp"
+      "imageAsset": "assets/images/foods/food_tuna.webp",
+      "imageLicense": "CC0"
     },
     {
       "id": "food_sea_bass",
@@ -1223,10 +1240,11 @@
       "processingType": "single_whole_ingredient",
       "plannedBatch": "stage_b_50",
       "verificationStatus": "verified",
-      "imageStatus": "placeholder_pending",
+      "imageStatus": "verified_photo",
       "nutritionSourceTarget": "USDA FoodData Central (SR Legacy / Foundation Foods) + 中国食物成分表",
       "imageLicensePolicy": "Wikimedia Commons CC0 / Public Domain / CC BY (no NC/ND/SA) or original licensed WebP",
-      "imageAsset": "assets/images/placeholder_food.webp"
+      "imageAsset": "assets/images/foods/food_scallop.webp",
+      "imageLicense": "CC BY 2.0"
     },
     {
       "id": "food_mackerel",
@@ -1239,11 +1257,13 @@
       "primaryCategoryId": "seafood",
       "categoryNameZh": "鱼虾海鲜",
       "processingType": "single_whole_ingredient",
-      "plannedBatch": "stage_c_batch1_150",
-      "verificationStatus": "pending_verification",
-      "imageStatus": "pending",
+      "plannedBatch": "stage_b2_100",
+      "verificationStatus": "verified",
+      "imageStatus": "verified_photo",
       "nutritionSourceTarget": "USDA FoodData Central (SR Legacy / Foundation Foods) + 中国食物成分表",
-      "imageLicensePolicy": "Wikimedia Commons CC0 / Public Domain / CC BY (no NC/ND/SA) or original licensed WebP"
+      "imageLicensePolicy": "Wikimedia Commons CC0 / Public Domain / CC BY (no NC/ND/SA) or original licensed WebP",
+      "imageAsset": "assets/images/foods/food_mackerel.webp",
+      "imageLicense": "CC0"
     },
     {
       "id": "food_pacific_saury",
@@ -1271,11 +1291,13 @@
       "primaryCategoryId": "seafood",
       "categoryNameZh": "鱼虾海鲜",
       "processingType": "single_whole_ingredient",
-      "plannedBatch": "stage_c_batch1_150",
-      "verificationStatus": "pending_verification",
-      "imageStatus": "pending",
+      "plannedBatch": "stage_b2_100",
+      "verificationStatus": "verified",
+      "imageStatus": "verified_photo",
       "nutritionSourceTarget": "USDA FoodData Central (SR Legacy / Foundation Foods) + 中国食物成分表",
-      "imageLicensePolicy": "Wikimedia Commons CC0 / Public Domain / CC BY (no NC/ND/SA) or original licensed WebP"
+      "imageLicensePolicy": "Wikimedia Commons CC0 / Public Domain / CC BY (no NC/ND/SA) or original licensed WebP",
+      "imageAsset": "assets/images/foods/food_sardine.webp",
+      "imageLicense": "CC0"
     },
     {
       "id": "food_sablefish",
@@ -1531,11 +1553,13 @@
       "primaryCategoryId": "seafood",
       "categoryNameZh": "鱼虾海鲜",
       "processingType": "single_whole_ingredient",
-      "plannedBatch": "stage_c_batch2_300",
-      "verificationStatus": "pending_verification",
-      "imageStatus": "pending",
+      "plannedBatch": "stage_b2_100",
+      "verificationStatus": "verified",
+      "imageStatus": "verified_photo",
       "nutritionSourceTarget": "USDA FoodData Central (SR Legacy / Foundation Foods) + 中国食物成分表",
-      "imageLicensePolicy": "Wikimedia Commons CC0 / Public Domain / CC BY (no NC/ND/SA) or original licensed WebP"
+      "imageLicensePolicy": "Wikimedia Commons CC0 / Public Domain / CC BY (no NC/ND/SA) or original licensed WebP",
+      "imageAsset": "assets/images/foods/food_rainbow_trout.webp",
+      "imageLicense": "Public domain"
     },
     {
       "id": "food_pollock",
@@ -1919,11 +1943,13 @@
       "primaryCategoryId": "seafood",
       "categoryNameZh": "鱼虾海鲜",
       "processingType": "single_whole_ingredient",
-      "plannedBatch": "stage_c_batch3_500",
-      "verificationStatus": "pending_verification",
-      "imageStatus": "pending",
+      "plannedBatch": "stage_b2_100",
+      "verificationStatus": "verified",
+      "imageStatus": "verified_photo",
       "nutritionSourceTarget": "USDA FoodData Central (SR Legacy / Foundation Foods) + 中国食物成分表",
-      "imageLicensePolicy": "Wikimedia Commons CC0 / Public Domain / CC BY (no NC/ND/SA) or original licensed WebP"
+      "imageLicensePolicy": "Wikimedia Commons CC0 / Public Domain / CC BY (no NC/ND/SA) or original licensed WebP",
+      "imageAsset": "assets/images/foods/food_oyster.webp",
+      "imageLicense": "CC0"
     },
     {
       "id": "food_mussel",
@@ -1936,11 +1962,13 @@
       "primaryCategoryId": "seafood",
       "categoryNameZh": "鱼虾海鲜",
       "processingType": "single_whole_ingredient",
-      "plannedBatch": "stage_c_batch3_500",
-      "verificationStatus": "pending_verification",
-      "imageStatus": "pending",
+      "plannedBatch": "stage_b2_100",
+      "verificationStatus": "verified",
+      "imageStatus": "verified_photo",
       "nutritionSourceTarget": "USDA FoodData Central (SR Legacy / Foundation Foods) + 中国食物成分表",
-      "imageLicensePolicy": "Wikimedia Commons CC0 / Public Domain / CC BY (no NC/ND/SA) or original licensed WebP"
+      "imageLicensePolicy": "Wikimedia Commons CC0 / Public Domain / CC BY (no NC/ND/SA) or original licensed WebP",
+      "imageAsset": "assets/images/foods/food_mussel.webp",
+      "imageLicense": "Public domain"
     },
     {
       "id": "food_manila_clam",
@@ -2050,11 +2078,13 @@
       "primaryCategoryId": "seafood",
       "categoryNameZh": "鱼虾海鲜",
       "processingType": "single_whole_ingredient",
-      "plannedBatch": "stage_c_batch3_500",
-      "verificationStatus": "pending_verification",
-      "imageStatus": "pending",
+      "plannedBatch": "stage_b2_100",
+      "verificationStatus": "verified",
+      "imageStatus": "verified_photo",
       "nutritionSourceTarget": "USDA FoodData Central (SR Legacy / Foundation Foods) + 中国食物成分表",
-      "imageLicensePolicy": "Wikimedia Commons CC0 / Public Domain / CC BY (no NC/ND/SA) or original licensed WebP"
+      "imageLicensePolicy": "Wikimedia Commons CC0 / Public Domain / CC BY (no NC/ND/SA) or original licensed WebP",
+      "imageAsset": "assets/images/foods/food_squid.webp",
+      "imageLicense": "Public domain"
     },
     {
       "id": "food_cuttlefish",
@@ -2138,10 +2168,11 @@
       "processingType": "single_whole_ingredient",
       "plannedBatch": "stage_b_50",
       "verificationStatus": "verified",
-      "imageStatus": "placeholder_pending",
+      "imageStatus": "verified_photo",
       "nutritionSourceTarget": "USDA FoodData Central (SR Legacy / Foundation Foods) + 中国食物成分表",
       "imageLicensePolicy": "Wikimedia Commons CC0 / Public Domain / CC BY (no NC/ND/SA) or original licensed WebP",
-      "imageAsset": "assets/images/placeholder_food.webp"
+      "imageAsset": "assets/images/foods/food_spinach.webp",
+      "imageLicense": "Public domain"
     },
     {
       "id": "food_shiitake",
@@ -2267,10 +2298,11 @@
       "processingType": "single_whole_ingredient",
       "plannedBatch": "stage_b_50",
       "verificationStatus": "verified",
-      "imageStatus": "placeholder_pending",
+      "imageStatus": "verified_photo",
       "nutritionSourceTarget": "USDA FoodData Central (SR Legacy / Foundation Foods) + 中国食物成分表",
       "imageLicensePolicy": "Wikimedia Commons CC0 / Public Domain / CC BY (no NC/ND/SA) or original licensed WebP",
-      "imageAsset": "assets/images/placeholder_food.webp"
+      "imageAsset": "assets/images/foods/food_purple_cabbage.webp",
+      "imageLicense": "CC0"
     },
     {
       "id": "food_white_button_mushroom",
@@ -2285,10 +2317,11 @@
       "processingType": "single_whole_ingredient",
       "plannedBatch": "stage_b_50",
       "verificationStatus": "verified",
-      "imageStatus": "placeholder_pending",
+      "imageStatus": "verified_photo",
       "nutritionSourceTarget": "USDA FoodData Central (SR Legacy / Foundation Foods) + 中国食物成分表",
       "imageLicensePolicy": "Wikimedia Commons CC0 / Public Domain / CC BY (no NC/ND/SA) or original licensed WebP",
-      "imageAsset": "assets/images/placeholder_food.webp"
+      "imageAsset": "assets/images/foods/food_white_button_mushroom.webp",
+      "imageLicense": "CC0"
     },
     {
       "id": "food_okra",
@@ -2320,11 +2353,13 @@
       "primaryCategoryId": "vegetable",
       "categoryNameZh": "蔬菜菌菇",
       "processingType": "single_whole_ingredient",
-      "plannedBatch": "stage_c_batch1_150",
-      "verificationStatus": "pending_verification",
-      "imageStatus": "pending",
+      "plannedBatch": "stage_b2_100",
+      "verificationStatus": "verified",
+      "imageStatus": "verified_photo",
       "nutritionSourceTarget": "USDA FoodData Central (SR Legacy / Foundation Foods) + 中国食物成分表",
-      "imageLicensePolicy": "Wikimedia Commons CC0 / Public Domain / CC BY (no NC/ND/SA) or original licensed WebP"
+      "imageLicensePolicy": "Wikimedia Commons CC0 / Public Domain / CC BY (no NC/ND/SA) or original licensed WebP",
+      "imageAsset": "assets/images/foods/food_cauliflower.webp",
+      "imageLicense": "Public domain"
     },
     {
       "id": "food_green_cabbage",
@@ -2337,11 +2372,13 @@
       "primaryCategoryId": "vegetable",
       "categoryNameZh": "蔬菜菌菇",
       "processingType": "single_whole_ingredient",
-      "plannedBatch": "stage_c_batch1_150",
-      "verificationStatus": "pending_verification",
-      "imageStatus": "pending",
+      "plannedBatch": "stage_b2_100",
+      "verificationStatus": "verified",
+      "imageStatus": "verified_photo",
       "nutritionSourceTarget": "USDA FoodData Central (SR Legacy / Foundation Foods) + 中国食物成分表",
-      "imageLicensePolicy": "Wikimedia Commons CC0 / Public Domain / CC BY (no NC/ND/SA) or original licensed WebP"
+      "imageLicensePolicy": "Wikimedia Commons CC0 / Public Domain / CC BY (no NC/ND/SA) or original licensed WebP",
+      "imageAsset": "assets/images/foods/food_green_cabbage.webp",
+      "imageLicense": "CC0"
     },
     {
       "id": "food_napa_cabbage",
@@ -2370,11 +2407,13 @@
       "primaryCategoryId": "vegetable",
       "categoryNameZh": "蔬菜菌菇",
       "processingType": "single_whole_ingredient",
-      "plannedBatch": "stage_c_batch1_150",
-      "verificationStatus": "pending_verification",
-      "imageStatus": "pending",
+      "plannedBatch": "stage_b2_100",
+      "verificationStatus": "verified",
+      "imageStatus": "verified_photo",
       "nutritionSourceTarget": "USDA FoodData Central (SR Legacy / Foundation Foods) + 中国食物成分表",
-      "imageLicensePolicy": "Wikimedia Commons CC0 / Public Domain / CC BY (no NC/ND/SA) or original licensed WebP"
+      "imageLicensePolicy": "Wikimedia Commons CC0 / Public Domain / CC BY (no NC/ND/SA) or original licensed WebP",
+      "imageAsset": "assets/images/foods/food_baby_bok_choy.webp",
+      "imageLicense": "Public domain"
     },
     {
       "id": "food_baby_napa",
@@ -2450,11 +2489,13 @@
       "primaryCategoryId": "vegetable",
       "categoryNameZh": "蔬菜菌菇",
       "processingType": "single_whole_ingredient",
-      "plannedBatch": "stage_c_batch1_150",
-      "verificationStatus": "pending_verification",
-      "imageStatus": "pending",
+      "plannedBatch": "stage_b2_100",
+      "verificationStatus": "verified",
+      "imageStatus": "verified_photo",
       "nutritionSourceTarget": "USDA FoodData Central (SR Legacy / Foundation Foods) + 中国食物成分表",
-      "imageLicensePolicy": "Wikimedia Commons CC0 / Public Domain / CC BY (no NC/ND/SA) or original licensed WebP"
+      "imageLicensePolicy": "Wikimedia Commons CC0 / Public Domain / CC BY (no NC/ND/SA) or original licensed WebP",
+      "imageAsset": "assets/images/foods/food_brussels_sprouts.webp",
+      "imageLicense": "CC BY 4.0"
     },
     {
       "id": "food_garland_chrysanthemum",
@@ -2563,11 +2604,13 @@
       "primaryCategoryId": "vegetable",
       "categoryNameZh": "蔬菜菌菇",
       "processingType": "single_whole_ingredient",
-      "plannedBatch": "stage_c_batch1_150",
-      "verificationStatus": "pending_verification",
-      "imageStatus": "pending",
+      "plannedBatch": "stage_b2_100",
+      "verificationStatus": "verified",
+      "imageStatus": "verified_photo",
       "nutritionSourceTarget": "USDA FoodData Central (SR Legacy / Foundation Foods) + 中国食物成分表",
-      "imageLicensePolicy": "Wikimedia Commons CC0 / Public Domain / CC BY (no NC/ND/SA) or original licensed WebP"
+      "imageLicensePolicy": "Wikimedia Commons CC0 / Public Domain / CC BY (no NC/ND/SA) or original licensed WebP",
+      "imageAsset": "assets/images/foods/food_celery.webp",
+      "imageLicense": "CC0"
     },
     {
       "id": "food_chinese_celery",
@@ -2871,11 +2914,13 @@
       "primaryCategoryId": "vegetable",
       "categoryNameZh": "蔬菜菌菇",
       "processingType": "single_whole_ingredient",
-      "plannedBatch": "stage_c_batch2_300",
-      "verificationStatus": "pending_verification",
-      "imageStatus": "pending",
+      "plannedBatch": "stage_b2_100",
+      "verificationStatus": "verified",
+      "imageStatus": "verified_photo",
       "nutritionSourceTarget": "USDA FoodData Central (SR Legacy / Foundation Foods) + 中国食物成分表",
-      "imageLicensePolicy": "Wikimedia Commons CC0 / Public Domain / CC BY (no NC/ND/SA) or original licensed WebP"
+      "imageLicensePolicy": "Wikimedia Commons CC0 / Public Domain / CC BY (no NC/ND/SA) or original licensed WebP",
+      "imageAsset": "assets/images/foods/food_cherry_tomato.webp",
+      "imageLicense": "CC0"
     },
     {
       "id": "food_luffa",
@@ -2985,11 +3030,13 @@
       "primaryCategoryId": "vegetable",
       "categoryNameZh": "蔬菜菌菇",
       "processingType": "single_whole_ingredient",
-      "plannedBatch": "stage_c_batch2_300",
-      "verificationStatus": "pending_verification",
-      "imageStatus": "pending",
+      "plannedBatch": "stage_b2_100",
+      "verificationStatus": "verified",
+      "imageStatus": "verified_photo",
       "nutritionSourceTarget": "USDA FoodData Central (SR Legacy / Foundation Foods) + 中国食物成分表",
-      "imageLicensePolicy": "Wikimedia Commons CC0 / Public Domain / CC BY (no NC/ND/SA) or original licensed WebP"
+      "imageLicensePolicy": "Wikimedia Commons CC0 / Public Domain / CC BY (no NC/ND/SA) or original licensed WebP",
+      "imageAsset": "assets/images/foods/food_zucchini.webp",
+      "imageLicense": "Public domain"
     },
     {
       "id": "food_chayote",
@@ -3049,11 +3096,13 @@
       "primaryCategoryId": "vegetable",
       "categoryNameZh": "蔬菜菌菇",
       "processingType": "single_whole_ingredient",
-      "plannedBatch": "stage_c_batch2_300",
-      "verificationStatus": "pending_verification",
-      "imageStatus": "pending",
+      "plannedBatch": "stage_b2_100",
+      "verificationStatus": "verified",
+      "imageStatus": "verified_photo",
       "nutritionSourceTarget": "USDA FoodData Central (SR Legacy / Foundation Foods) + 中国食物成分表",
-      "imageLicensePolicy": "Wikimedia Commons CC0 / Public Domain / CC BY (no NC/ND/SA) or original licensed WebP"
+      "imageLicensePolicy": "Wikimedia Commons CC0 / Public Domain / CC BY (no NC/ND/SA) or original licensed WebP",
+      "imageAsset": "assets/images/foods/food_eggplant.webp",
+      "imageLicense": "CC0"
     },
     {
       "id": "food_green_bell_pepper",
@@ -3081,11 +3130,13 @@
       "primaryCategoryId": "vegetable",
       "categoryNameZh": "蔬菜菌菇",
       "processingType": "single_whole_ingredient",
-      "plannedBatch": "stage_c_batch2_300",
-      "verificationStatus": "pending_verification",
-      "imageStatus": "pending",
+      "plannedBatch": "stage_b2_100",
+      "verificationStatus": "verified",
+      "imageStatus": "verified_photo",
       "nutritionSourceTarget": "USDA FoodData Central (SR Legacy / Foundation Foods) + 中国食物成分表",
-      "imageLicensePolicy": "Wikimedia Commons CC0 / Public Domain / CC BY (no NC/ND/SA) or original licensed WebP"
+      "imageLicensePolicy": "Wikimedia Commons CC0 / Public Domain / CC BY (no NC/ND/SA) or original licensed WebP",
+      "imageAsset": "assets/images/foods/food_red_bell_pepper.webp",
+      "imageLicense": "CC0"
     },
     {
       "id": "food_yellow_bell_pepper",
@@ -3193,11 +3244,13 @@
       "primaryCategoryId": "vegetable",
       "categoryNameZh": "蔬菜菌菇",
       "processingType": "single_whole_ingredient",
-      "plannedBatch": "stage_c_batch2_300",
-      "verificationStatus": "pending_verification",
-      "imageStatus": "pending",
+      "plannedBatch": "stage_b2_100",
+      "verificationStatus": "verified",
+      "imageStatus": "verified_photo",
       "nutritionSourceTarget": "USDA FoodData Central (SR Legacy / Foundation Foods) + 中国食物成分表",
-      "imageLicensePolicy": "Wikimedia Commons CC0 / Public Domain / CC BY (no NC/ND/SA) or original licensed WebP"
+      "imageLicensePolicy": "Wikimedia Commons CC0 / Public Domain / CC BY (no NC/ND/SA) or original licensed WebP",
+      "imageAsset": "assets/images/foods/food_beetroot.webp",
+      "imageLicense": "CC0"
     },
     {
       "id": "food_lotus_root",
@@ -3457,11 +3510,13 @@
       "primaryCategoryId": "vegetable",
       "categoryNameZh": "蔬菜菌菇",
       "processingType": "single_whole_ingredient",
-      "plannedBatch": "stage_c_batch3_500",
-      "verificationStatus": "pending_verification",
-      "imageStatus": "pending",
+      "plannedBatch": "stage_b2_100",
+      "verificationStatus": "verified",
+      "imageStatus": "verified_photo",
       "nutritionSourceTarget": "USDA FoodData Central (SR Legacy / Foundation Foods) + 中国食物成分表",
-      "imageLicensePolicy": "Wikimedia Commons CC0 / Public Domain / CC BY (no NC/ND/SA) or original licensed WebP"
+      "imageLicensePolicy": "Wikimedia Commons CC0 / Public Domain / CC BY (no NC/ND/SA) or original licensed WebP",
+      "imageAsset": "assets/images/foods/food_green_beans.webp",
+      "imageLicense": "CC0"
     },
     {
       "id": "food_snow_peas",
@@ -3984,10 +4039,11 @@
       "processingType": "single_whole_ingredient",
       "plannedBatch": "stage_b_50",
       "verificationStatus": "verified",
-      "imageStatus": "placeholder_pending",
+      "imageStatus": "verified_photo",
       "nutritionSourceTarget": "USDA FoodData Central (SR Legacy / Foundation Foods) + 中国食物成分表",
       "imageLicensePolicy": "Wikimedia Commons CC0 / Public Domain / CC BY (no NC/ND/SA) or original licensed WebP",
-      "imageAsset": "assets/images/placeholder_food.webp"
+      "imageAsset": "assets/images/foods/food_avocado.webp",
+      "imageLicense": "CC0"
     },
     {
       "id": "food_banana",
@@ -4001,10 +4057,11 @@
       "processingType": "single_whole_ingredient",
       "plannedBatch": "stage_b_50",
       "verificationStatus": "verified",
-      "imageStatus": "placeholder_pending",
+      "imageStatus": "verified_photo",
       "nutritionSourceTarget": "USDA FoodData Central (SR Legacy / Foundation Foods) + 中国食物成分表",
       "imageLicensePolicy": "Wikimedia Commons CC0 / Public Domain / CC BY (no NC/ND/SA) or original licensed WebP",
-      "imageAsset": "assets/images/placeholder_food.webp"
+      "imageAsset": "assets/images/foods/food_banana.webp",
+      "imageLicense": "Public domain"
     },
     {
       "id": "food_apple",
@@ -4056,10 +4113,11 @@
       "processingType": "single_whole_ingredient",
       "plannedBatch": "stage_b_50",
       "verificationStatus": "verified",
-      "imageStatus": "placeholder_pending",
+      "imageStatus": "verified_photo",
       "nutritionSourceTarget": "USDA FoodData Central (SR Legacy / Foundation Foods) + 中国食物成分表",
       "imageLicensePolicy": "Wikimedia Commons CC0 / Public Domain / CC BY (no NC/ND/SA) or original licensed WebP",
-      "imageAsset": "assets/images/placeholder_food.webp"
+      "imageAsset": "assets/images/foods/food_grapefruit.webp",
+      "imageLicense": "Public domain"
     },
     {
       "id": "food_blackberry",
@@ -4071,11 +4129,13 @@
       "primaryCategoryId": "fruit",
       "categoryNameZh": "水果莓类",
       "processingType": "single_whole_ingredient",
-      "plannedBatch": "stage_c_batch1_150",
-      "verificationStatus": "pending_verification",
-      "imageStatus": "pending",
+      "plannedBatch": "stage_b2_100",
+      "verificationStatus": "verified",
+      "imageStatus": "verified_photo",
       "nutritionSourceTarget": "USDA FoodData Central (SR Legacy / Foundation Foods) + 中国食物成分表",
-      "imageLicensePolicy": "Wikimedia Commons CC0 / Public Domain / CC BY (no NC/ND/SA) or original licensed WebP"
+      "imageLicensePolicy": "Wikimedia Commons CC0 / Public Domain / CC BY (no NC/ND/SA) or original licensed WebP",
+      "imageAsset": "assets/images/foods/food_blackberry.webp",
+      "imageLicense": "Public domain"
     },
     {
       "id": "food_cranberry",
@@ -4249,11 +4309,13 @@
       "primaryCategoryId": "fruit",
       "categoryNameZh": "水果莓类",
       "processingType": "single_whole_ingredient",
-      "plannedBatch": "stage_c_batch1_150",
-      "verificationStatus": "pending_verification",
-      "imageStatus": "pending",
+      "plannedBatch": "stage_b2_100",
+      "verificationStatus": "verified",
+      "imageStatus": "verified_photo",
       "nutritionSourceTarget": "USDA FoodData Central (SR Legacy / Foundation Foods) + 中国食物成分表",
-      "imageLicensePolicy": "Wikimedia Commons CC0 / Public Domain / CC BY (no NC/ND/SA) or original licensed WebP"
+      "imageLicensePolicy": "Wikimedia Commons CC0 / Public Domain / CC BY (no NC/ND/SA) or original licensed WebP",
+      "imageAsset": "assets/images/foods/food_navel_orange.webp",
+      "imageLicense": "CC BY 2.0"
     },
     {
       "id": "food_blood_orange",
@@ -4331,11 +4393,13 @@
       "primaryCategoryId": "fruit",
       "categoryNameZh": "水果莓类",
       "processingType": "single_whole_ingredient",
-      "plannedBatch": "stage_c_batch1_150",
-      "verificationStatus": "pending_verification",
-      "imageStatus": "pending",
+      "plannedBatch": "stage_b2_100",
+      "verificationStatus": "verified",
+      "imageStatus": "verified_photo",
       "nutritionSourceTarget": "USDA FoodData Central (SR Legacy / Foundation Foods) + 中国食物成分表",
-      "imageLicensePolicy": "Wikimedia Commons CC0 / Public Domain / CC BY (no NC/ND/SA) or original licensed WebP"
+      "imageLicensePolicy": "Wikimedia Commons CC0 / Public Domain / CC BY (no NC/ND/SA) or original licensed WebP",
+      "imageAsset": "assets/images/foods/food_lemon.webp",
+      "imageLicense": "Public domain"
     },
     {
       "id": "food_lime",
@@ -4479,11 +4543,13 @@
       "primaryCategoryId": "fruit",
       "categoryNameZh": "水果莓类",
       "processingType": "single_whole_ingredient",
-      "plannedBatch": "stage_c_batch2_300",
-      "verificationStatus": "pending_verification",
-      "imageStatus": "pending",
+      "plannedBatch": "stage_b2_100",
+      "verificationStatus": "verified",
+      "imageStatus": "verified_photo",
       "nutritionSourceTarget": "USDA FoodData Central (SR Legacy / Foundation Foods) + 中国食物成分表",
-      "imageLicensePolicy": "Wikimedia Commons CC0 / Public Domain / CC BY (no NC/ND/SA) or original licensed WebP"
+      "imageLicensePolicy": "Wikimedia Commons CC0 / Public Domain / CC BY (no NC/ND/SA) or original licensed WebP",
+      "imageAsset": "assets/images/foods/food_peach.webp",
+      "imageLicense": "CC0"
     },
     {
       "id": "food_yellow_peach",
@@ -4592,11 +4658,13 @@
       "primaryCategoryId": "fruit",
       "categoryNameZh": "水果莓类",
       "processingType": "single_whole_ingredient",
-      "plannedBatch": "stage_c_batch2_300",
-      "verificationStatus": "pending_verification",
-      "imageStatus": "pending",
+      "plannedBatch": "stage_b2_100",
+      "verificationStatus": "verified",
+      "imageStatus": "verified_photo",
       "nutritionSourceTarget": "USDA FoodData Central (SR Legacy / Foundation Foods) + 中国食物成分表",
-      "imageLicensePolicy": "Wikimedia Commons CC0 / Public Domain / CC BY (no NC/ND/SA) or original licensed WebP"
+      "imageLicensePolicy": "Wikimedia Commons CC0 / Public Domain / CC BY (no NC/ND/SA) or original licensed WebP",
+      "imageAsset": "assets/images/foods/food_sweet_cherry.webp",
+      "imageLicense": "CC0"
     },
     {
       "id": "food_sour_cherry",
@@ -4690,11 +4758,13 @@
       "primaryCategoryId": "fruit",
       "categoryNameZh": "水果莓类",
       "processingType": "single_whole_ingredient",
-      "plannedBatch": "stage_c_batch2_300",
-      "verificationStatus": "pending_verification",
-      "imageStatus": "pending",
+      "plannedBatch": "stage_b2_100",
+      "verificationStatus": "verified",
+      "imageStatus": "verified_photo",
       "nutritionSourceTarget": "USDA FoodData Central (SR Legacy / Foundation Foods) + 中国食物成分表",
-      "imageLicensePolicy": "Wikimedia Commons CC0 / Public Domain / CC BY (no NC/ND/SA) or original licensed WebP"
+      "imageLicensePolicy": "Wikimedia Commons CC0 / Public Domain / CC BY (no NC/ND/SA) or original licensed WebP",
+      "imageAsset": "assets/images/foods/food_mango.webp",
+      "imageLicense": "CC0"
     },
     {
       "id": "food_pineapple",
@@ -4706,11 +4776,13 @@
       "primaryCategoryId": "fruit",
       "categoryNameZh": "水果莓类",
       "processingType": "single_whole_ingredient",
-      "plannedBatch": "stage_c_batch2_300",
-      "verificationStatus": "pending_verification",
-      "imageStatus": "pending",
+      "plannedBatch": "stage_b2_100",
+      "verificationStatus": "verified",
+      "imageStatus": "verified_photo",
       "nutritionSourceTarget": "USDA FoodData Central (SR Legacy / Foundation Foods) + 中国食物成分表",
-      "imageLicensePolicy": "Wikimedia Commons CC0 / Public Domain / CC BY (no NC/ND/SA) or original licensed WebP"
+      "imageLicensePolicy": "Wikimedia Commons CC0 / Public Domain / CC BY (no NC/ND/SA) or original licensed WebP",
+      "imageAsset": "assets/images/foods/food_pineapple.webp",
+      "imageLicense": "CC0"
     },
     {
       "id": "food_papaya",
@@ -4979,11 +5051,13 @@
       "primaryCategoryId": "fruit",
       "categoryNameZh": "水果莓类",
       "processingType": "single_whole_ingredient",
-      "plannedBatch": "stage_c_batch3_500",
-      "verificationStatus": "pending_verification",
-      "imageStatus": "pending",
+      "plannedBatch": "stage_b2_100",
+      "verificationStatus": "verified",
+      "imageStatus": "verified_photo",
       "nutritionSourceTarget": "USDA FoodData Central (SR Legacy / Foundation Foods) + 中国食物成分表",
-      "imageLicensePolicy": "Wikimedia Commons CC0 / Public Domain / CC BY (no NC/ND/SA) or original licensed WebP"
+      "imageLicensePolicy": "Wikimedia Commons CC0 / Public Domain / CC BY (no NC/ND/SA) or original licensed WebP",
+      "imageAsset": "assets/images/foods/food_pomegranate.webp",
+      "imageLicense": "CC0"
     },
     {
       "id": "food_persimmon",
@@ -5187,11 +5261,13 @@
       "primaryCategoryId": "fruit",
       "categoryNameZh": "水果莓类",
       "processingType": "single_whole_ingredient",
-      "plannedBatch": "stage_c_batch3_500",
-      "verificationStatus": "pending_verification",
-      "imageStatus": "pending",
+      "plannedBatch": "stage_b2_100",
+      "verificationStatus": "verified",
+      "imageStatus": "verified_photo",
       "nutritionSourceTarget": "USDA FoodData Central (SR Legacy / Foundation Foods) + 中国食物成分表",
-      "imageLicensePolicy": "Wikimedia Commons CC0 / Public Domain / CC BY (no NC/ND/SA) or original licensed WebP"
+      "imageLicensePolicy": "Wikimedia Commons CC0 / Public Domain / CC BY (no NC/ND/SA) or original licensed WebP",
+      "imageAsset": "assets/images/foods/food_watermelon.webp",
+      "imageLicense": "Public domain"
     },
     {
       "id": "food_cantaloupe",
@@ -5377,10 +5453,11 @@
       "processingType": "single_whole_ingredient",
       "plannedBatch": "stage_b_50",
       "verificationStatus": "verified",
-      "imageStatus": "placeholder_pending",
+      "imageStatus": "verified_photo",
       "nutritionSourceTarget": "USDA FoodData Central (SR Legacy / Foundation Foods) + 中国食物成分表",
       "imageLicensePolicy": "Wikimedia Commons CC0 / Public Domain / CC BY (no NC/ND/SA) or original licensed WebP",
-      "imageAsset": "assets/images/placeholder_food.webp"
+      "imageAsset": "assets/images/foods/food_quinoa.webp",
+      "imageLicense": "CC0"
     },
     {
       "id": "food_sweet_corn",
@@ -5546,11 +5623,13 @@
       "primaryCategoryId": "grain_tuber",
       "categoryNameZh": "全谷物与薯类",
       "processingType": "single_whole_ingredient",
-      "plannedBatch": "stage_c_batch1_150",
-      "verificationStatus": "pending_verification",
-      "imageStatus": "pending",
+      "plannedBatch": "stage_b2_100",
+      "verificationStatus": "verified",
+      "imageStatus": "verified_photo",
       "nutritionSourceTarget": "USDA FoodData Central (SR Legacy / Foundation Foods) + 中国食物成分表",
-      "imageLicensePolicy": "Wikimedia Commons CC0 / Public Domain / CC BY (no NC/ND/SA) or original licensed WebP"
+      "imageLicensePolicy": "Wikimedia Commons CC0 / Public Domain / CC BY (no NC/ND/SA) or original licensed WebP",
+      "imageAsset": "assets/images/foods/food_foxtail_millet.webp",
+      "imageLicense": "CC0"
     },
     {
       "id": "food_proso_millet",
@@ -5595,11 +5674,13 @@
       "primaryCategoryId": "grain_tuber",
       "categoryNameZh": "全谷物与薯类",
       "processingType": "single_whole_ingredient",
-      "plannedBatch": "stage_c_batch2_300",
-      "verificationStatus": "pending_verification",
-      "imageStatus": "pending",
+      "plannedBatch": "stage_b2_100",
+      "verificationStatus": "verified",
+      "imageStatus": "verified_photo",
       "nutritionSourceTarget": "USDA FoodData Central (SR Legacy / Foundation Foods) + 中国食物成分表",
-      "imageLicensePolicy": "Wikimedia Commons CC0 / Public Domain / CC BY (no NC/ND/SA) or original licensed WebP"
+      "imageLicensePolicy": "Wikimedia Commons CC0 / Public Domain / CC BY (no NC/ND/SA) or original licensed WebP",
+      "imageAsset": "assets/images/foods/food_buckwheat_groats.webp",
+      "imageLicense": "CC0"
     },
     {
       "id": "food_tartary_buckwheat",
@@ -5660,11 +5741,13 @@
       "primaryCategoryId": "grain_tuber",
       "categoryNameZh": "全谷物与薯类",
       "processingType": "minimally_processed_single_food",
-      "plannedBatch": "stage_c_batch2_300",
-      "verificationStatus": "pending_verification",
-      "imageStatus": "pending",
+      "plannedBatch": "stage_b2_100",
+      "verificationStatus": "verified",
+      "imageStatus": "verified_photo",
       "nutritionSourceTarget": "USDA FoodData Central (SR Legacy / Foundation Foods) + 中国食物成分表",
-      "imageLicensePolicy": "Wikimedia Commons CC0 / Public Domain / CC BY (no NC/ND/SA) or original licensed WebP"
+      "imageLicensePolicy": "Wikimedia Commons CC0 / Public Domain / CC BY (no NC/ND/SA) or original licensed WebP",
+      "imageAsset": "assets/images/foods/food_pearl_barley.webp",
+      "imageLicense": "Public domain"
     },
     {
       "id": "food_highland_barley",
@@ -6014,11 +6097,13 @@
       "primaryCategoryId": "grain_tuber",
       "categoryNameZh": "全谷物与薯类",
       "processingType": "single_whole_ingredient",
-      "plannedBatch": "stage_c_batch3_500",
-      "verificationStatus": "pending_verification",
-      "imageStatus": "pending",
+      "plannedBatch": "stage_b2_100",
+      "verificationStatus": "verified",
+      "imageStatus": "verified_photo",
       "nutritionSourceTarget": "USDA FoodData Central (SR Legacy / Foundation Foods) + 中国食物成分表",
-      "imageLicensePolicy": "Wikimedia Commons CC0 / Public Domain / CC BY (no NC/ND/SA) or original licensed WebP"
+      "imageLicensePolicy": "Wikimedia Commons CC0 / Public Domain / CC BY (no NC/ND/SA) or original licensed WebP",
+      "imageAsset": "assets/images/foods/food_chestnut.webp",
+      "imageLicense": "CC0"
     },
     {
       "id": "food_water_caltrop",
@@ -6080,11 +6165,13 @@
       "primaryCategoryId": "grain_tuber",
       "categoryNameZh": "全谷物与薯类",
       "processingType": "single_whole_ingredient",
-      "plannedBatch": "stage_c_batch3_500",
-      "verificationStatus": "pending_verification",
-      "imageStatus": "pending",
+      "plannedBatch": "stage_b2_100",
+      "verificationStatus": "verified",
+      "imageStatus": "verified_photo",
       "nutritionSourceTarget": "USDA FoodData Central (SR Legacy / Foundation Foods) + 中国食物成分表",
-      "imageLicensePolicy": "Wikimedia Commons CC0 / Public Domain / CC BY (no NC/ND/SA) or original licensed WebP"
+      "imageLicensePolicy": "Wikimedia Commons CC0 / Public Domain / CC BY (no NC/ND/SA) or original licensed WebP",
+      "imageAsset": "assets/images/foods/food_taro.webp",
+      "imageLicense": "CC0"
     },
     {
       "id": "food_cassava",
@@ -6229,10 +6316,11 @@
       "processingType": "minimally_processed_single_food",
       "plannedBatch": "stage_b_50",
       "verificationStatus": "verified",
-      "imageStatus": "placeholder_pending",
+      "imageStatus": "verified_photo",
       "nutritionSourceTarget": "USDA FoodData Central (SR Legacy / Foundation Foods) + 中国食物成分表",
       "imageLicensePolicy": "Wikimedia Commons CC0 / Public Domain / CC BY (no NC/ND/SA) or original licensed WebP",
-      "imageAsset": "assets/images/placeholder_food.webp"
+      "imageAsset": "assets/images/foods/food_firm_tofu.webp",
+      "imageLicense": "CC0"
     },
     {
       "id": "food_edamame",
@@ -6247,10 +6335,11 @@
       "processingType": "single_whole_ingredient",
       "plannedBatch": "stage_b_50",
       "verificationStatus": "verified",
-      "imageStatus": "placeholder_pending",
+      "imageStatus": "verified_photo",
       "nutritionSourceTarget": "USDA FoodData Central (SR Legacy / Foundation Foods) + 中国食物成分表",
       "imageLicensePolicy": "Wikimedia Commons CC0 / Public Domain / CC BY (no NC/ND/SA) or original licensed WebP",
-      "imageAsset": "assets/images/placeholder_food.webp"
+      "imageAsset": "assets/images/foods/food_edamame.webp",
+      "imageLicense": "CC0"
     },
     {
       "id": "food_chickpea",
@@ -6284,10 +6373,11 @@
       "processingType": "single_whole_ingredient",
       "plannedBatch": "stage_b_50",
       "verificationStatus": "verified",
-      "imageStatus": "placeholder_pending",
+      "imageStatus": "verified_photo",
       "nutritionSourceTarget": "USDA FoodData Central (SR Legacy / Foundation Foods) + 中国食物成分表",
       "imageLicensePolicy": "Wikimedia Commons CC0 / Public Domain / CC BY (no NC/ND/SA) or original licensed WebP",
-      "imageAsset": "assets/images/placeholder_food.webp"
+      "imageAsset": "assets/images/foods/food_black_bean.webp",
+      "imageLicense": "CC0"
     },
     {
       "id": "food_yellow_soybean",
@@ -6299,11 +6389,13 @@
       "primaryCategoryId": "legume",
       "categoryNameZh": "豆类及豆制品",
       "processingType": "single_whole_ingredient",
-      "plannedBatch": "stage_c_batch1_150",
-      "verificationStatus": "pending_verification",
-      "imageStatus": "pending",
+      "plannedBatch": "stage_b2_100",
+      "verificationStatus": "verified",
+      "imageStatus": "verified_photo",
       "nutritionSourceTarget": "USDA FoodData Central (SR Legacy / Foundation Foods) + 中国食物成分表",
-      "imageLicensePolicy": "Wikimedia Commons CC0 / Public Domain / CC BY (no NC/ND/SA) or original licensed WebP"
+      "imageLicensePolicy": "Wikimedia Commons CC0 / Public Domain / CC BY (no NC/ND/SA) or original licensed WebP",
+      "imageAsset": "assets/images/foods/food_yellow_soybean.webp",
+      "imageLicense": "CC0"
     },
     {
       "id": "food_green_soybean_dry",
@@ -6348,11 +6440,13 @@
       "primaryCategoryId": "legume",
       "categoryNameZh": "豆类及豆制品",
       "processingType": "single_whole_ingredient",
-      "plannedBatch": "stage_c_batch1_150",
-      "verificationStatus": "pending_verification",
-      "imageStatus": "pending",
+      "plannedBatch": "stage_b2_100",
+      "verificationStatus": "verified",
+      "imageStatus": "verified_photo",
       "nutritionSourceTarget": "USDA FoodData Central (SR Legacy / Foundation Foods) + 中国食物成分表",
-      "imageLicensePolicy": "Wikimedia Commons CC0 / Public Domain / CC BY (no NC/ND/SA) or original licensed WebP"
+      "imageLicensePolicy": "Wikimedia Commons CC0 / Public Domain / CC BY (no NC/ND/SA) or original licensed WebP",
+      "imageAsset": "assets/images/foods/food_mung_bean.webp",
+      "imageLicense": "Public domain"
     },
     {
       "id": "food_white_kidney_bean",
@@ -6380,11 +6474,13 @@
       "primaryCategoryId": "legume",
       "categoryNameZh": "豆类及豆制品",
       "processingType": "single_whole_ingredient",
-      "plannedBatch": "stage_c_batch1_150",
-      "verificationStatus": "pending_verification",
-      "imageStatus": "pending",
+      "plannedBatch": "stage_b2_100",
+      "verificationStatus": "verified",
+      "imageStatus": "verified_photo",
       "nutritionSourceTarget": "USDA FoodData Central (SR Legacy / Foundation Foods) + 中国食物成分表",
-      "imageLicensePolicy": "Wikimedia Commons CC0 / Public Domain / CC BY (no NC/ND/SA) or original licensed WebP"
+      "imageLicensePolicy": "Wikimedia Commons CC0 / Public Domain / CC BY (no NC/ND/SA) or original licensed WebP",
+      "imageAsset": "assets/images/foods/food_red_kidney_bean.webp",
+      "imageLicense": "CC0"
     },
     {
       "id": "food_pinto_bean",
@@ -6462,11 +6558,13 @@
       "primaryCategoryId": "legume",
       "categoryNameZh": "豆类及豆制品",
       "processingType": "single_whole_ingredient",
-      "plannedBatch": "stage_c_batch2_300",
-      "verificationStatus": "pending_verification",
-      "imageStatus": "pending",
+      "plannedBatch": "stage_b2_100",
+      "verificationStatus": "verified",
+      "imageStatus": "verified_photo",
       "nutritionSourceTarget": "USDA FoodData Central (SR Legacy / Foundation Foods) + 中国食物成分表",
-      "imageLicensePolicy": "Wikimedia Commons CC0 / Public Domain / CC BY (no NC/ND/SA) or original licensed WebP"
+      "imageLicensePolicy": "Wikimedia Commons CC0 / Public Domain / CC BY (no NC/ND/SA) or original licensed WebP",
+      "imageAsset": "assets/images/foods/food_fresh_green_pea.webp",
+      "imageLicense": "CC0"
     },
     {
       "id": "food_split_yellow_pea",
@@ -6494,11 +6592,13 @@
       "primaryCategoryId": "legume",
       "categoryNameZh": "豆类及豆制品",
       "processingType": "single_whole_ingredient",
-      "plannedBatch": "stage_c_batch2_300",
-      "verificationStatus": "pending_verification",
-      "imageStatus": "pending",
+      "plannedBatch": "stage_b2_100",
+      "verificationStatus": "verified",
+      "imageStatus": "verified_photo",
       "nutritionSourceTarget": "USDA FoodData Central (SR Legacy / Foundation Foods) + 中国食物成分表",
-      "imageLicensePolicy": "Wikimedia Commons CC0 / Public Domain / CC BY (no NC/ND/SA) or original licensed WebP"
+      "imageLicensePolicy": "Wikimedia Commons CC0 / Public Domain / CC BY (no NC/ND/SA) or original licensed WebP",
+      "imageAsset": "assets/images/foods/food_red_lentil.webp",
+      "imageLicense": "Public domain"
     },
     {
       "id": "food_green_lentil",
@@ -7021,10 +7121,11 @@
       "processingType": "single_whole_ingredient",
       "plannedBatch": "stage_b_50",
       "verificationStatus": "verified",
-      "imageStatus": "placeholder_pending",
+      "imageStatus": "verified_photo",
       "nutritionSourceTarget": "USDA FoodData Central (SR Legacy / Foundation Foods) + 中国食物成分表",
       "imageLicensePolicy": "Wikimedia Commons CC0 / Public Domain / CC BY (no NC/ND/SA) or original licensed WebP",
-      "imageAsset": "assets/images/placeholder_food.webp"
+      "imageAsset": "assets/images/foods/food_pumpkin_seed.webp",
+      "imageLicense": "CC0"
     },
     {
       "id": "food_cashew",
@@ -7036,11 +7137,13 @@
       "primaryCategoryId": "nut_seed",
       "categoryNameZh": "坚果与种子",
       "processingType": "single_whole_ingredient",
-      "plannedBatch": "stage_c_batch1_150",
-      "verificationStatus": "pending_verification",
-      "imageStatus": "pending",
+      "plannedBatch": "stage_b2_100",
+      "verificationStatus": "verified",
+      "imageStatus": "verified_photo",
       "nutritionSourceTarget": "USDA FoodData Central (SR Legacy / Foundation Foods) + 中国食物成分表",
-      "imageLicensePolicy": "Wikimedia Commons CC0 / Public Domain / CC BY (no NC/ND/SA) or original licensed WebP"
+      "imageLicensePolicy": "Wikimedia Commons CC0 / Public Domain / CC BY (no NC/ND/SA) or original licensed WebP",
+      "imageAsset": "assets/images/foods/food_cashew.webp",
+      "imageLicense": "CC0"
     },
     {
       "id": "food_pistachio",
@@ -7052,11 +7155,13 @@
       "primaryCategoryId": "nut_seed",
       "categoryNameZh": "坚果与种子",
       "processingType": "single_whole_ingredient",
-      "plannedBatch": "stage_c_batch1_150",
-      "verificationStatus": "pending_verification",
-      "imageStatus": "pending",
+      "plannedBatch": "stage_b2_100",
+      "verificationStatus": "verified",
+      "imageStatus": "verified_photo",
       "nutritionSourceTarget": "USDA FoodData Central (SR Legacy / Foundation Foods) + 中国食物成分表",
-      "imageLicensePolicy": "Wikimedia Commons CC0 / Public Domain / CC BY (no NC/ND/SA) or original licensed WebP"
+      "imageLicensePolicy": "Wikimedia Commons CC0 / Public Domain / CC BY (no NC/ND/SA) or original licensed WebP",
+      "imageAsset": "assets/images/foods/food_pistachio.webp",
+      "imageLicense": "CC0"
     },
     {
       "id": "food_hazelnut",
@@ -7262,11 +7367,13 @@
       "primaryCategoryId": "nut_seed",
       "categoryNameZh": "坚果与种子",
       "processingType": "single_whole_ingredient",
-      "plannedBatch": "stage_c_batch2_300",
-      "verificationStatus": "pending_verification",
-      "imageStatus": "pending",
+      "plannedBatch": "stage_b2_100",
+      "verificationStatus": "verified",
+      "imageStatus": "verified_photo",
       "nutritionSourceTarget": "USDA FoodData Central (SR Legacy / Foundation Foods) + 中国食物成分表",
-      "imageLicensePolicy": "Wikimedia Commons CC0 / Public Domain / CC BY (no NC/ND/SA) or original licensed WebP"
+      "imageLicensePolicy": "Wikimedia Commons CC0 / Public Domain / CC BY (no NC/ND/SA) or original licensed WebP",
+      "imageAsset": "assets/images/foods/food_flaxseed.webp",
+      "imageLicense": "CC0"
     },
     {
       "id": "food_sunflower_seed",
@@ -7538,10 +7645,11 @@
       "processingType": "minimally_processed_single_food",
       "plannedBatch": "stage_b_50",
       "verificationStatus": "verified",
-      "imageStatus": "placeholder_pending",
+      "imageStatus": "verified_photo",
       "nutritionSourceTarget": "USDA FoodData Central (SR Legacy / Foundation Foods) + 中国食物成分表",
       "imageLicensePolicy": "Wikimedia Commons CC0 / Public Domain / CC BY (no NC/ND/SA) or original licensed WebP",
-      "imageAsset": "assets/images/placeholder_food.webp"
+      "imageAsset": "assets/images/foods/food_greek_yogurt.webp",
+      "imageLicense": "CC BY 2.0"
     },
     {
       "id": "food_lowfat_milk",
@@ -7575,10 +7683,11 @@
       "processingType": "minimally_processed_single_food",
       "plannedBatch": "stage_b_50",
       "verificationStatus": "verified",
-      "imageStatus": "placeholder_pending",
+      "imageStatus": "verified_photo",
       "nutritionSourceTarget": "USDA FoodData Central (SR Legacy / Foundation Foods) + 中国食物成分表",
       "imageLicensePolicy": "Wikimedia Commons CC0 / Public Domain / CC BY (no NC/ND/SA) or original licensed WebP",
-      "imageAsset": "assets/images/placeholder_food.webp"
+      "imageAsset": "assets/images/foods/food_cottage_cheese.webp",
+      "imageLicense": "CC BY 3.0"
     },
     {
       "id": "food_extra_virgin_olive_oil",
@@ -7593,10 +7702,11 @@
       "processingType": "minimally_processed_single_food",
       "plannedBatch": "stage_b_50",
       "verificationStatus": "verified",
-      "imageStatus": "placeholder_pending",
+      "imageStatus": "verified_photo",
       "nutritionSourceTarget": "USDA FoodData Central (SR Legacy / Foundation Foods) + 中国食物成分表",
       "imageLicensePolicy": "Wikimedia Commons CC0 / Public Domain / CC BY (no NC/ND/SA) or original licensed WebP",
-      "imageAsset": "assets/images/placeholder_food.webp"
+      "imageAsset": "assets/images/foods/food_extra_virgin_olive_oil.webp",
+      "imageLicense": "CC0"
     },
     {
       "id": "food_whole_milk",
@@ -7608,11 +7718,13 @@
       "primaryCategoryId": "dairy_egg",
       "categoryNameZh": "乳制品及其他",
       "processingType": "minimally_processed_single_food",
-      "plannedBatch": "stage_c_batch1_150",
-      "verificationStatus": "pending_verification",
-      "imageStatus": "pending",
+      "plannedBatch": "stage_b2_100",
+      "verificationStatus": "verified",
+      "imageStatus": "verified_photo",
       "nutritionSourceTarget": "USDA FoodData Central (SR Legacy / Foundation Foods) + 中国食物成分表",
-      "imageLicensePolicy": "Wikimedia Commons CC0 / Public Domain / CC BY (no NC/ND/SA) or original licensed WebP"
+      "imageLicensePolicy": "Wikimedia Commons CC0 / Public Domain / CC BY (no NC/ND/SA) or original licensed WebP",
+      "imageAsset": "assets/images/foods/food_whole_milk.webp",
+      "imageLicense": "CC BY 2.0"
     },
     {
       "id": "food_skim_milk",
@@ -7640,11 +7752,13 @@
       "primaryCategoryId": "dairy_egg",
       "categoryNameZh": "乳制品及其他",
       "processingType": "minimally_processed_single_food",
-      "plannedBatch": "stage_c_batch1_150",
-      "verificationStatus": "pending_verification",
-      "imageStatus": "pending",
+      "plannedBatch": "stage_b2_100",
+      "verificationStatus": "verified",
+      "imageStatus": "verified_photo",
       "nutritionSourceTarget": "USDA FoodData Central (SR Legacy / Foundation Foods) + 中国食物成分表",
-      "imageLicensePolicy": "Wikimedia Commons CC0 / Public Domain / CC BY (no NC/ND/SA) or original licensed WebP"
+      "imageLicensePolicy": "Wikimedia Commons CC0 / Public Domain / CC BY (no NC/ND/SA) or original licensed WebP",
+      "imageAsset": "assets/images/foods/food_plain_yogurt.webp",
+      "imageLicense": "CC0"
     },
     {
       "id": "food_skyr_yogurt",
@@ -7704,11 +7818,13 @@
       "primaryCategoryId": "dairy_egg",
       "categoryNameZh": "乳制品及其他",
       "processingType": "minimally_processed_single_food",
-      "plannedBatch": "stage_c_batch1_150",
-      "verificationStatus": "pending_verification",
-      "imageStatus": "pending",
+      "plannedBatch": "stage_b2_100",
+      "verificationStatus": "verified",
+      "imageStatus": "verified_photo",
       "nutritionSourceTarget": "USDA FoodData Central (SR Legacy / Foundation Foods) + 中国食物成分表",
-      "imageLicensePolicy": "Wikimedia Commons CC0 / Public Domain / CC BY (no NC/ND/SA) or original licensed WebP"
+      "imageLicensePolicy": "Wikimedia Commons CC0 / Public Domain / CC BY (no NC/ND/SA) or original licensed WebP",
+      "imageAsset": "assets/images/foods/food_mozzarella_part_skim.webp",
+      "imageLicense": "CC BY 2.0"
     },
     {
       "id": "food_cheddar_cheese",
@@ -7736,11 +7852,13 @@
       "primaryCategoryId": "dairy_egg",
       "categoryNameZh": "乳制品及其他",
       "processingType": "minimally_processed_single_food",
-      "plannedBatch": "stage_c_batch1_150",
-      "verificationStatus": "pending_verification",
-      "imageStatus": "pending",
+      "plannedBatch": "stage_b2_100",
+      "verificationStatus": "verified",
+      "imageStatus": "verified_photo",
       "nutritionSourceTarget": "USDA FoodData Central (SR Legacy / Foundation Foods) + 中国食物成分表",
-      "imageLicensePolicy": "Wikimedia Commons CC0 / Public Domain / CC BY (no NC/ND/SA) or original licensed WebP"
+      "imageLicensePolicy": "Wikimedia Commons CC0 / Public Domain / CC BY (no NC/ND/SA) or original licensed WebP",
+      "imageAsset": "assets/images/foods/food_parmesan_cheese.webp",
+      "imageLicense": "CC0"
     },
     {
       "id": "food_ricotta_part_skim",
@@ -8105,11 +8223,13 @@
       "primaryCategoryId": "dairy_egg",
       "categoryNameZh": "乳制品及其他",
       "processingType": "minimally_processed_single_food",
-      "plannedBatch": "stage_c_batch3_500",
-      "verificationStatus": "pending_verification",
-      "imageStatus": "pending",
+      "plannedBatch": "stage_b2_100",
+      "verificationStatus": "verified",
+      "imageStatus": "verified_photo",
       "nutritionSourceTarget": "USDA FoodData Central (SR Legacy / Foundation Foods) + 中国食物成分表",
-      "imageLicensePolicy": "Wikimedia Commons CC0 / Public Domain / CC BY (no NC/ND/SA) or original licensed WebP"
+      "imageLicensePolicy": "Wikimedia Commons CC0 / Public Domain / CC BY (no NC/ND/SA) or original licensed WebP",
+      "imageAsset": "assets/images/foods/food_pure_cocoa_powder.webp",
+      "imageLicense": "CC0"
     },
     {
       "id": "food_matcha_powder",

@@ -165,7 +165,11 @@ void main() {
       final AppDependencies deps = await createTestDependencies(
         initialProfile: const UserProfile(
           allergens: <String>['tree_nut'],
-          excludedFoodIds: <String>['food_chia_seed', 'food_pumpkin_seed'],
+          excludedFoodIds: <String>[
+            'food_chia_seed',
+            'food_pumpkin_seed',
+            'food_flaxseed',
+          ],
         ),
       );
       addTearDown(deps.dispose);

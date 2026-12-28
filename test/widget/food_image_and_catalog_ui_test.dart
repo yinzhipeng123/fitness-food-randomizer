@@ -46,8 +46,8 @@ Food _buildSyntheticFood({
     precautions: '注意清洗干净。',
     allergens: const <String>[],
     dataSource: 'USDA FoodData Central',
-    dataVersion: '2.0.0-batch50',
-    lastVerifiedDate: '2026-12-27',
+    dataVersion: '3.0.0-batch100',
+    lastVerifiedDate: '2026-12-28',
     reviewStatus: ReviewStatus.approved,
     states: <FoodNutritionState>[
       FoodNutritionState(
@@ -74,63 +74,85 @@ void main() {
     sqfliteFfiInit();
   });
 
-  group('FoodImage offline asset loading and missing-image fallback [T4.1-FOOD-01]', () {
-    testWidgets('loads real offline WebP asset without fallback overlay', (
+  group('FoodImage offline asset loading and missing-image fallback [T4.1-FOOD-02]', () {
+    testWidgets('loads real offline WebP assets for upgraded existing and newly added foods without fallback overlay', (
       WidgetTester tester,
     ) async {
-      final Food realPhotoFood = _buildSyntheticFood(
-        id: 'food_chicken_breast',
-        nameZh: '鸡胸肉',
-        nameEn: 'Chicken Breast',
-        imagePath: 'assets/images/foods/food_chicken_breast.webp',
-      );
+      final List<Food> sampleFoods = <Food>[
+        _buildSyntheticFood(
+          id: 'food_cottage_cheese',
+          nameZh: '低脂茅屋奶酪',
+          nameEn: 'Low-Fat Cottage Cheese',
+          imagePath: 'assets/images/foods/food_cottage_cheese.webp',
+        ),
+        _buildSyntheticFood(
+          id: 'food_extra_virgin_olive_oil',
+          nameZh: '特级初榨橄榄油',
+          nameEn: 'Extra Virgin Olive Oil',
+          imagePath: 'assets/images/foods/food_extra_virgin_olive_oil.webp',
+        ),
+        _buildSyntheticFood(
+          id: 'food_cauliflower',
+          nameZh: '花椰菜',
+          nameEn: 'Cauliflower',
+          imagePath: 'assets/images/foods/food_cauliflower.webp',
+        ),
+        _buildSyntheticFood(
+          id: 'food_blackberry',
+          nameZh: '黑莓',
+          nameEn: 'Blackberries',
+          imagePath: 'assets/images/foods/food_blackberry.webp',
+        ),
+      ];
 
       await tester.pumpWidget(
         MaterialApp(
           theme: AppTheme.light(),
           home: Scaffold(
-            body: Column(
-              children: <Widget>[
-                SizedBox(
-                  width: 320,
-                  height: 200,
-                  child: FoodImage(
-                    food: realPhotoFood,
-                    categoryLabel: '肉禽蛋',
-                  ),
-                ),
-                SizedBox(
-                  width: 78,
-                  height: 78,
-                  child: FoodImage(
-                    food: realPhotoFood,
-                    categoryLabel: '肉禽蛋',
-                    compact: true,
-                    borderRadius: 16,
-                  ),
-                ),
-              ],
+            body: SingleChildScrollView(
+              child: Column(
+                children: <Widget>[
+                  for (final Food f in sampleFoods)
+                    Row(
+                      children: <Widget>[
+                        SizedBox(
+                          width: 180,
+                          height: 120,
+                          child: FoodImage(food: f, categoryLabel: '测试'),
+                        ),
+                        SizedBox(
+                          width: 78,
+                          height: 78,
+                          child: FoodImage(
+                            food: f,
+                            categoryLabel: '测试',
+                            compact: true,
+                            borderRadius: 16,
+                          ),
+                        ),
+                      ],
+                    ),
+                ],
+              ),
             ),
           ),
         ),
       );
 
-      // Decode real offline WebP asset from rootBundle with zero network access.
+      // Decode real offline WebP assets from rootBundle with zero network access.
       final BuildContext ctx = tester.element(find.byType(Scaffold));
       await tester.runAsync(() async {
-        await precacheImage(
-          AssetImage(realPhotoFood.imageAsset),
-          ctx,
-        );
+        for (final Food f in sampleFoods) {
+          await precacheImage(AssetImage(f.imageAsset), ctx);
+        }
       });
       await tester.pumpAndSettle();
 
       expect(tester.takeException(), isNull);
-      expect(find.byType(Image), findsNWidgets(2));
-      expect(
-        find.byKey(const Key('food_image_fallback_food_chicken_breast')),
-        findsNothing,
-      );
+      expect(find.byType(Image), findsNWidgets(sampleFoods.length * 2));
+      for (final Food f in sampleFoods) {
+        expect(find.byKey(Key('food_image_fallback_${f.id}')), findsNothing);
+      }
       expect(find.textContaining('默认图'), findsNothing);
       expect(find.textContaining('占位图'), findsNothing);
     });
@@ -190,13 +212,13 @@ void main() {
       expect(find.text('缺失图片测试食材'), findsNWidgets(2));
     });
 
-    testWidgets('renders placeholder cleanly for pending-photo foods in full and compact modes', (
+    testWidgets('renders placeholder cleanly when a synthetic food explicitly uses placeholder path', (
       WidgetTester tester,
     ) async {
       final Food placeholderFood = _buildSyntheticFood(
-        id: 'food_spinach',
-        nameZh: '菠菜',
-        nameEn: 'Spinach',
+        id: 'food_placeholder_test',
+        nameZh: '占位回退测试食材',
+        nameEn: 'Placeholder Test',
         imagePath: AppConstants.placeholderImagePath,
       );
 
@@ -233,15 +255,15 @@ void main() {
 
       expect(tester.takeException(), isNull);
       expect(
-        find.byKey(const Key('food_image_fallback_food_spinach')),
+        find.byKey(const Key('food_image_fallback_food_placeholder_test')),
         findsNWidgets(2),
       );
       expect(find.text('蔬菜 · 占位图'), findsOneWidget);
     });
   });
 
-  group('Stage B 50-food catalog UI, real thumbnails, long name wrapping & Favorites sheet [T4.1-FOOD-01]', () {
-    testWidgets('shows 50 foods in Library, real thumbnails in Favorites sheet, and handles long names on 375x667 at 1.5x scale', (
+  group('100-food catalog UI, real thumbnails, long name wrapping & Favorites sheet [T4.1-FOOD-02]', () {
+    testWidgets('shows 100 foods in Library, 100% real thumbnails with zero fallback overlay, and handles long names on 375x667 at 1.5x scale', (
       WidgetTester tester,
     ) async {
       tester.view.physicalSize = const Size(375, 667);
@@ -270,7 +292,7 @@ void main() {
       await deps.entitlementController.startSevenDayTrial();
       await deps.controller.completeOnboarding(deps.controller.profile);
       await deps.controller.toggleFavorite('food_extra_virgin_olive_oil');
-      await deps.controller.toggleFavorite('food_chicken_breast');
+      await deps.controller.toggleFavorite('food_mozzarella_part_skim');
 
       await tester.pumpWidget(
         MediaQuery(
@@ -288,10 +310,10 @@ void main() {
       await tester.pumpAndSettle();
       expect(tester.takeException(), isNull);
 
-      // Library shows all 50 foods and supports searching long-name Stage B food by alias
+      // Library shows all 100 foods and supports searching long-name existing & new foods by alias
       await tester.tap(find.text('食材库'));
       await tester.pumpAndSettle();
-      expect(find.text('共 50 种匹配食材'), findsOneWidget);
+      expect(find.text('共 100 种匹配食材'), findsOneWidget);
       expect(tester.takeException(), isNull);
 
       await tester.enterText(
@@ -300,14 +322,29 @@ void main() {
       );
       await tester.pumpAndSettle();
       expect(find.text('共 1 种匹配食材'), findsOneWidget);
-      expect(find.text('特级初榨橄榄油'), findsWidgets);
+      // Since food_extra_virgin_olive_oil now has a dedicated real photo, its title appears once (no placeholder overlay text!)
+      expect(find.text('特级初榨橄榄油'), findsOneWidget);
+      expect(
+        find.byKey(const Key('food_image_fallback_food_extra_virgin_olive_oil')),
+        findsNothing,
+      );
       expect(tester.takeException(), isNull);
 
-      // Favorites tab shows both favorited foods and random sheet renders FoodImage cleanly
+      // Search a newly added long-name food by alias ("马苏里拉芝士" -> "低脂马苏里拉奶酪")
+      await tester.enterText(
+        find.byKey(const Key('library_search_field')),
+        '马苏里拉芝士',
+      );
+      await tester.pumpAndSettle();
+      expect(find.text('共 1 种匹配食材'), findsOneWidget);
+      expect(find.text('低脂马苏里拉奶酪'), findsOneWidget);
+      expect(tester.takeException(), isNull);
+
+      // Favorites tab shows both favorited foods with real thumbnails and random sheet renders FoodImage cleanly
       await tester.tap(find.text('收藏'));
       await tester.pumpAndSettle();
-      expect(find.text('特级初榨橄榄油'), findsWidgets);
-      expect(find.text('鸡胸肉'), findsOneWidget);
+      expect(find.text('特级初榨橄榄油'), findsOneWidget);
+      expect(find.text('低脂马苏里拉奶酪'), findsOneWidget);
       expect(tester.takeException(), isNull);
 
       await tester.tap(find.byKey(const Key('favorites_random_button')));

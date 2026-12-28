@@ -73,3 +73,12 @@
   - 保持现有 10 个 SQLite 分类 ID（含 `high_protein` 标签组）与原 20 种食材稳定 ID 不变，将应用活跃种子库由 `1.0.0-starter20`（20 种）升级至 `2.0.0-batch50`（50 种 USDA FDC SR Legacy/Foundation 核验单食材），并同步改造 `DatabaseSeeder` 为事务内原位 `UPDATE` + `INSERT`，彻底消除 `PRAGMA foreign_keys = ON` 下 `INSERT OR REPLACE` 可能触发 `ON DELETE CASCADE` 误删老用户收藏与随机历史的隐患。
   - 在 `Food` 实体增加 `imageAsset` 规范字段并在 `FoodImage` 引入按场景限宽解码（`cacheWidth: 256 / 960`）、`gaplessPlayback` 与无崩溃 `errorBuilder` 占位回退；仅采纳经人工视觉逐图复核且具备明确商业许可（`CC0` / `Public domain` / `CC BY`，零 `NC`/`ND`/`SA`/`GFDL`）的 `560×420` WebP 真实食材摄影，首批如实覆盖 **30 / 50（60.0%）**，其余 20 种保持优雅占位图等待阶段 C 补齐，绝不凑数。
 - **原因**：在保证科学严谨性、商业版权零风险、安装包体积可控（当前 50 食材 + 30 WebP 约 `1.04 MiB`，推算 500 食材全图约 `15–17 MB`）及老用户升级数据零丢失的前提下，以可自动化验证的节奏推进 `20 → 50 → 300–500` 扩库。
+
+## ADR-013：食材库从 50 扩容至 100 种、100/100 真实食材摄影全覆盖与 USDA 官方离线核验（`T4.1-FOOD-02`）
+- **日期**：2026-12-28
+- **决策**：
+  - 保留全部原 50 种食材的稳定 `id`、中文名与分类归属，按 500 总清单 8 大分类精确 1/5 配额（13/12/22/17/11/9/7/9）新增 50 种独立健康单食材，将 `assets/data/foods_v1.json` 升级至 `3.0.0-batch100`（100 种活跃食材），同时保持 `docs/catalog/food_catalog_500.json` 中其余 400 种为 `pending_verification` 且**不提前导入应用**。
+  - 直接对照美国农业部官方公有领域原始数据包（USDA FoodData Central SR Legacy 2018-04 与 Foundation Foods 2024-10-31）逐条核验全部 100 种食材每 100g 生熟态数值，彻底修正 `food_shrimp` 编号错位（`#175179` 生 / `#175180` 熟，移除误指溪红点鲑的 `#175181`）、`food_beef_tenderloin` 复合部位误引（修正为纯牛里脊瘦肉 `#171767` 生 / `#170641` 烤熟）、`food_broccoli` 熟态（`#169967` 新鲜水煮）、`food_pork_tenderloin` 熟态（`#168250`）、`food_sweet_corn` 熟态（`#169999`）及 `food_lowfat_milk`（`#170872`），并在 `docs/DATA_SOURCES.md` 保留全部可点击 USDA 官方查询链接。
+  - 为原有 50 种中缺图的 20 种与新增 50 种全部补齐真实单一食材摄影，达成 **100 / 100（100%）** 实拍覆盖，0 种活跃食材依赖占位图；全部 100 张图片均满足严格商业许可白名单（`CC0`/`CC0 1.0` 60 张、`Public domain` 25 张、`CC BY 2.0/3.0/4.0` 15 张，零 `NC`/`ND`/`SA`/`GFDL`）、人工逐图视觉复核与一对一文件名映射，统一压缩为 `560×420` 离线 WebP（100 张合计 `2,908.3 KB` / `2.84 MB`，连同 JSON 与占位图合计约 `3.14 MB`），并在 `docs/DATA_SOURCES.md` 完整登记每张图片的 6 项版权溯源字段（食材 ID、文件名、作者、许可类型、许可链接、原始来源 URL）。
+  - 继续沿用 `DatabaseSeeder` 事务内原位 `UPDATE` + `INSERT`（严禁删库重装或 `INSERT OR REPLACE` 触发外键级联删除），新增 `2.0.0-batch50` → `3.0.0-batch100` 升级回归测试，严格断言既有收藏、抽取历史及精确 `drawn_at` 时间戳 100% 保留。
+- **原因**：在已通过真机验收的 50 种食材基础上实现翻倍扩库与 100% 真实视觉体验，消除早期文献引用错位隐患，确保老用户无损升级、商业版权零风险且 IPA 离线包体增量可控（仅约 `3.14 MB`）。

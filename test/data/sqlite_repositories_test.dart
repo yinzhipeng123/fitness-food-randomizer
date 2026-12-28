@@ -24,7 +24,7 @@ void main() {
     sqfliteFfiInit();
   });
 
-  group('SQLite persistence, search, category random, favorites compatibility & restart [T4.1-FOOD-01]', () {
+  group('SQLite persistence, search, category random, 50->100 upgrade & history preservation [T4.1-FOOD-02]', () {
     late AppDatabase appDatabase;
     late SqliteFoodRepository foodRepo;
     late SqliteUserDataRepository userDataRepo;
@@ -45,27 +45,29 @@ void main() {
       await appDatabase.close();
     });
 
-    test('seeds 50 approved foods and database-driven categories idempotently', () async {
+    test('seeds 100 approved foods and database-driven categories idempotently', () async {
       final List<FoodCategory> categories = await foodRepo.getCategories();
       final List<Food> foods = await foodRepo.getApprovedFoods();
       expect(categories.length, 10);
-      expect(foods.length, 50);
+      expect(foods.length, 100);
 
       // Re-seeding does not wipe user favorites or duplicate rows.
       await userDataRepo.addFavorite('food_chicken_breast');
+      await userDataRepo.addFavorite('food_mackerel');
       await DatabaseSeeder(appDatabase).ensureSeeded(jsonOverride: seedJson);
-      expect((await foodRepo.getApprovedFoods()).length, 50);
+      expect((await foodRepo.getApprovedFoods()).length, 100);
       expect(
         await userDataRepo.getFavoriteFoodIds(),
-        contains('food_chicken_breast'),
+        containsAll(<String>['food_chicken_breast', 'food_mackerel']),
       );
     });
 
-    test('supports Chinese name, alias, and English search across legacy and new Stage B foods', () async {
-      final List<Food> byChinese = await foodRepo.searchApprovedFoods(query: '西兰花');
-      expect(byChinese.map((Food f) => f.id), <String>['food_broccoli']);
-
-      // Legacy aliases: 鸡脯肉 -> 鸡胸肉, 地瓜 -> 红薯, 覆盆子 -> 树莓
+    test('supports Chinese name, alias, and English search across legacy 50 and new 50 foods', () async {
+      expect(
+        (await foodRepo.searchApprovedFoods(query: '西兰花')).map((Food f) => f.id),
+        <String>['food_broccoli'],
+      );
+      // Existing 50 aliases
       expect(
         (await foodRepo.searchApprovedFoods(query: '鸡脯肉')).map((Food f) => f.id),
         <String>['food_chicken_breast'],
@@ -78,8 +80,6 @@ void main() {
         (await foodRepo.searchApprovedFoods(query: '覆盆子')).map((Food f) => f.id),
         <String>['food_raspberry'],
       );
-
-      // Stage B new aliases & English search
       expect(
         (await foodRepo.searchApprovedFoods(query: '西红柿')).map((Food f) => f.id),
         <String>['food_tomato'],
@@ -89,24 +89,46 @@ void main() {
         <String>['food_avocado'],
       );
       expect(
-        (await foodRepo.searchApprovedFoods(query: '奇异果')).map((Food f) => f.id),
-        <String>['food_kiwifruit'],
-      );
-      expect(
-        (await foodRepo.searchApprovedFoods(query: '洋芋')).map((Food f) => f.id),
-        <String>['food_potato'],
-      );
-      expect(
-        (await foodRepo.searchApprovedFoods(query: '鸡心豆')).map((Food f) => f.id),
-        <String>['food_chickpea'],
-      );
-      expect(
         (await foodRepo.searchApprovedFoods(query: 'EVOO')).map((Food f) => f.id),
         <String>['food_extra_virgin_olive_oil'],
       );
+
+      // Newly added 50 aliases & English names
       expect(
-        (await foodRepo.searchApprovedFoods(query: 'salmon')).map((Food f) => f.id),
-        <String>['food_salmon'],
+        (await foodRepo.searchApprovedFoods(query: '青花鱼')).map((Food f) => f.id),
+        <String>['food_mackerel'],
+      );
+      expect(
+        (await foodRepo.searchApprovedFoods(query: '车厘子')).map((Food f) => f.id),
+        <String>['food_sweet_cherry'],
+      );
+      expect(
+        (await foodRepo.searchApprovedFoods(query: '小油菜')).map((Food f) => f.id),
+        <String>['food_baby_bok_choy'],
+      );
+      expect(
+        (await foodRepo.searchApprovedFoods(query: '角瓜')).map((Food f) => f.id),
+        <String>['food_zucchini'],
+      );
+      expect(
+        (await foodRepo.searchApprovedFoods(query: '红菜头')).map((Food f) => f.id),
+        <String>['food_beetroot'],
+      );
+      expect(
+        (await foodRepo.searchApprovedFoods(query: '胡麻籽')).map((Food f) => f.id),
+        <String>['food_flaxseed'],
+      );
+      expect(
+        (await foodRepo.searchApprovedFoods(query: '帕玛森芝士')).map((Food f) => f.id),
+        <String>['food_parmesan_cheese'],
+      );
+      expect(
+        (await foodRepo.searchApprovedFoods(query: '小扁豆')).map((Food f) => f.id),
+        <String>['food_red_lentil'],
+      );
+      expect(
+        (await foodRepo.searchApprovedFoods(query: 'buckwheat')).map((Food f) => f.id),
+        <String>['food_buckwheat_groats'],
       );
 
       final List<FoodCategory> cats = await foodRepo.getCategories();
@@ -116,19 +138,19 @@ void main() {
       final List<Food> highProteinFoods = await foodRepo.searchApprovedFoods(
         category: highProtein,
       );
-      expect(highProteinFoods.length, greaterThanOrEqualTo(16));
+      expect(highProteinFoods.length, greaterThanOrEqualTo(28));
       expect(
         highProteinFoods.every((Food f) => f.nutritionTags.contains('high_protein')),
         isTrue,
       );
     });
 
-    test('supports category random across all 8 primary categories and high_protein tag filter', () async {
+    test('supports category random across all 8 primary categories and high_protein tag filter for 100 foods', () async {
       final List<FoodCategory> randomCats = await foodRepo.getCategories(
         forRandomBar: true,
       );
       final List<Food> allFoods = await foodRepo.getApprovedFoods();
-      final FoodRandomizer randomizer = FoodRandomizer(random: Random(2026));
+      final FoodRandomizer randomizer = FoodRandomizer(random: Random(20261228));
       const UserProfile profile = UserProfile();
 
       // 8 primary categories + 1 high_protein tag filter = 9 random bar categories
@@ -137,7 +159,7 @@ void main() {
       for (final FoodCategory category in randomCats) {
         String? previousId;
         final List<RandomHistoryEntry> history = <RandomHistoryEntry>[];
-        for (int i = 0; i < 6; i++) {
+        for (int i = 0; i < 8; i++) {
           final RandomDrawResult drawResult = randomizer.draw(
             allFoods: allFoods,
             profile: profile,
@@ -165,18 +187,18 @@ void main() {
             RandomHistoryEntry(
               foodId: picked.id,
               categoryFilterId: category.id,
-              drawnAt: DateTime(2026, 12, 27, 12, i),
+              drawnAt: DateTime(2026, 12, 28, 10, i),
             ),
           );
         }
       }
     });
 
-    test('preserves existing favorites and history when upgrading from 1.0.0-starter20 to 2.0.0-batch50', () async {
+    test('preserves all favorites, history entries, and exact timestamps when upgrading from 2.0.0-batch50 to 3.0.0-batch100', () async {
       final Directory tempDir = Directory.systemTemp.createTempSync(
-        'what_to_eat_upgrade_test_',
+        'what_to_eat_upgrade_50_to_100_',
       );
-      final String dbPath = '${tempDir.path}${Platform.pathSeparator}upgrade.db';
+      final String dbPath = '${tempDir.path}${Platform.pathSeparator}upgrade_100.db';
       final AppDatabase upgradeDb = AppDatabase(
         databaseFactoryOverride: databaseFactoryFfi,
         databasePathOverride: dbPath,
@@ -188,25 +210,26 @@ void main() {
         }
       });
 
-      // Build a simulated 1.0.0-starter20 payload (first 20 foods, egg previously in dairy_egg).
+      // Build simulated 2.0.0-batch50 payload (first 50 foods, simulating old placeholder paths for food_cottage_cheese & food_avocado).
       final Map<String, dynamic> fullSeed =
           jsonDecode(seedJson) as Map<String, dynamic>;
-      final List<dynamic> first20 = (fullSeed['foods'] as List<dynamic>)
-          .take(20)
+      final List<dynamic> first50 = (fullSeed['foods'] as List<dynamic>)
+          .take(50)
           .map((dynamic item) {
             final Map<String, dynamic> copy = Map<String, dynamic>.from(
               item as Map<String, dynamic>,
             );
-            if (copy['id'] == 'food_egg') {
-              copy['primaryCategoryId'] = 'dairy_egg';
+            if (copy['id'] == 'food_cottage_cheese' || copy['id'] == 'food_avocado') {
+              copy['imagePath'] = AppConstants.placeholderImagePath;
+              copy['imageAsset'] = AppConstants.placeholderImagePath;
             }
             return copy;
           })
           .toList(growable: false);
-      final String legacyV1Seed = jsonEncode(<String, dynamic>{
-        'seedVersion': '1.0.0-starter20',
+      final String legacy50Seed = jsonEncode(<String, dynamic>{
+        'seedVersion': '2.0.0-batch50',
         'categories': fullSeed['categories'],
-        'foods': first20,
+        'foods': first50,
       });
 
       final DatabaseSeeder seeder = DatabaseSeeder(upgradeDb);
@@ -214,40 +237,92 @@ void main() {
       final SqliteUserDataRepository upgradeUserRepo =
           SqliteUserDataRepository(upgradeDb);
 
-      await seeder.ensureSeeded(jsonOverride: legacyV1Seed);
-      expect((await upgradeFoodRepo.getApprovedFoods()).length, 20);
+      await seeder.ensureSeeded(jsonOverride: legacy50Seed);
+      expect((await upgradeFoodRepo.getApprovedFoods()).length, 50);
 
-      // Save user favorites & history on v1.
-      await upgradeUserRepo.addFavorite('food_chicken_breast');
-      await upgradeUserRepo.addFavorite('food_egg');
-      await upgradeUserRepo.addFavorite('food_greek_yogurt');
-      await upgradeUserRepo.recordRandomDraw(
-        foodId: 'food_egg',
-        categoryFilterId: null,
-      );
+      // Persist user favorites and random history with explicit fixed timestamps on v2 (50 foods).
+      const List<String> savedFavIds = <String>[
+        'food_chicken_breast',
+        'food_beef_tenderloin',
+        'food_shrimp',
+        'food_avocado',
+        'food_cottage_cheese',
+      ];
+      for (final String fid in savedFavIds) {
+        await upgradeUserRepo.addFavorite(fid);
+      }
 
-      // Upgrade to 2.0.0-batch50.
+      final Database rawDb = await upgradeDb.database;
+      const int ts1 = 1798300001000;
+      const int ts2 = 1798300062000;
+      const int ts3 = 1798300123000;
+      await rawDb.insert('random_history', <String, Object?>{
+        'food_id': 'food_shrimp',
+        'category_filter_id': 'seafood',
+        'drawn_at': ts1,
+      });
+      await rawDb.insert('random_history', <String, Object?>{
+        'food_id': 'food_beef_tenderloin',
+        'category_filter_id': 'meat_poultry',
+        'drawn_at': ts2,
+      });
+      await rawDb.insert('random_history', <String, Object?>{
+        'food_id': 'food_cottage_cheese',
+        'category_filter_id': null,
+        'drawn_at': ts3,
+      });
+
+      // Upgrade in-place from 2.0.0-batch50 to 3.0.0-batch100.
       await seeder.ensureSeeded(jsonOverride: seedJson);
 
       final List<Food> upgradedFoods = await upgradeFoodRepo.getApprovedFoods();
-      expect(upgradedFoods.length, 50);
+      expect(upgradedFoods.length, 100);
 
-      final Set<String> preservedFavorites =
-          await upgradeUserRepo.getFavoriteFoodIds();
-      expect(
-        preservedFavorites,
-        <String>{'food_chicken_breast', 'food_egg', 'food_greek_yogurt'},
-      );
+      // All 5 pre-existing favorites must survive untouched.
+      expect(await upgradeUserRepo.getFavoriteFoodIds(), savedFavIds.toSet());
 
-      final Food? upgradedEgg = await upgradeFoodRepo.getFoodById('food_egg');
-      expect(upgradedEgg, isNotNull);
-      expect(upgradedEgg!.primaryCategoryId, 'meat_poultry');
-      expect(upgradedEgg.imageAsset, 'assets/images/foods/food_egg.webp');
-
+      // All 3 pre-existing random history rows must retain exact foodId, filter, and drawnAt timestamps!
       final List<RandomHistoryEntry> history = await upgradeUserRepo
           .getRecentHistory(limit: 10);
-      expect(history, isNotEmpty);
-      expect(history.first.foodId, 'food_egg');
+      expect(history.length, 3);
+      expect(history[0].foodId, 'food_cottage_cheese');
+      expect(history[0].categoryFilterId, isNull);
+      expect(history[0].drawnAt.millisecondsSinceEpoch, ts3);
+      expect(history[1].foodId, 'food_beef_tenderloin');
+      expect(history[1].categoryFilterId, 'meat_poultry');
+      expect(history[1].drawnAt.millisecondsSinceEpoch, ts2);
+      expect(history[2].foodId, 'food_shrimp');
+      expect(history[2].categoryFilterId, 'seafood');
+      expect(history[2].drawnAt.millisecondsSinceEpoch, ts1);
+
+      // Existing foods gained their new real photos and updated USDA citations.
+      final Food? upgradedCottage = await upgradeFoodRepo.getFoodById(
+        'food_cottage_cheese',
+      );
+      expect(upgradedCottage, isNotNull);
+      expect(
+        upgradedCottage!.imageAsset,
+        'assets/images/foods/food_cottage_cheese.webp',
+      );
+
+      final Food? upgradedShrimp = await upgradeFoodRepo.getFoodById('food_shrimp');
+      expect(upgradedShrimp, isNotNull);
+      expect(upgradedShrimp!.dataSource, contains('#175179'));
+
+      // Newly added foods (51..100) support favoriting and history recording cleanly.
+      await upgradeUserRepo.addFavorite('food_duck_breast');
+      await upgradeUserRepo.recordRandomDraw(
+        foodId: 'food_blackberry',
+        categoryFilterId: 'fruit',
+      );
+      expect(
+        await upgradeUserRepo.getFavoriteFoodIds(),
+        containsAll(<String>[...savedFavIds, 'food_duck_breast']),
+      );
+      final List<RandomHistoryEntry> updatedHistory = await upgradeUserRepo
+          .getRecentHistory(limit: 10);
+      expect(updatedHistory.length, 4);
+      expect(updatedHistory.first.foodId, 'food_blackberry');
     });
 
     test('persists favorites and caps random history at 20 entries', () async {
@@ -303,6 +378,7 @@ void main() {
         ),
       );
       await firstRun.toggleFavorite('food_salmon');
+      await firstRun.toggleFavorite('food_cauliflower');
       await firstRun.drawRandomFood();
 
       // Simulate restart with fresh AppController against same local DB & SharedPreferences.
@@ -321,15 +397,15 @@ void main() {
       expect(secondRun.profile.allergens, <String>['shellfish']);
       expect(secondRun.profile.excludedFoodIds, <String>['food_oats']);
       expect(secondRun.profile.themePreference, AppThemePreference.dark);
-      expect(secondRun.favoriteIds, contains('food_salmon'));
+      expect(secondRun.favoriteIds, containsAll(<String>['food_salmon', 'food_cauliflower']));
       expect(secondRun.recentHistory, isNotEmpty);
 
-      // Clear local user data must reset personal data while keeping catalog intact.
+      // Clear local user data must reset personal data while keeping 100-food catalog intact.
       await secondRun.clearAllLocalData();
       expect(secondRun.favoriteIds, isEmpty);
       expect(secondRun.recentHistory, isEmpty);
       expect(secondRun.profile.allergens, isEmpty);
-      expect(secondRun.approvedFoods.length, 50);
+      expect(secondRun.approvedFoods.length, 100);
     });
   });
 }
