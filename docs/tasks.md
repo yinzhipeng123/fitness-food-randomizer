@@ -66,8 +66,14 @@
 - [x] `[T4.4-FOOD-01]` **200 种新增食材 USDA 官方核验与个性化文案**：直接自 USDA FoodData Central SR Legacy & Foundation Foods 原始数据包提取每 100g 生/熟/干/即食态营养数据并逐条审计，针对干黑木耳/熟鸡爪/去皮鸭腿/油脂/香料/蜂蜜/蛋白粉等精准区分计量口径与合理份量范围，独立撰写自然、客观、零夸大简体中文文案并同步更新 `assets/data/foods_v1.json`（`4.0.0-batch300`）、`docs/catalog/food_catalog_500.json`（300 已核验 + 200 待核验）与 `docs/DATA_SOURCES.md`
 - [x] `[T4.4-FOOD-01]` **300 / 300 真实食材摄影全覆盖与逐图目视复核**：为 200 种新增食材逐张人工目视复核并离线编码 `560×420` WebP（全库 300 张合计 `9.00 MB`，均重 `30.7 KB`；全部为 `CC0` 140 / `Public Domain` 88 / `CC BY` 72 商业白名单，0 占位图、0 重复复用、0 错图），全部 6 项版权溯源字段登记于 `docs/DATA_SOURCES.md`
 - [x] `[T4.4-FOOD-01]` **300 食材全量自动化测试与 100→300 无损升级回归**：升级 `seed_data_integrity_test.dart`、`nutrition_calculator_test.dart`（300 食材全状态全目标与极端输入边界校验）、`sqlite_repositories_test.dart`（新增 `3.0.0-batch100 → 4.0.0-batch300` 收藏/历史/时间戳零丢失升级回归测试）、`food_image_and_catalog_ui_test.dart` 与 `app_ui_test.dart`，`flutter analyze` 零问题、全量 `flutter test` 48/48 通过
-- [ ] `[T4.4-FOOD-01]` **GitHub 推送与 GitHub Actions `ios-build.yml` 云端 Ad Hoc IPA 构建**：推送 `origin/main` 后触发 `workflow_dispatch`（`xcode_version=auto`）验证云端构建并确认 IPA Artifact 可下载
+- [x] `[T4.4-FOOD-01]` **GitHub 推送与 GitHub Actions `ios-build.yml` 云端 Ad Hoc IPA 构建**：已推送 `437d011` 至 `origin/main` 并触发 Run `53070099638`（`completed / success`，4m10s），成功产出可下载 Artifact `ios-adhoc-ipa-v1.0.0+2-437d011`（`17.03 MB`）
 - [ ] `[T4.4-FOOD-01]` **300 种食材与 300/300 实拍图 iPhone 真机验收**：待用户下载本次 GitHub Actions IPA 安装至测试 iPhone 完成真机体验验收
+
+## Phase 4.4-REPO：GitHub 仓库去宣传化与低曝光整理（`T4.4-REPO-01`，已完成）
+- [x] `[T4.4-REPO-01]` **唯一任务 ID 核验与仓库盘点**：确认 `T4.4-REPO-01` 全局唯一未占用，确认仓库内无多余宣传截图/展示素材/Releases/Wiki/自定义 OpenGraph 封面
+- [x] `[T4.4-REPO-01]` **精简 `README.md` 为极简中性技术说明**：删除全部产品定位、核心特性宣传、商业计划展示与进度文案，仅保留仓库名、中性工作区说明与 3 条标准 Flutter 本地命令
+- [x] `[T4.4-REPO-01]` **清空 GitHub About 展示元数据**：通过 GitHub API 清空 `description`（`""`）、清空 `homepage`（`""`）、清空全部 `topics`（`[]`），关闭闲置的 `Wiki`、`Projects` 与 `Discussions` 标签页；严格保留 `PUBLIC` 公开状态、全部 5 项 GitHub Secrets、`.github/workflows/ios-build.yml` 活跃可用状态与全部代码/食材/图片/文档/测试资产
+- [x] `[T4.4-REPO-01]` **本地验证、推送 `origin/main` 与远端展示复核**：执行 `flutter analyze` 与 `flutter test`、核验 GitHub Actions 工作流与 5 项 Secrets 完整可用，普通推送后复核 GitHub 远端实际 About 与 README 展示效果
 
 ## Phase 5：视觉优化与全量真机回归（待执行）
 - [ ] 完成阶段 C 剩余 200 种食材合规摄影 WebP 图片补齐与视觉一致性复核

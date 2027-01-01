@@ -2,16 +2,16 @@
 
 > 本文件严格区分「已完成并验证」「已配置但未验证」「尚未执行」的条目。禁止将本地测试通过等同于 iPhone 真机验收通过。
 
-## 1. 环境说明（核验日期：2026-12-31，任务 `T4.4-FOOD-01`）
+## 1. 环境说明（核验日期：2027-01-01，任务 `T4.4-REPO-01`）
 
 - **唯一有效本地开发目录**：`C:\PycharmProjects\fitness_food_randomizer`（所有 AI Agent、Git、Flutter 与 CI 操作均以此目录为准）
 - **开发机 OS**：Windows 11（本地无 macOS / Xcode，云端通过 GitHub Actions 标准 `macos-15` 执行 iOS Release Ad Hoc 编译）
 - **Flutter / Dart SDK**：Flutter `3.47.9` (stable) / Dart `3.13.7`（位于 `D:\tools\flutter\bin`）
-- **GitHub 仓库状态**：`https://github.com/yinzhipeng123/fitness-food-randomizer`（`PUBLIC`，分支 `main`，5 项 iOS 签名 Secrets 已配置并经前序构建 `52669104136` 验证通过）
-- **本地自动化验证真实结果（英文工作副本，`T4.4-FOOD-01`）**：
-  - `flutter pub get`：**已通过**（退出码 0）
+- **GitHub 仓库状态**：`https://github.com/yinzhipeng123/fitness-food-randomizer`（`PUBLIC`，分支 `main`，5 项 iOS 签名 Secrets 已配置并经 `T4.4-FOOD-01` Run `53070099638` 成功验证；`T4.4-REPO-01` 已完成 About 清空与 README 去宣传化）
+- **本地自动化验证真实结果（英文工作副本，`T4.4-REPO-01`）**：
   - `flutter analyze`：**已通过**（`No issues found!`，退出码 0）
-  - `flutter test --reporter expanded`：**已通过**（**48 / 48 全部通过**，退出码 0，纯离线运行，覆盖 300 食材数据完整性、300/300 WebP 与 `DATA_SOURCES.md` 版权登记、300 食材全状态全目标营养计算边界、`3.0.0-batch100 → 4.0.0-batch300` 收藏与历史零丢失升级回归、全分类随机、别名搜索与离线 UI 渲染）
+  - `flutter test`：**已通过**（**48 / 48 全部通过**，退出码 0，纯离线运行）
+  - GitHub 远端展示与 CI 可用性核验：**已通过**（`description=""`、`homepageUrl=""`、`topics=[]`、`visibility="PUBLIC"`、工作流 `iOS Ad Hoc Release Build (T4.3-CI-01)` 保持 `active`、全部 5 项 Secrets 完整保留）
 
 ## 2. 食材库 300 扩容、图片、云端编译与核心系统交付状态
 
@@ -23,8 +23,9 @@
 | **收藏与历史无损升级保护（`T4.4-FOOD-01`）** | `DatabaseSeeder` 事务内原位 `UPDATE` + `INSERT`，新增 `3.0.0-batch100 → 4.0.0-batch300` 升级回归测试断言原有收藏、随机历史及精确 `drawn_at` 时间戳 100% 保留 | **已完成并验证** |
 | **营养计算引擎（`T4.2-NUTRITION-01`）** | 全部 300 种食材接入基于单餐预算的动态份量计算与目标差异化文案，全状态全目标及极端/`NaN` 输入边界全通过 | **已完成并验证** |
 | **7 天试用与永久买断内购（`T3.6-IAP-01`）** | 客户端不可绕过门禁、状态机、StoreKit 接入与 Debug 隔离保持零回退；App Store Connect 商品配置与 Sandbox 实测待用户安排 | **客户端已完成并验证；ASC 商品待配置** |
-| **GitHub Actions iOS Ad Hoc 编译（`T4.4-FOOD-01`）** | `.github/workflows/ios-build.yml`（标准 `macos-15`、仅 `workflow_dispatch`、Flutter `3.47.9`、`xcode_version=auto`） | **推送后立即手动触发并验收 IPA Artifact** |
-| **300 种食材 iPhone 真机验收** | 需用户下载本次 GitHub Actions IPA 安装至测试 iPhone 实测 | **待用户真机验收（未声称真机已通过）** |
+| **GitHub Actions iOS Ad Hoc 编译（`T4.4-FOOD-01`）** | `.github/workflows/ios-build.yml`（标准 `macos-15`、仅 `workflow_dispatch`、Flutter `3.47.9`、`xcode_version=auto`） | **已完成并验证：Run `53070099638`（`success`，4m10s）产出 `ios-adhoc-ipa-v1.0.0+2-437d011`（`17.03 MB`）；工作流持续 `active`** |
+| **GitHub 仓库去宣传化与低曝光整理（`T4.4-REPO-01`）** | `README.md` 精简为中性极简技术说明；GitHub About 清空 Description/Website/Topics 并关闭闲置 Wiki/Projects/Discussions；完整保留代码、数据、文档、测试、工作流与 5 项 Secrets | **已完成并经本地测试与 GitHub API 复核通过** |
+| **300 种食材 iPhone 真机验收** | 需用户下载 `T4.4-FOOD-01` GitHub Actions IPA 安装至测试 iPhone 实测 | **待用户真机验收（未声称真机已通过）** |
 
 ## 3. 自动化功能与质量验收矩阵
 

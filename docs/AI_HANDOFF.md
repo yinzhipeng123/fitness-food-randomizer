@@ -1,8 +1,8 @@
 # AI 交接文档（AI_HANDOFF）— 今天吃点啥
 
-- **最后更新**：2026-12-31
+- **最后更新**：2027-01-01
 - **唯一有效本地开发目录**：`C:\PycharmProjects\fitness_food_randomizer`（**今后所有 AI Agent、Git、Flutter 与 CI 操作均必须以此英文目录为准**）
-- **当前阶段**：Phase 1–3、`T3.5-SIGN-01`、`527c915`、`T3.6-IAP-01`（`9a89074`）、`T4.1-FOOD-01`（`0fc1ce1`）、`T4.1-FOOD-02`（`251eed8`）、`T4.2-NUTRITION-01`（`8b110cd`）、`T4.3-CI-01`（`3717dff`，GitHub Actions 免费 macOS iOS Ad Hoc 编译已首编成功）均已完成；**本次已完成任务 `T4.4-FOOD-01`（食材库从 100 种扩充至 300 种 + 300/300 商业合规实拍 WebP 全覆盖 + USDA 官方数据全量核验 + `100→300` 无损升级测试 + 全量测试通过，并同步推送 `origin/main` 触发 GitHub Actions iOS Ad Hoc IPA 构建）**。
+- **当前阶段**：Phase 1–3、`T3.5-SIGN-01`、`527c915`、`T3.6-IAP-01`（`9a89074`）、`T4.1-FOOD-01`（`0fc1ce1`）、`T4.1-FOOD-02`（`251eed8`）、`T4.2-NUTRITION-01`（`8b110cd`）、`T4.3-CI-01`（`3717dff`）与 `T4.4-FOOD-01`（`437d011`，300 食材 + 300/300 实拍 WebP + GitHub Actions Run `53070099638` 成功产出 `17.03 MB` Ad Hoc IPA）均已完成；**本次已完成任务 `T4.4-REPO-01`（GitHub 公开仓库去宣传化与低曝光整理：精简 `README.md` 为极简中性技术说明、清空 GitHub About 的 Description / Website / Topics 并关闭闲置展示标签，同时 100% 保留公开仓库、全部源码、300 食材及图片、协作/版权文档、测试、GitHub Actions 工作流与 5 项签名 Secrets）**。
 
 ---
 
@@ -20,9 +20,14 @@
 
 ---
 
-## 2. 本次任务完成记录：`T4.4-FOOD-01`（2026-12-31）
+## 2. 最新任务完成记录：`T4.4-REPO-01`（2027-01-01）与 `T4.4-FOOD-01`（2026-12-31）
 
-### 2.1 食材库扩充：100 → 300 种（零破坏、零重复、零菜谱）
+### 2.0 GitHub 仓库去宣传化与低曝光整理（`T4.4-REPO-01`）
+- **精简 `README.md`**：删除全部产品定位、核心功能宣传、商业计划（7 天试用/内购）与里程碑展示文案，仅保留极简中性技术说明（仓库名称、`Flutter mobile workspace.` 及 3 条标准 Flutter 命令）。
+- **清空 GitHub About 展示信息**：通过 GitHub API 将 `description` 设为 `""`、`homepage` 设为 `""`、`topics` 清空为 `[]`，并关闭闲置的 `Wiki`、`Projects`、`Discussions` 面板；仓库内无多余宣传截图/展示图/Releases/自定义 OpenGraph 封面。
+- **能力零损耗确认**：严格保留 `PUBLIC` 公开状态、完整 Git 提交历史、App Bundle ID（`com.yinzhipeng.fitnessfood`）、全部 Flutter 源码与 300 种食材及图片、全部协作与版权文档（`AGENTS.md` / `docs/*`）、`.github/workflows/ios-build.yml`（`active`，未修改触发与签名逻辑）、全部 5 项 GitHub Secrets 及 48 项自动化回归测试。
+
+### 2.1 食材库扩充：100 → 300 种（零破坏、零重复、零菜谱，`T4.4-FOOD-01`）
 - **既有 100 种零改动保护**：原已真机验收通过的 100 种食材（稳定 ID、中文名、营养数据、分类、图片与既有修正记录）字节级原样保留。
 - **新增 200 种精选健康单食材**：按 500 总规划精确 3/5 配额从 `docs/catalog/food_catalog_500.json` 补齐：
   - 肉禽与蛋类：`13 → 39`（+26）
@@ -52,6 +57,7 @@
 
 ## 3. 历史已完成里程碑索引
 
+- **`T4.4-FOOD-01`（`437d011`）**：食材库从 100 扩充至 300 种、300/300 商业合规离线 WebP 全覆盖、`100→300` 无损升级测试与 GitHub Actions Run `53070099638` 成功产出 `ios-adhoc-ipa-v1.0.0+2-437d011`（`17.03 MB`）。
 - **`T4.3-CI-01`（`3717dff`）**：全历史安全审计、仓库公开与 GitHub Actions 免费标准 `macos-15` iOS Ad Hoc 编译迁移（已验证首编成功）。
 - **`T4.2-NUTRITION-01`（`8b110cd`）**：营养计算引擎全量审计与目标驱动统一重构。
 - **`T4.1-FOOD-02`（`251eed8`）**：扩容 50 → 100 种 USDA 官方核验食材与 100/100 实拍 WebP。
