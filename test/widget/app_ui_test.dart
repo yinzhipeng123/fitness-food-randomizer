@@ -164,11 +164,14 @@ void main() {
     ) async {
       final AppDependencies deps = await createTestDependencies(
         initialProfile: const UserProfile(
-          allergens: <String>['tree_nut'],
+          allergens: <String>['tree_nut', 'peanut', 'sesame'],
           excludedFoodIds: <String>[
             'food_chia_seed',
             'food_pumpkin_seed',
             'food_flaxseed',
+            'food_hemp_hearts',
+            'food_sunflower_seed',
+            'food_watermelon_seed_kernel',
           ],
         ),
       );

@@ -21,17 +21,17 @@
 - **Phase 1–3**：工程初始化、基础健康食材库、完整 4 Tab + 详情页 + 引导页、营养规则与随机引擎均已完成。
 - **Phase 3.5（iOS 云端构建配置）**：唯一英文开发路径、iOS Bundle ID（`com.yinzhipeng.fitnessfood`）、全套图标与启动屏、`codemagic.yaml`（`flutter: 3.47.9`）与手动签名配置均已就绪。
 - **Phase 3.6（`T3.6-IAP-01`）**：已完成 7 天免费试用与一次性永久买断 Pro 架构、不可绕过门禁、StoreKit 接入代码与 Debug 隔离测试能力（待 App Store Connect 商品配置与真机 Sandbox 验收）。
-- **Phase 4（`T4.1-FOOD-01` / `T4.1-FOOD-02`）**：已完成 500 种结构化健康单食材总清单，并将应用内活跃食材库扩容至 **100 种**经 USDA 官方核验的独立单食材，达成 **100 / 100（100%）** 商业合规离线 WebP 实拍照片全覆盖，同时保持老用户收藏与随机历史零丢失无损升级。
-- **Phase 4.2（`T4.2-NUTRITION-01`）**：已完成全项目营养计算引擎审计与目标驱动统一重构，支持生理性别/体重/身高/年龄/活动水平/训练频率/每日餐次/三大健身目标动态计算 BMR、TDEE、每日热量范围与蛋白/脂肪/碳水目标，全部 100 种食材接入动态份量与目标差异化文案，精准修复特殊人群保守模式触发逻辑。
-- **Phase 4.3（`T4.3-CI-01`）**：已完成全仓库与全历史安全审计并将仓库转为公开（Public），新建 GitHub Actions 免费标准 `macos-15` 手动触发 iOS Ad Hoc 编译工作流（`.github/workflows/ios-build.yml`）与完整操作指南（`docs/GITHUB_ACTIONS_GUIDE.md`），彻底脱离 Codemagic 付费编译（待用户在仓库配置 5 项签名 Secrets 后手动启动首次云端编译）。
+- **Phase 4（`T4.1-FOOD-01` / `T4.1-FOOD-02` / `T4.4-FOOD-01`）**：已完成 500 种结构化健康单食材总清单，并将应用内活跃食材库扩充至 **300 种**经 USDA 官方核验的独立单食材（`4.0.0-batch300`，100% 保留原有 100 种），达成 **300 / 300（100%）** 商业合规离线 WebP 实拍照片全覆盖（总计 `9.00 MB`），同时保持老用户收藏与随机历史零丢失无损升级。
+- **Phase 4.2（`T4.2-NUTRITION-01`）**：已完成全项目营养计算引擎审计与目标驱动统一重构，支持生理性别/体重/身高/年龄/活动水平/训练频率/每日餐次/三大健身目标动态计算 BMR、TDEE、每日热量范围与蛋白/脂肪/碳水目标，全部 300 种食材接入动态份量与目标差异化文案，精准修复特殊人群保守模式触发逻辑。
+- **Phase 4.3（`T4.3-CI-01`）**：已完成全仓库与全历史安全审计并将仓库转为公开（Public），新建 GitHub Actions 免费标准 `macos-15` 手动触发 iOS Ad Hoc 编译工作流（`.github/workflows/ios-build.yml`）与完整操作指南（`docs/GITHUB_ACTIONS_GUIDE.md`），已完成 5 项签名 Secrets 配置并验证通过，彻底脱离 Codemagic 付费编译。
 - 详细进度、未完成任务与下一阶段计划请查看 [docs/AI_HANDOFF.md](docs/AI_HANDOFF.md) 与 [docs/tasks.md](docs/tasks.md)。
 
 ## 目录概览
 
 ```text
 assets/
-  data/foods_v1.json    # 经 USDA 官方核验的本地健康食材数据集（当前 100 种）
-  images/               # 100 张 560×420 商业合规离线 WebP 食材实拍图与安全回退占位图
+  data/foods_v1.json    # 经 USDA 官方核验的本地健康食材数据集（当前 300 种）
+  images/               # 300 张 560×420 商业合规离线 WebP 食材实拍图与安全回退占位图
 codemagic.yaml          # Codemagic macOS 云端 iOS Ad Hoc 构建工作流
 docs/                   # 完整产品、架构、Schema、营养规则、500 清单、来源与交接文档
 lib/

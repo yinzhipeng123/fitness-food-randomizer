@@ -74,7 +74,7 @@ void main() {
     sqfliteFfiInit();
   });
 
-  group('FoodImage offline asset loading and missing-image fallback [T4.1-FOOD-02]', () {
+  group('FoodImage offline asset loading and missing-image fallback [T4.4-FOOD-01]', () {
     testWidgets('loads real offline WebP assets for upgraded existing and newly added foods without fallback overlay', (
       WidgetTester tester,
     ) async {
@@ -86,22 +86,28 @@ void main() {
           imagePath: 'assets/images/foods/food_cottage_cheese.webp',
         ),
         _buildSyntheticFood(
-          id: 'food_extra_virgin_olive_oil',
-          nameZh: '特级初榨橄榄油',
-          nameEn: 'Extra Virgin Olive Oil',
-          imagePath: 'assets/images/foods/food_extra_virgin_olive_oil.webp',
+          id: 'food_pork_ribs',
+          nameZh: '猪肋排',
+          nameEn: 'Pork Loin Back Ribs',
+          imagePath: 'assets/images/foods/food_pork_ribs.webp',
         ),
         _buildSyntheticFood(
-          id: 'food_cauliflower',
-          nameZh: '花椰菜',
-          nameEn: 'Cauliflower',
-          imagePath: 'assets/images/foods/food_cauliflower.webp',
+          id: 'food_guava',
+          nameZh: '番石榴',
+          nameEn: 'Guava',
+          imagePath: 'assets/images/foods/food_guava.webp',
         ),
         _buildSyntheticFood(
-          id: 'food_blackberry',
-          nameZh: '黑莓',
-          nameEn: 'Blackberries',
-          imagePath: 'assets/images/foods/food_blackberry.webp',
+          id: 'food_tempeh',
+          nameZh: '天贝',
+          nameEn: 'Tempeh',
+          imagePath: 'assets/images/foods/food_tempeh.webp',
+        ),
+        _buildSyntheticFood(
+          id: 'food_swiss_cheese',
+          nameZh: '瑞士大孔奶酪',
+          nameEn: 'Swiss Cheese',
+          imagePath: 'assets/images/foods/food_swiss_cheese.webp',
         ),
       ];
 
@@ -262,8 +268,8 @@ void main() {
     });
   });
 
-  group('100-food catalog UI, real thumbnails, long name wrapping & Favorites sheet [T4.1-FOOD-02]', () {
-    testWidgets('shows 100 foods in Library, 100% real thumbnails with zero fallback overlay, and handles long names on 375x667 at 1.5x scale', (
+  group('300-food catalog UI, real thumbnails, long name wrapping & Favorites sheet [T4.4-FOOD-01]', () {
+    testWidgets('shows 300 foods in Library, 100% real thumbnails with zero fallback overlay, and handles long names on 375x667 at 1.5x scale', (
       WidgetTester tester,
     ) async {
       tester.view.physicalSize = const Size(375, 667);
@@ -310,10 +316,10 @@ void main() {
       await tester.pumpAndSettle();
       expect(tester.takeException(), isNull);
 
-      // Library shows all 100 foods and supports searching long-name existing & new foods by alias
+      // Library shows all 300 foods and supports searching long-name existing & new foods by alias
       await tester.tap(find.text('食材库'));
       await tester.pumpAndSettle();
-      expect(find.text('共 100 种匹配食材'), findsOneWidget);
+      expect(find.text('共 300 种匹配食材'), findsOneWidget);
       expect(tester.takeException(), isNull);
 
       await tester.enterText(
@@ -330,7 +336,17 @@ void main() {
       );
       expect(tester.takeException(), isNull);
 
-      // Search a newly added long-name food by alias ("马苏里拉芝士" -> "低脂马苏里拉奶酪")
+      // Search a newly added T4.4-FOOD-01 long-name food by alias ("塔希尼酱" -> "100%纯芝麻酱")
+      await tester.enterText(
+        find.byKey(const Key('library_search_field')),
+        '塔希尼酱',
+      );
+      await tester.pumpAndSettle();
+      expect(find.text('共 1 种匹配食材'), findsOneWidget);
+      expect(find.text('100%纯芝麻酱'), findsOneWidget);
+      expect(tester.takeException(), isNull);
+
+      // Search legacy batch100 long-name food by alias ("马苏里拉芝士" -> "低脂马苏里拉奶酪")
       await tester.enterText(
         find.byKey(const Key('library_search_field')),
         '马苏里拉芝士',

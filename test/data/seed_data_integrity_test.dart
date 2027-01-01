@@ -20,12 +20,13 @@ bool _isValidWebpBytes(List<int> bytes) {
 }
 
 void main() {
-  group('Verified 100-food seed dataset (assets/data/foods_v1.json) [T4.1-FOOD-02]', () {
+  group('Verified 300-food seed dataset (assets/data/foods_v1.json) [T4.4-FOOD-01]', () {
     late Map<String, dynamic> decoded;
     late List<FoodCategory> categories;
     late List<Food> foods;
 
-    const List<String> preservedBatch50Ids = <String>[
+    const List<String> preservedBatch100Ids = <String>[
+      // Original Batch 50
       'food_chicken_breast',
       'food_beef_tenderloin',
       'food_egg',
@@ -76,17 +77,68 @@ void main() {
       'food_lowfat_milk',
       'food_cottage_cheese',
       'food_extra_virgin_olive_oil',
+      // Preserved T4.1-FOOD-02 Batch 51..100
+      'food_duck_breast',
+      'food_beef_sirloin',
+      'food_beef_shank',
+      'food_lamb_leg_lean',
+      'food_duck_egg',
+      'food_chicken_liver',
+      'food_mackerel',
+      'food_sardine',
+      'food_rainbow_trout',
+      'food_oyster',
+      'food_mussel',
+      'food_squid',
+      'food_cauliflower',
+      'food_green_cabbage',
+      'food_baby_bok_choy',
+      'food_brussels_sprouts',
+      'food_celery',
+      'food_cherry_tomato',
+      'food_zucchini',
+      'food_eggplant',
+      'food_red_bell_pepper',
+      'food_beetroot',
+      'food_green_beans',
+      'food_blackberry',
+      'food_navel_orange',
+      'food_lemon',
+      'food_peach',
+      'food_sweet_cherry',
+      'food_mango',
+      'food_pineapple',
+      'food_pomegranate',
+      'food_watermelon',
+      'food_buckwheat_groats',
+      'food_foxtail_millet',
+      'food_pearl_barley',
+      'food_taro',
+      'food_chestnut',
+      'food_yellow_soybean',
+      'food_mung_bean',
+      'food_red_kidney_bean',
+      'food_red_lentil',
+      'food_fresh_green_pea',
+      'food_cashew',
+      'food_pistachio',
+      'food_flaxseed',
+      'food_whole_milk',
+      'food_plain_yogurt',
+      'food_mozzarella_part_skim',
+      'food_parmesan_cheese',
+      'food_pure_cocoa_powder',
     ];
 
-    const Map<String, int> expectedBatch100CategoryCounts = <String, int>{
-      'meat_poultry': 13,
-      'seafood': 12,
-      'vegetable': 22,
-      'fruit': 17,
-      'grain_tuber': 11,
-      'legume': 9,
-      'nut_seed': 7,
-      'dairy_egg': 9,
+    const Map<String, int> expectedBatch300CategoryCounts = <String, int>{
+      'meat_poultry': 39,
+      'seafood': 36,
+      'vegetable': 66,
+      'fruit': 51,
+      'grain_tuber': 33,
+      'legume': 27,
+      'nut_seed': 21,
+      'dairy_egg': 27,
     };
 
     setUpAll(() {
@@ -101,11 +153,12 @@ void main() {
           .toList(growable: false);
     });
 
-    test('contains 100 unique approved foods with exact 8-category distribution and preserves all 50 prior IDs', () {
-      expect(decoded['seedVersion'], '3.0.0-batch100');
-      expect(decoded['taskId'], 'T4.1-FOOD-02');
+    test('contains 300 unique approved foods (100 preserved + 200 new) with exact 8-category distribution', () {
+      expect(decoded['seedVersion'], '4.0.0-batch300');
+      expect(decoded['taskId'], 'T4.4-FOOD-01');
       expect(categories.length, 10);
-      expect(foods.length, 100);
+      expect(foods.length, 300);
+      expect(preservedBatch100Ids.length, 100);
 
       final Set<String> primaryCategoryIds = categories
           .where((FoodCategory c) => c.kind == CategoryKind.primary)
@@ -153,14 +206,16 @@ void main() {
         );
       }
 
-      expect(categoryCounts, expectedBatch100CategoryCounts);
-      for (final String priorId in preservedBatch50Ids) {
+      expect(categoryCounts, expectedBatch300CategoryCounts);
+      for (final String priorId in preservedBatch100Ids) {
         expect(
           seenIds,
           contains(priorId),
           reason: 'Existing food ID must be preserved for upgrade compatibility: $priorId',
         );
       }
+      final Set<String> newlyAddedIds = seenIds.difference(preservedBatch100Ids.toSet());
+      expect(newlyAddedIds.length, 200);
     });
 
     test('verifies scientific numeric bounds, corrected shrimp/beef USDA citations, and zero prohibited claims', () {
@@ -246,7 +301,7 @@ void main() {
       }
     });
 
-    test('verifies 100/100 real WebP photos exist, map 1-to-1 to food IDs, and carry complete commercial licenses', () {
+    test('verifies 300/300 real WebP photos exist, map 1-to-1 to food IDs, and carry complete commercial licenses', () {
       final File placeholderFile = File(AppConstants.placeholderImagePath);
       expect(placeholderFile.existsSync(), isTrue);
       expect(_isValidWebpBytes(placeholderFile.readAsBytesSync()), isTrue);
@@ -270,7 +325,7 @@ void main() {
         expect(
           food.hasDedicatedPhoto,
           isTrue,
-          reason: 'All 100 foods must have dedicated real photography: ${food.id}',
+          reason: 'All 300 foods must have dedicated real photography: ${food.id}',
         );
         expect(food.imageAsset, 'assets/images/foods/${food.id}.webp');
         expect(
@@ -346,7 +401,7 @@ void main() {
         dedicatedCount++;
       }
 
-      expect(dedicatedCount, 100);
+      expect(dedicatedCount, 300);
 
       // Ensure zero orphaned or unreferenced files in assets/images/foods/.
       final Directory foodsImageDir = Directory('assets/images/foods');
@@ -356,10 +411,10 @@ void main() {
           .whereType<File>()
           .map((File f) => f.path.replaceAll('\\', '/'))
           .toList(growable: false);
-      expect(diskFiles.length, 100);
+      expect(diskFiles.length, 300);
       expect(diskFiles.toSet(), referencedDedicatedPaths);
 
-      // Verify docs/DATA_SOURCES.md registers all 100 food IDs and WebP paths.
+      // Verify docs/DATA_SOURCES.md registers all 300 food IDs and WebP paths.
       final File dataSourcesDoc = File('docs/DATA_SOURCES.md');
       expect(dataSourcesDoc.existsSync(), isTrue);
       final String docText = dataSourcesDoc.readAsStringSync();
@@ -378,7 +433,7 @@ void main() {
     });
   });
 
-  group('500-food master catalog alignment (docs/catalog/food_catalog_500.json) [T4.1-FOOD-02]', () {
+  group('500-food master catalog alignment (docs/catalog/food_catalog_500.json) [T4.4-FOOD-01]', () {
     late Map<String, dynamic> catalog;
     late List<Map<String, dynamic>> items;
     late Set<String> activeSeedIds;
@@ -428,10 +483,10 @@ void main() {
     });
 
     test('retains 500 unique single foods with exact quotas and zero recipes', () {
-      expect(catalog['taskId'], 'T4.1-FOOD-02');
+      expect(catalog['taskId'], 'T4.4-FOOD-01');
       expect(catalog['totalTargetCount'], 500);
-      expect(catalog['verifiedActiveCount'], 100);
-      expect(catalog['pendingVerificationCount'], 400);
+      expect(catalog['verifiedActiveCount'], 300);
+      expect(catalog['pendingVerificationCount'], 200);
       expect(items.length, 500);
 
       final Set<String> seenIds = <String>{};
@@ -476,7 +531,7 @@ void main() {
       expect(categoryCounts, target500Quotas);
     });
 
-    test('aligns 100 verified items 1-to-1 with active seed and keeps 400 pending items unimported & non-fabricated', () {
+    test('aligns 300 verified items 1-to-1 with active seed and keeps 200 pending items unimported & non-fabricated', () {
       final List<Map<String, dynamic>> verifiedItems = items
           .where((Map<String, dynamic> e) => e['verificationStatus'] == 'verified')
           .toList(growable: false);
@@ -487,8 +542,8 @@ void main() {
           )
           .toList(growable: false);
 
-      expect(verifiedItems.length, 100);
-      expect(pendingItems.length, 400);
+      expect(verifiedItems.length, 300);
+      expect(pendingItems.length, 200);
       expect(
         verifiedItems.map((Map<String, dynamic> e) => e['id'] as String).toSet(),
         activeSeedIds,
@@ -497,7 +552,7 @@ void main() {
       final int verifiedPhotos = verifiedItems
           .where((Map<String, dynamic> e) => e['imageStatus'] == 'verified_photo')
           .length;
-      expect(verifiedPhotos, 100);
+      expect(verifiedPhotos, 300);
 
       for (final Map<String, dynamic> pending in pendingItems) {
         expect(pending['imageStatus'], 'pending');

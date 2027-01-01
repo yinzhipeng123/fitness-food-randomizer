@@ -59,11 +59,19 @@
 - [x] `[T4.3-CI-01]` **安全审计与仓库公开**：审计当前工作区及全部 10 次提交（506 个 Git 对象），确认零证书/私钥/Token/密码/UDID/Team ID 泄露，完善 `.gitignore`（新增屏蔽 `*.ipa`、`ios/ExportOptions.plist`、`*.keychain-db`、`build_logs/`、`dist/`），并将仓库 `yinzhipeng123/fitness-food-randomizer` 设为 `PUBLIC` 且经 `gh repo view` 与 GitHub API 双重验证
 - [x] `[T4.3-CI-01]` **创建 `.github/workflows/ios-build.yml`**：仅启用 `workflow_dispatch` 手动触发、使用公开仓库免费标准 `macos-15` Runner（零 Larger Runner / 零付费服务）、固定 Flutter `3.47.9`、启用 Flutter/CocoaPods/SwiftPM 缓存、构建前执行 `flutter pub get` / `flutter analyze` / `flutter test --reporter expanded`、原生实现临时 Keychain + Apple Distribution 证书导入 + Ad Hoc 描述文件与 Bundle ID/Team ID/Entitlements 校验 + 动态 `ios/ExportOptions.plist` + `flutter build ipa --release` + `codesign` 校验 + 7 天保留期 IPA 与日志 Artifact 上传 + `if: always()` 签名材料强制清理
 - [x] `[T4.3-CI-01]` **文档与本地验证**：新增 `docs/GITHUB_ACTIONS_GUIDE.md`（含 Windows 11 本地 Base64 转换与 OpenSSL 重新签发 `.p12` 指南）、更新 `docs/DECISIONS.md`（`ADR-015`）、`docs/ACCEPTANCE.md`、`docs/AI_HANDOFF.md`、`AGENTS.md` 与 `README.md`，通过严格 YAML 语法与内嵌脚本校验、`flutter analyze` 与全量 `flutter test`
-- [ ] `[T4.3-CI-01]` **用户配置 5 项 GitHub Secrets 并手动触发首次云端编译**：在仓库 Settings → Secrets and variables → Actions 配置 `IOS_CERTIFICATE_BASE64`、`IOS_CERTIFICATE_PASSWORD`、`IOS_PROVISIONING_PROFILE_BASE64`、`KEYCHAIN_PASSWORD`、`APPLE_TEAM_ID`，手动点击 Actions → `Run workflow` 生成并下载首份 GitHub Actions Ad Hoc IPA 完成真机安装验证（并建议在 Codemagic 控制台关闭自动 Webhook 触发）
+- [x] `[T4.3-CI-01]` **用户配置 5 项 GitHub Secrets 并手动触发首次云端编译**：已完成 5 项 Secrets 配置，并已通过 GitHub Actions Run `52669104136` 成功验证免费标准 `macos-15` Ad Hoc IPA 云端签名构建
+
+## Phase 4.4：食材库扩充至 300 种与 GitHub Actions 云端 iOS 构建交付（`T4.4-FOOD-01`）
+- [x] `[T4.4-FOOD-01]` **任务 ID 核验与 100 → 300 扩容设计**：确认 `T4.4-FOOD-01` 全局唯一未占用，100% 保留原有已真机验收通过的 100 种食材，按 8 大分类精确 3/5 配额（`39/36/66/51/33/27/21/27`）新增 200 种真实独立健康单食材（零重复、零菜谱）
+- [x] `[T4.4-FOOD-01]` **200 种新增食材 USDA 官方核验与个性化文案**：直接自 USDA FoodData Central SR Legacy & Foundation Foods 原始数据包提取每 100g 生/熟/干/即食态营养数据并逐条审计，针对干黑木耳/熟鸡爪/去皮鸭腿/油脂/香料/蜂蜜/蛋白粉等精准区分计量口径与合理份量范围，独立撰写自然、客观、零夸大简体中文文案并同步更新 `assets/data/foods_v1.json`（`4.0.0-batch300`）、`docs/catalog/food_catalog_500.json`（300 已核验 + 200 待核验）与 `docs/DATA_SOURCES.md`
+- [x] `[T4.4-FOOD-01]` **300 / 300 真实食材摄影全覆盖与逐图目视复核**：为 200 种新增食材逐张人工目视复核并离线编码 `560×420` WebP（全库 300 张合计 `9.00 MB`，均重 `30.7 KB`；全部为 `CC0` 140 / `Public Domain` 88 / `CC BY` 72 商业白名单，0 占位图、0 重复复用、0 错图），全部 6 项版权溯源字段登记于 `docs/DATA_SOURCES.md`
+- [x] `[T4.4-FOOD-01]` **300 食材全量自动化测试与 100→300 无损升级回归**：升级 `seed_data_integrity_test.dart`、`nutrition_calculator_test.dart`（300 食材全状态全目标与极端输入边界校验）、`sqlite_repositories_test.dart`（新增 `3.0.0-batch100 → 4.0.0-batch300` 收藏/历史/时间戳零丢失升级回归测试）、`food_image_and_catalog_ui_test.dart` 与 `app_ui_test.dart`，`flutter analyze` 零问题、全量 `flutter test` 48/48 通过
+- [ ] `[T4.4-FOOD-01]` **GitHub 推送与 GitHub Actions `ios-build.yml` 云端 Ad Hoc IPA 构建**：推送 `origin/main` 后触发 `workflow_dispatch`（`xcode_version=auto`）验证云端构建并确认 IPA Artifact 可下载
+- [ ] `[T4.4-FOOD-01]` **300 种食材与 300/300 实拍图 iPhone 真机验收**：待用户下载本次 GitHub Actions IPA 安装至测试 iPhone 完成真机体验验收
 
 ## Phase 5：视觉优化与全量真机回归（待执行）
-- [ ] 完成阶段 C 剩余 400 种食材合规摄影 WebP 图片补齐与视觉一致性复核
-- [ ] 完成 iOS / Android 真机全量离线回归验收（含 100/500 食材大图与缩略图滑动内存实测）
+- [ ] 完成阶段 C 剩余 200 种食材合规摄影 WebP 图片补齐与视觉一致性复核
+- [ ] 完成 iOS / Android 真机全量离线回归验收（含 300/500 食材大图与缩略图滑动内存实测）
 
 ## Phase 6：发布准备（需用户明确授权后执行）
 - [ ] 完善正式商店素材、隐私政策与 App Store 提审检查清单（未经明确授权不自动提交审核）

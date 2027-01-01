@@ -100,3 +100,12 @@
   - 使用 macOS 原生 `security`、`PlistBuddy` 与 `plutil` 从 5 个 GitHub Actions Secrets（`IOS_CERTIFICATE_BASE64`、`IOS_CERTIFICATE_PASSWORD`、`IOS_PROVISIONING_PROFILE_BASE64`、`KEYCHAIN_PASSWORD`、`APPLE_TEAM_ID`）导入 Apple Distribution 证书与 Ad Hoc 描述文件，完成 Team ID、Bundle ID（`com.yinzhipeng.fitnessfood`）、Ad Hoc 设备列表、Entitlements 与过期校验，在临时工作副本中仅针对 `Runner` Target 的 `Release` 配置注入手动签名并动态生成 `ios/ExportOptions.plist`（绝不入库），导出带版本号/构建号/短 SHA 命名的 Ad Hoc `.ipa` 并保存为 7 天保留期 Artifact，结束后 `if: always()` 强制清理临时 Keychain 与签名材料。
   - 加固 `.gitignore` 屏蔽 `*.ipa`、`ios/ExportOptions.plist`、`*.keychain-db`、`build_logs/` 与 `dist/`；`codemagic.yaml` 仅保留作历史归档，不再作为必需构建依赖。
 - **原因**：在 Windows 11 开发环境下实现长期零额外费用的 iOS Ad Hoc 真机测试流水线，彻底摆脱 Codemagic 付费编译限制，同时保持最高级别的证书安全与公开仓库零敏感泄露标准。
+
+## ADR-016：食材库从 100 扩充至 300 种、300/300 真实摄影 WebP 全覆盖与无损升级交付（`T4.4-FOOD-01`）
+- **日期**：2026-12-31
+- **决策**：
+  - 100% 字节级原样保留已真机验收通过的既有 100 种食材（稳定 ID、中文名、营养数据、分类及图片零改动），从 `docs/catalog/food_catalog_500.json` 按 8 大分类精确 3/5 配额（`39/36/66/51/33/27/21/27`）新增 **200 种**真实常见且具健康饮食参考价值的独立单食材，升级 `assets/data/foods_v1.json` 至 `4.0.0-batch300`（合计 **300 种**活跃食材，`high_protein` 标签精选 **100 种**），并同步 `food_catalog_500.json` 为 300 `verified` + 200 `pending_verification`（零虚构营养值）。
+  - 全部 200 种新增食材每 100g 生/熟/干/即食态营养数值均直接程序化提取自 USDA FoodData Central SR Legacy (2018-04) 与 Foundation Foods (2024-10-31) 官方原始数据包，逐条人工审计排除糖浆罐头、油炸裹粉及不同品类混用，缺失纤维等字段严格保留 `null`，并针对干黑木耳、熟鸡爪、去皮熟鸭腿、纯油脂、香料粉、蜂蜜、低盐味噌及原味乳清蛋白粉等特殊状态配置精准可食口径与现实单次份量范围，全量文案独立撰写且经自动化扫描确认零伪科学或夸大宣传表述。
+  - 为新增 200 种食材全部逐图目视复核并配备一对一、零重复、无水印/包装/成品菜肴且仅限 `CC0` / `Public Domain` / `CC BY` 商业白名单的真实单食材摄影（全库 300 张：`CC0` 140 张、`Public Domain` 88 张、`CC BY` 72 张），统一离线编码为 `560×420` WebP（全库 300 张合计 **`9.00 MB`**，均值 `30.7 KB/张`，连同 `foods_v1.json` `948.3 KB` 与占位图总计约 `9.93 MB`），全部 300 条 USDA 查询链接与 300 张图片 6 项版权溯源字段完整登记至 `docs/DATA_SOURCES.md`。
+  - 保持现有 UI 交互、`T3.6-IAP-01` 试用内购与 `T4.2-NUTRITION-01` 营养计算引擎无缝兼容，新增 `3.0.0-batch100 → 4.0.0-batch300` SQLite 原位无损升级回归测试与全量 300 食材营养计算边界测试，验证通过后推送 `origin/main` 并触发 GitHub Actions `ios-build.yml` 产出可下载 Ad Hoc IPA。
+- **原因**：大幅提升用户每日随机发现食材的新鲜度与实用覆盖度，同时在包体体积可控（<10 MB 食材资源）、商业版权零风险、营养数据零虚构及老用户收藏与历史零丢失的前提下完成端到端云端 IPA 交付。

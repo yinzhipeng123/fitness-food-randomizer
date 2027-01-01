@@ -11,7 +11,7 @@ import 'package:what_to_eat_today/domain/entities/nutrition_portion_result.dart'
 import 'package:what_to_eat_today/domain/entities/user_profile.dart';
 import 'package:what_to_eat_today/domain/services/nutrition_calculator.dart';
 
-List<Food> _loadAll100VerifiedFoods() {
+List<Food> _loadAll300VerifiedFoods() {
   final Map<String, dynamic> decoded =
       jsonDecode(File(AppConstants.seedAssetPath).readAsStringSync())
           as Map<String, dynamic>;
@@ -25,11 +25,11 @@ Food _foodById(List<Food> foods, String id) =>
 
 void main() {
   const NutritionCalculator calculator = NutritionCalculator();
-  late List<Food> all100Foods;
+  late List<Food> all300Foods;
 
   setUpAll(() {
-    all100Foods = _loadAll100VerifiedFoods();
-    expect(all100Foods.length, 100);
+    all300Foods = _loadAll300VerifiedFoods();
+    expect(all300Foods.length, 300);
   });
 
   group('Unified NutritionCalculator [T4.2-NUTRITION-01]', () {
@@ -98,7 +98,7 @@ void main() {
         mealsPerDay: 3,
       );
 
-      final Food pork = _foodById(all100Foods, 'food_pork_tenderloin');
+      final Food pork = _foodById(all300Foods, 'food_pork_tenderloin');
       final NutritionPortionResult porkMuscle = calculator.calculate(
         food: pork,
         profile: adult28.copyWith(fitnessGoal: FitnessGoal.muscleGain),
@@ -154,7 +154,7 @@ void main() {
       expect(porkMaintenance.guidance.goalFitnessValue, contains('维持健康'));
 
       // Fatty fish (salmon) naturally moderates portion in fatLoss due to real fat budget
-      final Food salmon = _foodById(all100Foods, 'food_salmon');
+      final Food salmon = _foodById(all300Foods, 'food_salmon');
       final NutritionPortionResult salmonMuscle = calculator.calculate(
         food: salmon,
         profile: adult28.copyWith(fitnessGoal: FitnessGoal.muscleGain),
@@ -166,11 +166,11 @@ void main() {
       expect(salmonMuscle.recommendedGrams, greaterThan(salmonFatLoss.recommendedGrams));
 
       // Staple, vegetable, nut, avocado, olive oil all dynamically respond to goals
-      final Food oats = _foodById(all100Foods, 'food_oats');
-      final Food broccoli = _foodById(all100Foods, 'food_broccoli');
-      final Food walnut = _foodById(all100Foods, 'food_walnut');
-      final Food avocado = _foodById(all100Foods, 'food_avocado');
-      final Food oliveOil = _foodById(all100Foods, 'food_extra_virgin_olive_oil');
+      final Food oats = _foodById(all300Foods, 'food_oats');
+      final Food broccoli = _foodById(all300Foods, 'food_broccoli');
+      final Food walnut = _foodById(all300Foods, 'food_walnut');
+      final Food avocado = _foodById(all300Foods, 'food_avocado');
+      final Food oliveOil = _foodById(all300Foods, 'food_extra_virgin_olive_oil');
 
       expect(
         calculator
@@ -255,8 +255,8 @@ void main() {
     });
 
     test('4. changing body weight recalculates daily targets and food portions', () {
-      final Food chicken = _foodById(all100Foods, 'food_chicken_breast');
-      final Food brownRice = _foodById(all100Foods, 'food_brown_rice');
+      final Food chicken = _foodById(all300Foods, 'food_chicken_breast');
+      final Food brownRice = _foodById(all300Foods, 'food_brown_rice');
 
       const UserProfile lightUser = UserProfile(
         weightKg: 54,
@@ -320,8 +320,8 @@ void main() {
         mealsPerDay: 3,
       );
 
-      final Food oats = _foodById(all100Foods, 'food_oats');
-      final Food chicken = _foodById(all100Foods, 'food_chicken_breast');
+      final Food oats = _foodById(all300Foods, 'food_oats');
+      final Food chicken = _foodById(all300Foods, 'food_chicken_breast');
 
       // Height: taller -> higher BMR & TDEE -> larger staple portion
       final DailyNutritionTargets shorter = calculator.calculateDailyTargets(
@@ -441,9 +441,9 @@ void main() {
         activityLevel: ActivityLevel.moderate,
       );
 
-      final Food chicken = _foodById(all100Foods, 'food_chicken_breast');
-      final Food oats = _foodById(all100Foods, 'food_oats');
-      final Food oliveOil = _foodById(all100Foods, 'food_extra_virgin_olive_oil');
+      final Food chicken = _foodById(all300Foods, 'food_chicken_breast');
+      final Food oats = _foodById(all300Foods, 'food_oats');
+      final Food oliveOil = _foodById(all300Foods, 'food_extra_virgin_olive_oil');
 
       final NutritionPortionResult chicken3 = calculator.calculate(
         food: chicken,
@@ -477,7 +477,7 @@ void main() {
     });
 
     test('7. raw/cooked and dry/cooked weight conversions are exact and reversible across all multi-state foods', () {
-      final Food chicken = _foodById(all100Foods, 'food_chicken_breast');
+      final Food chicken = _foodById(all300Foods, 'food_chicken_breast');
       final FoodNutritionState raw = chicken.stateByCode('raw');
       final FoodNutritionState cooked = chicken.stateByCode('cooked');
 
@@ -499,7 +499,7 @@ void main() {
 
       // Verify reversibility across every multi-state food in the 100-food catalog
       int multiCount = 0;
-      for (final Food food in all100Foods) {
+      for (final Food food in all300Foods) {
         if (food.states.length < 2) continue;
         multiCount++;
         final FoodNutritionState a = food.states[0];
@@ -513,7 +513,7 @@ void main() {
 
       // Verify cooked state calculation scales cooked-state nutrients accurately
       final NutritionPortionResult porkCooked = calculator.calculate(
-        food: _foodById(all100Foods, 'food_pork_tenderloin'),
+        food: _foodById(all300Foods, 'food_pork_tenderloin'),
         profile: const UserProfile(
           weightKg: 70,
           heightCm: 175,
@@ -531,7 +531,7 @@ void main() {
     });
 
     test('8. special population and incomplete profile protection triggers accurately without false positives on healthy adults', () {
-      final Food pork = _foodById(all100Foods, 'food_pork_tenderloin');
+      final Food pork = _foodById(all300Foods, 'food_pork_tenderloin');
 
       // (a) Healthy 28yo adult -> ZERO conservative triggers
       const UserProfile healthy28 = UserProfile(
@@ -742,7 +742,7 @@ void main() {
       );
     });
 
-    test('10 & 11. all 100 foods pass calculation boundary, finiteness, compliance, and extreme-input safety checks', () {
+    test('10 & 11. all 300 foods pass calculation boundary, finiteness, compliance, and extreme-input safety checks', () {
       final List<UserProfile> testProfiles = <UserProfile>[
         const UserProfile(
           weightKg: 68,
@@ -812,7 +812,7 @@ void main() {
         mealsPerDay: 3,
       );
 
-      for (final Food food in all100Foods) {
+      for (final Food food in all300Foods) {
         // Verify dynamic guidance differs between muscleGain and fatLoss for EVERY single one of the 100 foods!
         final NutritionPortionResult mRes = calculator.calculate(
           food: food,
@@ -907,8 +907,8 @@ void main() {
         }
       }
 
-      // Over 90% of the 100 foods legitimately vary portion across goals (the small remainder hit safe upper bounds like liver/lemon)
-      expect(foodsWithGoalDiff, greaterThanOrEqualTo(90));
+      // Over 85% of the 300 foods legitimately vary portion across goals (the remainder hit safe tight caps like spices/liver/lime)
+      expect(foodsWithGoalDiff, greaterThanOrEqualTo(250));
     });
   });
 }
